@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="QuanLyPhanCongGiangDay/QuanLyPhanCongGiangDay.csproj" />
+  <Project Path="QuanLyPhanCongGiangDay.Tests/QuanLyPhanCongGiangDay.Tests.csproj" />
+</Solution>

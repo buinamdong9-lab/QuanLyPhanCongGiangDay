@@ -1,0 +1,293 @@
+using QuanLyPhanCongGiangDay.BLL;
+using QuanLyPhanCongGiangDay.DTO;
+
+namespace QuanLyPhanCongGiangDay.GUI;
+
+public partial class UcThongKe : UserControl
+{
+    private Phien? _phien;
+    private CancellationTokenSource? _huy;
+    private List<LuaChonBoMonPc> _tatCaBoMon = new();
+    private List<KhoiLuongNhom> _theoBoMon = new();
+    private readonly ToolTip _goiY = new();
+    private string? _mucTooltip;
+    private string _loaiBaoCao = "KhoiLuongGV";
+    private long _trang = 1, _cuoi = 1;
+    private bool _dangNapBoLoc;
+
+    public UcThongKe()
+    {
+        InitializeComponent();
+        dgvBaoCao.AutoGenerateColumns = false;
+        typeof(Control).GetProperty("DoubleBuffered", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.SetValue(pnlBieuDo, true);
+        cboCo.SelectedIndex = 0;
+        GanSuKien();
+        CapNhatNutLoai();
+        CauHinhCot();
+        CapNhatNutTrang();
+    }
+    internal async Task MoAsync(Phien phien)
+    {
+        _phien = phien;
+        await TaiTatCaAsync(napBoLoc: true, taiTongKe: true);
+    }
+
+    private void GanSuKien()
+    {
+        cboLocKhoa.SelectedIndexChanged += (_, _) => { if (!_dangNapBoLoc) NapBoMonTheoKhoa(); };
+        btnLoc.Click += async (_, _) => { _trang = 1; await TaiTatCaAsync(false, true); };
+        btnMoi.Click += async (_, _) => { DatLaiBoLoc(); _trang = 1; await TaiTatCaAsync(false, true); };
+        foreach (Control c in pnlLoai.Controls)
+            if (c is Button btn) btn.Click += async (_, _) => await DoiBaoCaoAsync((string)btn.Tag!);
+
+        btnDau.Click += async (_, _) => { _trang = 1; await TaiTatCaAsync(false, false); };
+        btnTruoc.Click += async (_, _) => { if (_trang > 1) { _trang--; await TaiTatCaAsync(false, false); } };
+        btnSau.Click += async (_, _) => { if (_trang < _cuoi) { _trang++; await TaiTatCaAsync(false, false); } };
+        btnCuoi.Click += async (_, _) => { _trang = _cuoi; await TaiTatCaAsync(false, false); };
+        btnXuatExcel.Click += async (_, _) => await XuatHoacInAsync(true);
+        btnIn.Click += async (_, _) => await XuatHoacInAsync(false);
+        cboCo.SelectedIndexChanged += async (_, _) => { if (!_dangNapBoLoc) { _trang = 1; await TaiTatCaAsync(false, false); } };
+        pnlBieuDo.Paint += (_, e) => ThongKeBieuDoRenderer.Ve(e.Graphics, pnlBieuDo.ClientSize, _theoBoMon);
+        pnlBieuDo.MouseMove += (_, e) =>
+        {
+            var m = ThongKeBieuDoRenderer.TimMucTaiViTri(pnlBieuDo.ClientSize, _theoBoMon, e.Location);
+            string? txt = m == null ? null : $"{m.Ten}: Giảng chính {m.TietGiangChinh} + Trợ giảng {m.TietTroGiang} = {m.TongTiet} tiết";
+            if (txt != _mucTooltip) { _mucTooltip = txt; _goiY.SetToolTip(pnlBieuDo, txt ?? ""); }
+        };
+    }
+
+    private async Task DoiBaoCaoAsync(string loai)
+    {
+        if (_loaiBaoCao == loai && dgvBaoCao.DataSource != null) return;
+        bool canTaiLaiBieuDo = _loaiBaoCao is "TongHopHocKy" or "DoiChieuDinhMuc";
+        _loaiBaoCao = loai;
+        bool chiHocKy = loai == "TongHopHocKy";
+        bool coBieuDo = !chiHocKy && loai != "DoiChieuDinhMuc";
+        cboLocGiaoVien.Visible = !chiHocKy;
+        cboLocKhoa.Visible = cboLocBoMon.Visible = coBieuDo;
+        pnlTrang.Visible = pnlKpi.Visible = pnlBieuDo.Visible = coBieuDo;
+        khung.RowStyles[4].SizeType = coBieuDo ? SizeType.Absolute : SizeType.AutoSize;
+        _trang = 1;
+        CapNhatNutLoai();
+        CauHinhCot();
+        await TaiTatCaAsync(false, canTaiLaiBieuDo);
+    }
+
+    private async Task TaiTatCaAsync(bool napBoLoc, bool taiTongKe)
+    {
+        if (_phien == null) return;
+        _huy?.Cancel();
+        _huy?.Dispose();
+        var cts = new CancellationTokenSource();
+        _huy = cts;
+        lblBao.Text = "Đang tải dữ liệu thống kê...";
+        try
+        {
+            if (napBoLoc || cboLocHocKy.Items.Count == 0)
+            {
+                var boLoc = await ThongKeBLL.ChonDuLieu(_phien, cts.Token);
+                if (IsDisposed || cts.IsCancellationRequested) return;
+                NapBoLoc(boLoc);
+            }
+            string? hk = LayMa(cboLocHocKy), khoa = LayMa(cboLocKhoa), bm = LayMa(cboLocBoMon), gv = LayMa(cboLocGiaoVien);
+            if (_loaiBaoCao == "TongHopHocKy")
+            {
+                var ds = await ThongKeBLL.LayTongHopHocKy(_phien, hk, cts.Token);
+                if (IsDisposed || cts.IsCancellationRequested) return;
+                dgvBaoCao.DataSource = ds;
+                lblBao.Text = ds.Count == 0 ? "Không có học kỳ phù hợp." : "";
+                return;
+            }
+            if (_loaiBaoCao == "DoiChieuDinhMuc")
+            {
+                await NapDinhMucAsync(_phien, gv, hk, cts.Token);
+                return;
+            }
+            if (taiTongKe)
+            {
+                var kqTk = await ThongKeBLL.LayThongKeGioDay(_phien, hk, khoa, bm, gv, cts.Token);
+                if (IsDisposed || cts.IsCancellationRequested) return;
+                HienKpiVaBieuDo(kqTk);
+            }
+            await NapBangBaoCaoAsync(hk, khoa, bm, gv, cts.Token);
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or ArgumentException or InvalidOperationException) { if (!IsDisposed && !cts.IsCancellationRequested) lblBao.Text = ex.Message; }
+        catch (Exception) { if (!IsDisposed && !cts.IsCancellationRequested) lblBao.Text = "Không thể kết nối hoặc tải báo cáo từ SQL Server. Hãy kiểm tra kết nối và thử lại."; }
+    }
+
+    private async Task XuatHoacInAsync(bool xuatExcel)
+    {
+        if (_phien == null) return;
+        btnXuatExcel.Enabled = btnIn.Enabled = false;
+        try
+        {
+            string? path = await BaoCaoXuatInHelper.XuatHoacInThongKeAsync(
+                this, _phien, _loaiBaoCao, LayMa(cboLocHocKy), LayMa(cboLocKhoa), LayMa(cboLocBoMon), LayMa(cboLocGiaoVien), xuatExcel, CancellationToken.None);
+            if (!IsDisposed && !string.IsNullOrEmpty(path)) lblBao.Text = $"Đã xuất báo cáo ra tệp: {path}";
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or ArgumentException or InvalidOperationException or IOException) { if (!IsDisposed) lblBao.Text = ex.Message; }
+        finally { if (!IsDisposed) btnXuatExcel.Enabled = btnIn.Enabled = true; }
+    }
+
+    private async Task NapDinhMucAsync(Phien phien, string? gv, string? hk, CancellationToken token)
+    {
+        dgvBaoCao.DataSource = null;
+        if (gv == null || hk == null) { lblBao.Text = "Chọn một học kỳ và một giáo viên, rồi bấm Áp dụng."; return; }
+        var dong = await ThongKeBLL.LayDoiChieuDinhMuc(phien, gv, hk, token);
+        if (IsDisposed || token.IsCancellationRequested) return;
+        if (dong == null) { lblBao.Text = "Không tìm thấy học kỳ hoặc giáo viên đã chọn."; return; }
+        dgvBaoCao.DataSource = new[] { dong };
+        lblBao.Text = dong.ChenhLechDinhMuc switch
+        {
+            > 0 => $"Còn thiếu {dong.ChenhLechDinhMuc} tiết so với định mức.",
+            < 0 => $"Vượt định mức {-dong.ChenhLechDinhMuc} tiết.",
+            _ => "Đã đủ định mức."
+        };
+    }
+
+    private async Task NapBangBaoCaoAsync(string? hk, string? khoa, string? bm, string? gv, CancellationToken token)
+    {
+        int co = int.Parse(cboCo.Text);
+        long tong = 0, trang = 1;
+        object ds = _loaiBaoCao switch
+        {
+            "LopThieuTiet" => await DocTrang(ThongKeBLL.LayBaoCaoLopThieuTiet(_phien!, hk, khoa, bm, gv, _trang, co, token), t => { tong = t.Tong; trang = t.Trang; return t.DanhSach; }),
+            "SuDungPhong" => await DocTrang(ThongKeBLL.LayBaoCaoSuDungPhong(_phien!, hk, khoa, bm, gv, _trang, co, token), t => { tong = t.Tong; trang = t.Trang; return t.DanhSach; }),
+            "GiaoVienTheoMon" => await DocTrang(ThongKeBLL.LayBaoCaoGvTheoMon(_phien!, hk, khoa, bm, gv, _trang, co, token), t => { tong = t.Tong; trang = t.Trang; return t.DanhSach; }),
+            _ => await DocTrang(ThongKeBLL.LayBaoCaoKhoiLuongGv(_phien!, hk, khoa, bm, gv, _trang, co, token), t => { tong = t.Tong; trang = t.Trang; return t.DanhSach; })
+        };
+        if (IsDisposed || token.IsCancellationRequested) return;
+        _trang = trang;
+        _cuoi = tong == 0 ? 1 : (tong - 1) / co + 1;
+        dgvBaoCao.DataSource = ds;
+        lblTrang.Text = $"Trang {_trang}/{_cuoi} · {tong} bản ghi";
+        CapNhatNutTrang();
+        lblBao.ForeColor = tong == 0 ? MilitaryTheme.Secondary : MilitaryTheme.Primary;
+        lblBao.Text = tong == 0 ? "Không có dữ liệu phù hợp với bộ lọc hiện tại." : "";
+    }
+
+    private static async Task<object> DocTrang<T>(Task<TrangBaoCao<T>> task, Func<TrangBaoCao<T>, List<T>> lay)
+        => lay(await task);
+
+    private void NapBoLoc(DuLieuLocThongKe dl)
+    {
+        _dangNapBoLoc = true;
+        try
+        {
+            _tatCaBoMon = dl.BoMon;
+            GanDanhSach(cboLocHocKy, new List<LuaChonHocKy> { new("", "Tất cả học kỳ") }, dl.HocKy, nameof(LuaChonHocKy.HienThi), nameof(LuaChonHocKy.MaHK));
+            bool laTk = _phien?.VaiTro == "Trưởng khoa";
+            GanDanhSach(cboLocKhoa, laTk ? [] : new List<LuaChonKhoaPc> { new("", "Tất cả khoa") }, dl.Khoa, nameof(LuaChonKhoaPc.TenKhoa), nameof(LuaChonKhoaPc.MaKhoa));
+            cboLocKhoa.Enabled = !laTk;
+            GanDanhSach(cboLocGiaoVien, new List<LuaChonTkb> { new("", "Tất cả giáo viên") }, dl.GiaoVien, nameof(LuaChonTkb.HienThi), nameof(LuaChonTkb.Ma));
+            NapBoMonTheoKhoa();
+        }
+        finally { _dangNapBoLoc = false; }
+    }
+
+    private static void GanDanhSach<T>(ComboBox cbo, List<T> dau, List<T> nguon, string hienThi, string giaTri)
+    {
+        dau.AddRange(nguon);
+        cbo.DataSource = null;
+        cbo.DisplayMember = hienThi;
+        cbo.ValueMember = giaTri;
+        cbo.DataSource = dau;
+        cbo.SelectedIndex = 0;
+    }
+
+    private void NapBoMonTheoKhoa()
+    {
+        string? maKhoa = LayMa(cboLocKhoa);
+        var ds = new List<LuaChonBoMonPc> { new("", "Tất cả bộ môn", "") };
+        foreach (var bm in _tatCaBoMon)
+            if (maKhoa == null || bm.MaKhoa == maKhoa) ds.Add(bm);
+        cboLocBoMon.DataSource = null;
+        cboLocBoMon.DisplayMember = nameof(LuaChonBoMonPc.TenBM);
+        cboLocBoMon.ValueMember = nameof(LuaChonBoMonPc.MaBM);
+        cboLocBoMon.DataSource = ds;
+        cboLocBoMon.SelectedIndex = 0;
+    }
+
+    private void DatLaiBoLoc()
+    {
+        _dangNapBoLoc = true;
+        try
+        {
+            if (cboLocHocKy.Items.Count > 0) cboLocHocKy.SelectedIndex = 0;
+            if (cboLocKhoa.Items.Count > 0) cboLocKhoa.SelectedIndex = 0;
+            NapBoMonTheoKhoa();
+            if (cboLocGiaoVien.Items.Count > 0) cboLocGiaoVien.SelectedIndex = 0;
+        }
+        finally { _dangNapBoLoc = false; }
+    }
+
+    private static string? LayMa(ComboBox cbo) => cbo.SelectedValue is string s && !string.IsNullOrEmpty(s) ? s : null;
+
+    private void HienKpiVaBieuDo(ThongKeGioDayKq kq)
+    {
+        var k = kq.Kpi;
+        lblKpiGv.Text = $"GV có PC: {k.SoGiaoVienCoPhanCong} / {k.TongGiaoVien}";
+        lblKpiTiet.Text = $"Tổng tiết: {k.TongTiet} (GC: {k.TongTietGiangChinh} · TG: {k.TongTietTroGiang})";
+        lblKpiTb.Text = $"Trung bình: {k.TietTrungBinh:0.0} tiết/GV";
+        _theoBoMon = kq.TheoBoMon;
+        pnlBieuDo.Invalidate();
+    }
+
+    private void CapNhatNutLoai()
+    {
+        foreach (Control c in pnlLoai.Controls)
+        {
+            if (c is not Button btn) continue;
+            bool chon = (string?)btn.Tag == _loaiBaoCao;
+            btn.BackColor = chon ? MilitaryTheme.Primary : Color.White;
+            btn.ForeColor = chon ? Color.White : MilitaryTheme.Primary;
+        }
+    }
+
+    private void CapNhatNutTrang() { btnDau.Enabled = btnTruoc.Enabled = _trang > 1; btnSau.Enabled = btnCuoi.Enabled = _trang < _cuoi; }
+    private void CauHinhCot()
+    {
+        dgvBaoCao.DataSource = null;
+        dgvBaoCao.Columns.Clear();
+        if (_loaiBaoCao == "TongHopHocKy")
+            dgvBaoCao.Columns.AddRange(Cot("MaHK", "Mã học kỳ", 105), Cot("TenHK", "Học kỳ", 105),
+                Cot("NamHoc", "Năm học", 115), Cot("SoLop", "Số lớp", 75, true),
+                Cot("LopChuaPhanCong", "Lớp chưa phân công", 165, true), Cot("SoGiaoVien", "Số giáo viên", 115, true),
+                Cot("TietGiangChinh", "Tiết giảng chính", 145, true), Cot("TietTroGiang", "Tiết trợ giảng", 130, true),
+                Cot("SoBuoiCoLich", "Buổi có lịch", 110, true));
+        else if (_loaiBaoCao == "DoiChieuDinhMuc")
+            dgvBaoCao.Columns.AddRange(Cot("MaGV", "Mã GV", 80), Cot("HoTen", "Họ tên", 155),
+                Cot("MaHK", "Mã học kỳ", 110), Cot("SoLop", "Số lớp", 75, true),
+                Cot("TietGiangChinh", "Tiết giảng chính", 135, true), Cot("TietTroGiang", "Tiết trợ giảng", 120, true),
+                Cot("TongTiet", "Tổng tiết", 90, true), Cot("DinhMucTiet", "Định mức", 95, true),
+                Cot("ChenhLechDinhMuc", "Chênh lệch", 110, true));
+        else if (_loaiBaoCao == "LopThieuTiet")
+            dgvBaoCao.Columns.AddRange(Cot("MaLHP", "Mã LHP", 85), Cot("TenLop", "Tên lớp", 130), Cot("TenMH", "Môn học", 130),
+                Cot("TenBM", "Bộ môn", 115), Cot("TenHK", "Học kỳ", 110), Cot("SoTietYeuCau", "Tiết YC", 65, true),
+                Cot("TietGiangChinh", "Tiết GC", 65, true), Cot("TietTroGiang", "Tiết TG", 65, true),
+                Cot("SoTietConLai", "Còn thiếu", 70, true), Cot("TrangThaiPhanCong", "Trạng thái", 105));
+        else if (_loaiBaoCao == "SuDungPhong")
+            dgvBaoCao.Columns.AddRange(Cot("MaPhong", "Mã phòng", 90), Cot("TenPhong", "Tên phòng", 150), Cot("Toa", "Tòa nhà", 90),
+                Cot("SucChua", "Sức chứa", 80, true), Cot("SoBuoiHoatDong", "Buổi hoạt động", 100, true),
+                Cot("TongSoTietLich", "Tổng tiết lịch", 100, true), Cot("SoBuoiNghi", "Buổi nghỉ", 85, true));
+        else if (_loaiBaoCao == "GiaoVienTheoMon")
+            dgvBaoCao.Columns.AddRange(Cot("MaMH", "Mã môn", 85), Cot("TenMH", "Tên môn học", 160), Cot("TenBM", "Bộ môn", 130),
+                Cot("SoLop", "Số lớp", 65, true), Cot("SoGiaoVien", "Số GV", 65, true),
+                Cot("TietGiangChinh", "Tiết GC", 70, true), Cot("TietTroGiang", "Tiết TG", 70, true),
+                Cot("DanhSachGiaoVien", "Giáo viên phân công", 200));
+        else
+            dgvBaoCao.Columns.AddRange(Cot("MaGV", "Mã GV", 80), Cot("HoTen", "Họ tên", 145), Cot("HocVi", "Học vị", 85),
+                Cot("TenBM", "Bộ môn", 125), Cot("TrangThai", "Trạng thái", 110), Cot("SoLop", "Số lớp", 60, true),
+                Cot("TietGiangChinh", "Tiết GC", 65, true), Cot("TietTroGiang", "Tiết TG", 65, true),
+                Cot("TongTiet", "Tổng tiết", 70, true), Cot("DinhMucTiet", "Định mức", 70, true));
+    }
+
+    private static DataGridViewTextBoxColumn Cot(string prop, string tieuDe, int minW, bool canPhai = false)
+    {
+        var col = new DataGridViewTextBoxColumn { DataPropertyName = prop, HeaderText = tieuDe, MinimumWidth = minW, FillWeight = minW };
+        if (canPhai) col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+        return col;
+    }
+    protected override void Dispose(bool disposing) { if (disposing) { _huy?.Cancel(); _huy?.Dispose(); _goiY.Dispose(); } base.Dispose(disposing); }
+}
