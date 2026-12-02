@@ -19,7 +19,8 @@ internal static class KhoaDAL
     }
 
     private static Khoa Doc(SqlDataReader doc) => new(doc.GetString(0), doc.GetString(1),
-        doc.IsDBNull(2) ? null : doc.GetString(2), doc.IsDBNull(3) ? null : doc.GetString(3));
+        doc.IsDBNull(2) ? null : doc.GetString(2), doc.IsDBNull(3) ? null : doc.GetString(3),
+        doc.FieldCount > 4 && !doc.IsDBNull(4) ? doc.GetString(4) : "Chưa bổ nhiệm");
 
     public static async Task<TrangKhoa> LayTrang(Phien phien, string tim, long trang, int co)
     {

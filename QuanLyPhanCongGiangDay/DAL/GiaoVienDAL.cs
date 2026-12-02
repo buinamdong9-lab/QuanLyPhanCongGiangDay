@@ -20,9 +20,10 @@ internal static class GiaoVienDAL
 
     private static GiaoVien Doc(SqlDataReader doc) => new(doc.GetString(0), doc.GetString(1),
         doc.GetDateTime(2), doc.IsDBNull(3) ? null : doc.GetString(3), doc.IsDBNull(4) ? null : doc.GetString(4),
-        doc.GetString(5), doc.IsDBNull(6) ? null : doc.GetString(6), doc.GetString(7), doc.GetInt32(8), doc.GetString(9), doc.GetString(10));
+        doc.GetString(5), doc.IsDBNull(6) ? null : doc.GetString(6), doc.GetString(7), doc.GetInt32(8), doc.GetString(9), doc.GetString(10),
+        doc.FieldCount > 11 && !doc.IsDBNull(11) ? doc.GetString(11) : "Chưa cấp TK");
 
-    public static async Task<TrangGiaoVien> LayTrang(Phien phien, string tim, string? locBoMon, string? trangThai, long trang, int co)
+    public static async Task<TrangGiaoVien> LayTrang(Phien phien, string tim, string? locBoMon, string? trangThai, long trang, int co, string? locVaiTro = null)
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = Lenh(conn, "LayTrang", phien);
@@ -31,6 +32,7 @@ internal static class GiaoVienDAL
         Chuoi(cmd, "@LocTrangThai", SqlDbType.NVarChar, 20, trangThai);
         cmd.Parameters.Add("@Trang", SqlDbType.BigInt).Value = trang;
         cmd.Parameters.Add("@CoTrang", SqlDbType.Int).Value = co;
+        Chuoi(cmd, "@LocVaiTro", SqlDbType.NVarChar, 30, locVaiTro);
         try
         {
             await conn.OpenAsync();

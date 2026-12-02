@@ -19,7 +19,8 @@ internal static class BoMonDAL
     }
 
     private static BoMon Doc(SqlDataReader doc) => new(doc.GetString(0), doc.GetString(1),
-        doc.IsDBNull(2) ? null : doc.GetString(2), doc.IsDBNull(3) ? null : doc.GetString(3), doc.GetString(4), doc.GetString(5));
+        doc.IsDBNull(2) ? null : doc.GetString(2), doc.IsDBNull(3) ? null : doc.GetString(3), doc.GetString(4), doc.GetString(5),
+        doc.FieldCount > 6 && !doc.IsDBNull(6) ? doc.GetString(6) : "Chưa bổ nhiệm");
 
     public static async Task<TrangBoMon> LayTrang(Phien phien, string tim, string? locKhoa, long trang, int co)
     {

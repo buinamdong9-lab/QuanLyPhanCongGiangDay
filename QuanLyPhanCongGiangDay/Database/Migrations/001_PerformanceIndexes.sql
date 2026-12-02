@@ -1,4 +1,4 @@
-SET QUOTED_IDENTIFIER ON;
+﻿SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
 
@@ -30,4 +30,10 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_LichGiangDay_MaPhong_
     CREATE NONCLUSTERED INDEX IX_LichGiangDay_MaPhong_TrangThai
         ON dbo.LICHGIANGDAY (MaPhong, TrangThai)
         INCLUDE (MaLHP, TietBatDau, TietKetThuc);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_LichGiangDay_NgayHocDesc_Tiet' AND object_id = OBJECT_ID(N'dbo.LICHGIANGDAY'))
+    CREATE NONCLUSTERED INDEX IX_LichGiangDay_NgayHocDesc_Tiet
+        ON dbo.LICHGIANGDAY (NgayHoc DESC, TietBatDau ASC, MaLich ASC)
+        INCLUDE (MaLHP, MaPhong, TrangThai, MaPC);
 GO

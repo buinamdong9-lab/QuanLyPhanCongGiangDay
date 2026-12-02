@@ -1,4 +1,4 @@
-SET QUOTED_IDENTIFIER ON;
+﻿SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
 CREATE OR ALTER PROCEDURE dbo.sp_NguoiDung_Them
@@ -18,7 +18,7 @@ BEGIN
         IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
             THROW 51001, N'Tài khoản không có quyền quản lý người dùng.', 1;
         IF NULLIF(LTRIM(RTRIM(@MaMoi)), '') IS NULL OR NULLIF(LTRIM(RTRIM(@TenDangNhap)), '') IS NULL
-           OR @VaiTro NOT IN (N'Admin', N'Trưởng khoa', N'Giảng viên')
+           OR @VaiTro NOT IN (N'Admin', N'Trưởng khoa', N'Chủ nhiệm bộ môn', N'Giảng viên')
            OR @TrangThai NOT IN (N'Hoạt động', N'Bị khóa')
            OR LEN(@MatKhauBam) <> 60 OR LEFT(@MatKhauBam, 4) NOT IN ('$2a$', '$2b$', '$2y$')
             THROW 51002, N'Thông tin tài khoản mới hoặc định dạng mật khẩu không hợp lệ.', 1;
@@ -55,7 +55,7 @@ BEGIN
         BEGIN TRANSACTION;
         IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
             THROW 51001, N'Tài khoản không có quyền quản lý người dùng.', 1;
-        IF @VaiTro NOT IN (N'Admin', N'Trưởng khoa', N'Giảng viên')
+        IF @VaiTro NOT IN (N'Admin', N'Trưởng khoa', N'Chủ nhiệm bộ môn', N'Giảng viên')
             THROW 51002, N'Vai trò người dùng không hợp lệ.', 1;
 
         DECLARE @VtHien nvarchar(30), @GvHien varchar(10);
@@ -165,7 +165,7 @@ BEGIN
         DECLARE @MkHien varchar(255), @TtHien nvarchar(20), @VtHien nvarchar(30);
         SELECT @MkHien = MatKhau, @TtHien = TrangThai, @VtHien = VaiTro
         FROM dbo.NGUOIDUNG WITH (UPDLOCK, HOLDLOCK) WHERE MaND = @MaND;
-        IF @MkHien IS NULL OR @TtHien <> N'Hoạt động' OR @VtHien NOT IN (N'Admin', N'Trưởng khoa', N'Giảng viên')
+        IF @MkHien IS NULL OR @TtHien <> N'Hoạt động' OR @VtHien NOT IN (N'Admin', N'Trưởng khoa', N'Chủ nhiệm bộ môn', N'Giảng viên')
             THROW 51001, N'Tài khoản không còn quyền đổi mật khẩu.', 1;
         IF @MkHien <> @MatKhauBamCu
             THROW 51003, N'Mật khẩu tài khoản vừa thay đổi ở phiên khác. Hãy thử lại.', 1;

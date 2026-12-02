@@ -22,7 +22,7 @@ internal static class ThongKeBLL
         return ThongKeDAL.LayTongHopHocKy(phien, hk, huy);
     }
 
-    public static bool CoQuyen(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa";
+    public static bool CoQuyen(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa" or "Chủ nhiệm bộ môn";
 
     private static void KiemTraQuyen(Phien phien)
     {

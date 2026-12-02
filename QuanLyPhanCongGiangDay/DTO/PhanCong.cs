@@ -26,7 +26,11 @@ internal sealed record GiaoVienPhanCong(
     string TenBM,
     string TrangThai,
     int DinhMucTiet,
-    int TongTietHK);
+    int TongTietHK,
+    string ChucVu = "Giảng viên")
+{
+    public string TaiGiangDay => DinhMucTiet > 0 ? $"{TongTietHK}/{DinhMucTiet}" : TongTietHK.ToString();
+}
 
 internal sealed record PhanCong(
     int MaPC,
@@ -39,7 +43,11 @@ internal sealed record PhanCong(
     int SoTietPhanCong,
     DateTime NgayPhanCong,
     string TrangThai,
-    string TrangThaiGV);
+    string TrangThaiGV,
+    string NguoiDeXuat = "",
+    string NguoiDuyet = "",
+    DateTime? NgayDuyet = null,
+    string LyDoTuChoi = "");
 
 internal sealed record TrangLopPhanCong(List<LopPhanCong> DanhSach, long Tong, long Trang);
 internal sealed record TrangGiaoVienPhanCong(List<GiaoVienPhanCong> DanhSach, long Tong, long Trang);

@@ -16,6 +16,7 @@ public partial class UcMonHoc : UserControl
     {
         InitializeComponent();
         dgv.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         cboCo.SelectedIndex = 1;
         CapNhatNut();
     }
@@ -29,15 +30,20 @@ public partial class UcMonHoc : UserControl
 
     private async Task TaiLai()
     {
-        var boMon = await MonHocBLL.ChonBoMon(_phien!);
+        var co = int.Parse(cboCo.Text);
+        var tBm = MonHocBLL.ChonBoMon(_phien!);
+        var tTrang = MonHocBLL.LayTrang(_phien!, _loc, _locBoMon, _trang, co);
+        await Task.WhenAll(tBm, tTrang);
         if (IsDisposed) return;
-        cboBoMon.DataSource = boMon;
-        var loc = new List<LuaChonBoMon> { new("", "Tất cả bộ môn") };
+
+        var boMon = tBm.Result;
+        ComboBoxTimKiemHelper.GanNguonNhanh(cboBoMon, boMon);
+        var loc = new List<LuaChonBoMon>(boMon.Count + 1) { new("", "Tất cả bộ môn") };
         loc.AddRange(boMon);
-        cboLocBoMon.DataSource = loc;
+        ComboBoxTimKiemHelper.GanNguonNhanh(cboLocBoMon, loc);
         cboLocBoMon.SelectedValue = _locBoMon ?? "";
         if (cboLocBoMon.SelectedIndex < 0) { cboLocBoMon.SelectedIndex = 0; _locBoMon = null; }
-        await Tai(_trang);
+        ApDungTrang(tTrang.Result, co);
     }
 
     private async Task Tai(long trang)
@@ -45,6 +51,11 @@ public partial class UcMonHoc : UserControl
         var co = int.Parse(cboCo.Text);
         var kq = await MonHocBLL.LayTrang(_phien!, _loc, _locBoMon, trang, co);
         if (IsDisposed) return;
+        ApDungTrang(kq, co);
+    }
+
+    private void ApDungTrang(TrangMonHoc kq, int co)
+    {
         _trang = kq.Trang;
         _cuoi = kq.Tong == 0 ? 1 : (kq.Tong - 1) / co + 1;
         dgv.DataSource = kq.DanhSach;
@@ -91,7 +102,7 @@ public partial class UcMonHoc : UserControl
     {
         if (_ban || _phien == null) return;
         _ban = true;
-        Enabled = false;
+        UseWaitCursor = true;
         try { await viec(); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
         {
@@ -100,7 +111,7 @@ public partial class UcMonHoc : UserControl
         finally
         {
             _ban = false;
-            if (!IsDisposed) { Enabled = true; CapNhatNut(); }
+            if (!IsDisposed) { UseWaitCursor = false; CapNhatNut(); }
         }
     }
 
@@ -127,13 +138,19 @@ public partial class UcMonHoc : UserControl
     {
         var monHoc = new MonHoc(txtMa.Text.Trim(), txtTen.Text.Trim(), (byte)nudTinChi.Value, (int)nudLT.Value, (int)nudTH.Value,
             cboBoMon.SelectedValue as string ?? "", cboBoMon.Text, 0);
+        bool laThem = _banGoc == null;
         await ThucHien(async () =>
         {
             await MonHocBLL.Luu(_phien!, _banGoc, monHoc);
             _sua = false;
             _banGoc = null;
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã lưu môn học {monHoc.MaMH}.";
+            bool timThay = UxDesktopHelper.ChonDongTheoMa(dgv, monHoc.MaMH);
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao,
+                laThem ? "Thêm môn học thành công" : "Cập nhật môn học thành công",
+                $"Đã lưu môn học {monHoc.MaMH} — {monHoc.TenMH}.",
+                hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: "Môn học vừa lưu không còn khớp bộ lọc bộ môn/từ khóa hiện tại.");
         });
     }
 
@@ -146,7 +163,8 @@ public partial class UcMonHoc : UserControl
         {
             await MonHocBLL.Xoa(_phien!, monHoc);
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã xóa môn học {monHoc.MaMH}.";
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, "Xóa môn học thành công",
+                $"Đã xóa môn học {monHoc.MaMH} — {monHoc.TenMH}.");
         });
     }
 

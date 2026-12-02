@@ -9,6 +9,7 @@ using Xunit;
 
 namespace QuanLyPhanCongGiangDay.Tests;
 
+[Collection("PerformanceSerial")]
 public sealed class DesignerPreviewTests
 {
     [Fact]
@@ -22,7 +23,7 @@ public sealed class DesignerPreviewTests
             .OrderBy(t => t.Name, StringComparer.Ordinal)
             .ToList();
 
-        Assert.Equal(19, guiTypes.Count);
+        Assert.Equal(20, guiTypes.Count);
 
         foreach (var type in guiTypes)
         {
@@ -234,7 +235,7 @@ public sealed class DesignerPreviewTests
                 .OrderBy(t => t.Name, StringComparer.Ordinal)
                 .ToList();
 
-            Assert.Equal(19, guiTypes.Count);
+            Assert.Equal(20, guiTypes.Count);
             var errors = new List<string>();
 
             foreach (var type in guiTypes)
@@ -270,7 +271,7 @@ public sealed class DesignerPreviewTests
         foreach (var ctrl in WalkAll(root))
         {
             if (ctrl is ScrollBar) continue;
-            if (insideMainForm && ctrl is UserControl && !ctrl.Visible) continue;
+            if (insideMainForm && ctrl is UserControl && !IsSelfVisible(ctrl)) continue;
             if (!IsEffectivelyVisible(ctrl, root)) continue;
 
             if (ctrl is Label lbl && string.IsNullOrEmpty(lbl.Text)) continue;
@@ -303,7 +304,7 @@ public sealed class DesignerPreviewTests
         foreach (Control child in parent.Controls)
         {
             if (child is ScrollBar) continue;
-            if (!child.Visible || child.Width <= 0 || child.Height <= 0) continue;
+            if (!IsSelfVisible(child) || child.Width <= 0 || child.Height <= 0) continue;
             if (child is Label lbl && string.IsNullOrEmpty(lbl.Text)) continue;
             visibleSiblings.Add(child);
             CheckSiblingOverlaps(screenName, child, errors);
@@ -339,13 +340,33 @@ public sealed class DesignerPreviewTests
             form.Location = new Point(-32000, -32000);
             form.Opacity = 0;
             form.WindowState = FormWindowState.Normal;
-            form.Show();
+            _ = form.Handle;
+            CreateChildHandles(form);
         }
         else
         {
             root.CreateControl();
         }
         root.PerformLayout();
+    }
+
+    private static readonly System.Reflection.MethodInfo GetControlStateMethod =
+        typeof(Control).GetMethod("GetState", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+
+    private static bool IsSelfVisible(Control ctrl) =>
+        (bool)GetControlStateMethod.Invoke(ctrl, new object[] { 2 })!;
+
+    private static void CreateChildHandles(Control parent)
+    {
+        foreach (Control child in parent.Controls)
+        {
+            if (IsSelfVisible(child))
+            {
+                _ = child.Handle;
+                if (child.HasChildren) CreateChildHandles(child);
+                child.PerformLayout();
+            }
+        }
     }
 
     private static IEnumerable<Control> WalkAll(Control root)
@@ -372,7 +393,7 @@ public sealed class DesignerPreviewTests
         for (Control? cur = ctrl; cur != null; cur = cur.Parent)
         {
             if (ReferenceEquals(cur, stopAt)) return true;
-            if (!cur.Visible) return false;
+            if (!IsSelfVisible(cur)) return false;
         }
         return true;
     }

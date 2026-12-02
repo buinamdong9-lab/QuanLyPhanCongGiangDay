@@ -16,6 +16,7 @@ public partial class UcBoMon : UserControl
     {
         InitializeComponent();
         dgv.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         cboCo.SelectedIndex = 1;
         CapNhatNut();
     }
@@ -24,20 +25,32 @@ public partial class UcBoMon : UserControl
     {
         if (_phien != null && _sua) return;
         _phien = phien;
+        bool coThemXoa = BoMonBLL.CoQuyenThemXoa(phien);
+        btnThem.Visible = btnXoa.Visible = coThemXoa;
+        CapNhatNut();
         await ThucHien(TaiLai);
     }
 
     private async Task TaiLai()
     {
-        var khoa = await BoMonBLL.ChonKhoa(_phien!);
+        var co = int.Parse(cboCo.Text);
+        var tKhoa = BoMonBLL.ChonKhoa(_phien!);
+        var tTrang = BoMonBLL.LayTrang(_phien!, _loc, _locKhoa, _trang, co);
+        await Task.WhenAll(tKhoa, tTrang);
         if (IsDisposed) return;
-        cboKhoa.DataSource = khoa;
-        var loc = new List<LuaChonKhoa> { new("", "Tất cả khoa") };
+
+        var khoa = tKhoa.Result;
+        bool laAdmin = _phien!.VaiTro == "Admin";
+        ComboBoxTimKiemHelper.GanNguonNhanh(cboKhoa, khoa);
+        var loc = laAdmin ? new List<LuaChonKhoa>(khoa.Count + 1) { new("", "Tất cả khoa") } : new List<LuaChonKhoa>(khoa.Count);
         loc.AddRange(khoa);
-        cboLocKhoa.DataSource = loc;
+        ComboBoxTimKiemHelper.GanNguonNhanh(cboLocKhoa, loc);
+        if (!laAdmin && khoa.Count > 0) _locKhoa = khoa[0].MaKhoa;
         cboLocKhoa.SelectedValue = _locKhoa ?? "";
-        if (cboLocKhoa.SelectedIndex < 0) { cboLocKhoa.SelectedIndex = 0; _locKhoa = null; }
-        await Tai(_trang);
+        if (cboLocKhoa.SelectedIndex < 0 && loc.Count > 0) { cboLocKhoa.SelectedIndex = 0; _locKhoa = laAdmin ? null : khoa.FirstOrDefault()?.MaKhoa; }
+        cboLocKhoa.Enabled = laAdmin;
+        cboKhoa.Enabled = laAdmin;
+        ApDungTrang(tTrang.Result, co);
     }
 
     private async Task Tai(long trang)
@@ -45,6 +58,11 @@ public partial class UcBoMon : UserControl
         var co = int.Parse(cboCo.Text);
         var kq = await BoMonBLL.LayTrang(_phien!, _loc, _locKhoa, trang, co);
         if (IsDisposed) return;
+        ApDungTrang(kq, co);
+    }
+
+    private void ApDungTrang(TrangBoMon kq, int co)
+    {
         _trang = kq.Trang;
         _cuoi = kq.Tong == 0 ? 1 : (kq.Tong - 1) / co + 1;
         dgv.DataSource = kq.DanhSach;
@@ -66,11 +84,13 @@ public partial class UcBoMon : UserControl
 
     private void CapNhatNut()
     {
+        bool coThemXoa = _phien != null && BoMonBLL.CoQuyenThemXoa(_phien);
         pnlNhap.Enabled = _sua;
         txtMa.ReadOnly = _banGoc != null;
         dgv.Enabled = pnlTim.Enabled = pnlTrang.Enabled = !_sua;
-        btnSua.Enabled = btnXoa.Enabled = !_sua && Chon != null;
-        btnThem.Enabled = !_sua;
+        btnSua.Enabled = !_sua && Chon != null;
+        btnXoa.Enabled = coThemXoa && !_sua && Chon != null;
+        btnThem.Enabled = coThemXoa && !_sua;
         btnLuu.Enabled = btnHuy.Enabled = _sua;
         btnDau.Enabled = btnTruoc.Enabled = _trang > 1;
         btnSau.Enabled = btnCuoi.Enabled = _trang < _cuoi;
@@ -90,7 +110,7 @@ public partial class UcBoMon : UserControl
     {
         if (_ban || _phien == null) return;
         _ban = true;
-        Enabled = false;
+        UseWaitCursor = true;
         try { await viec(); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
         {
@@ -99,7 +119,7 @@ public partial class UcBoMon : UserControl
         finally
         {
             _ban = false;
-            if (!IsDisposed) { Enabled = true; CapNhatNut(); }
+            if (!IsDisposed) { UseWaitCursor = false; CapNhatNut(); }
         }
     }
 
@@ -126,13 +146,19 @@ public partial class UcBoMon : UserControl
     {
         var boMon = new BoMon(txtMa.Text.Trim(), txtTen.Text.Trim(), TuyChon(txtDienThoai.Text), TuyChon(txtEmail.Text),
             cboKhoa.SelectedValue as string ?? "", cboKhoa.Text);
+        bool laThem = _banGoc == null;
         await ThucHien(async () =>
         {
             await BoMonBLL.Luu(_phien!, _banGoc, boMon);
             _sua = false;
             _banGoc = null;
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã lưu bộ môn {boMon.MaBM}.";
+            bool timThay = UxDesktopHelper.ChonDongTheoMa(dgv, boMon.MaBM);
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao,
+                laThem ? "Thêm bộ môn thành công" : "Cập nhật bộ môn thành công",
+                $"Đã lưu bộ môn {boMon.MaBM} — {boMon.TenBM}.",
+                hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: "Bộ môn vừa lưu không còn khớp bộ lọc khoa/từ khóa hiện tại.");
         });
     }
 
@@ -145,7 +171,8 @@ public partial class UcBoMon : UserControl
         {
             await BoMonBLL.Xoa(_phien!, boMon);
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã xóa bộ môn {boMon.MaBM}.";
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, "Xóa bộ môn thành công",
+                $"Đã xóa bộ môn {boMon.MaBM} — {boMon.TenBM}.");
         });
     }
 

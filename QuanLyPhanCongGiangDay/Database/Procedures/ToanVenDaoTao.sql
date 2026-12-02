@@ -1,4 +1,4 @@
-SET ANSI_NULLS ON;
+﻿SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
 CREATE OR ALTER TRIGGER dbo.trg_PhanCong_ChongTrungDuyet
@@ -11,9 +11,10 @@ BEGIN
         SELECT 1 FROM inserted AS i
         JOIN dbo.PHANCONGGIANGDAY AS p WITH (UPDLOCK, HOLDLOCK)
           ON p.MaGV = i.MaGV AND p.MaLHP = i.MaLHP AND p.MaPC <> i.MaPC
-        WHERE i.TrangThai = N'Đã duyệt' AND p.TrangThai = N'Đã duyệt'
+        WHERE i.TrangThai IN (N'Chờ duyệt', N'Đã duyệt')
+          AND p.TrangThai IN (N'Chờ duyệt', N'Đã duyệt')
     )
-        THROW 51004, N'Giáo viên đã có phân công đang duyệt trong lớp học phần.', 1;
+        THROW 51004, N'Giáo viên đã có phân công đang chờ duyệt hoặc đã duyệt trong lớp học phần.', 1;
 END;
 GO
 CREATE OR ALTER TRIGGER dbo.trg_Lich_NgayTrongHocKy

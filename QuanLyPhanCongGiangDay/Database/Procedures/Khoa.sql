@@ -1,4 +1,7 @@
-CREATE PROCEDURE dbo.sp_Khoa_LayTrang
+﻿SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
+GO
+CREATE OR ALTER PROCEDURE dbo.sp_Khoa_LayTrang
     @MaND varchar(10), @TuKhoa nvarchar(100), @Trang bigint, @CoTrang int
 AS
 BEGIN
@@ -16,9 +19,18 @@ BEGIN
         SET @TrangCuoi = CASE WHEN @Tong = 0 THEN 1 ELSE (@Tong - 1) / @CoTrang + 1 END;
         IF @Trang > @TrangCuoi SET @Trang = @TrangCuoi;
         SELECT @Tong AS Tong, @Trang AS Trang;
-        SELECT MaKhoa, TenKhoa, DienThoai, Email FROM dbo.KHOA
-        WHERE CHARINDEX(@TuKhoa, MaKhoa) > 0 OR CHARINDEX(@TuKhoa, TenKhoa) > 0 OR @TuKhoa = N''
-        ORDER BY MaKhoa OFFSET ((@Trang - 1) * @CoTrang) ROWS FETCH NEXT @CoTrang ROWS ONLY;
+        SELECT k.MaKhoa, k.TenKhoa, k.DienThoai, k.Email,
+               ISNULL(tk.TruongKhoa, N'Chưa bổ nhiệm') AS TruongKhoa
+        FROM dbo.KHOA AS k
+        OUTER APPLY (
+            SELECT STRING_AGG(CAST(gv.HoTen + N' (' + gv.MaGV + N')' AS nvarchar(max)), N', ') AS TruongKhoa
+            FROM dbo.NGUOIDUNG AS nd
+            JOIN dbo.GIAOVIEN AS gv ON gv.MaGV = nd.MaGV
+            JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
+            WHERE bm.MaKhoa = k.MaKhoa AND nd.VaiTro = N'Trưởng khoa' AND nd.TrangThai = N'Hoạt động'
+        ) AS tk
+        WHERE CHARINDEX(@TuKhoa, k.MaKhoa) > 0 OR CHARINDEX(@TuKhoa, k.TenKhoa) > 0 OR @TuKhoa = N''
+        ORDER BY k.MaKhoa OFFSET ((@Trang - 1) * @CoTrang) ROWS FETCH NEXT @CoTrang ROWS ONLY;
         COMMIT;
     END TRY
     BEGIN CATCH
@@ -28,7 +40,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_Khoa_LayTheoMa
+CREATE OR ALTER PROCEDURE dbo.sp_Khoa_LayTheoMa
     @MaND varchar(10), @MaKhoa varchar(10)
 AS
 BEGIN
@@ -38,7 +50,17 @@ BEGIN
         BEGIN TRANSACTION;
         IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
             THROW 51001, N'Tài khoản không có quyền quản lý khoa.', 1;
-        SELECT MaKhoa, TenKhoa, DienThoai, Email FROM dbo.KHOA WHERE MaKhoa = @MaKhoa;
+        SELECT k.MaKhoa, k.TenKhoa, k.DienThoai, k.Email,
+               ISNULL(tk.TruongKhoa, N'Chưa bổ nhiệm') AS TruongKhoa
+        FROM dbo.KHOA AS k
+        OUTER APPLY (
+            SELECT STRING_AGG(CAST(gv.HoTen + N' (' + gv.MaGV + N')' AS nvarchar(max)), N', ') AS TruongKhoa
+            FROM dbo.NGUOIDUNG AS nd
+            JOIN dbo.GIAOVIEN AS gv ON gv.MaGV = nd.MaGV
+            JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
+            WHERE bm.MaKhoa = k.MaKhoa AND nd.VaiTro = N'Trưởng khoa' AND nd.TrangThai = N'Hoạt động'
+        ) AS tk
+        WHERE k.MaKhoa = @MaKhoa;
         COMMIT;
     END TRY
     BEGIN CATCH
@@ -48,7 +70,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_Khoa_Them
+CREATE OR ALTER PROCEDURE dbo.sp_Khoa_Them
     @MaND varchar(10), @MaKhoa varchar(10), @TenKhoa nvarchar(100), @DienThoai varchar(15), @Email varchar(100)
 AS
 BEGIN
@@ -68,7 +90,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_Khoa_Sua
+CREATE OR ALTER PROCEDURE dbo.sp_Khoa_Sua
     @MaND varchar(10), @MaKhoa varchar(10), @TenKhoa nvarchar(100), @DienThoai varchar(15), @Email varchar(100),
     @TenCu nvarchar(100), @DienThoaiCu varchar(15), @EmailCu varchar(100)
 AS
@@ -91,7 +113,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_Khoa_Xoa
+CREATE OR ALTER PROCEDURE dbo.sp_Khoa_Xoa
     @MaND varchar(10), @MaKhoa varchar(10), @TenCu nvarchar(100), @DienThoaiCu varchar(15), @EmailCu varchar(100)
 AS
 BEGIN

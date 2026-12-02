@@ -17,6 +17,7 @@ public partial class UcNguoiDung : UserControl
     {
         InitializeComponent();
         ApDungGiaoDien();
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         CauHinhBang();
         cboCo.SelectedIndex = 1;
         cboLocVaiTro.SelectedIndex = 0;
@@ -29,11 +30,7 @@ public partial class UcNguoiDung : UserControl
     {
         if (_phien != null && _cheDo != 0) return;
         _phien = phien;
-        await ThucHien(async () =>
-        {
-            await NapGiaoVienAsync();
-            await Tai(_trang);
-        });
+        await ThucHien(() => Task.WhenAll(NapGiaoVienAsync(), Tai(_trang)));
     }
 
     private void CauHinhBang()
@@ -80,11 +77,7 @@ public partial class UcNguoiDung : UserControl
         _dangNap = true;
         try
         {
-            cboGiaoVien.DataSource = null;
-            cboGiaoVien.DisplayMember = nameof(LuaChonGvTaiKhoan.HienThi);
-            cboGiaoVien.ValueMember = nameof(LuaChonGvTaiKhoan.MaGV);
-            cboGiaoVien.DataSource = ds;
-            cboGiaoVien.SelectedIndex = 0;
+            ComboBoxTimKiemHelper.GanNguonNhanh(cboGiaoVien, ds, nameof(LuaChonGvTaiKhoan.HienThi), nameof(LuaChonGvTaiKhoan.MaGV), chonIndex: 0);
         }
         finally { _dangNap = false; }
     }
@@ -190,7 +183,11 @@ public partial class UcNguoiDung : UserControl
         {
             await NguoiDungBLL.DoiTrangThaiAsync(_phien!, nd, dich);
             await Tai(_trang);
-            if (!IsDisposed) { lblBao.ForeColor = MilitaryTheme.Primary; lblBao.Text = $"Đã chuyển {nd.TenDangNhap} sang trạng thái {dich}."; }
+            bool timThay = UxDesktopHelper.ChonDongTheoMa(dgv, nd.MaND);
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, "Đổi trạng thái tài khoản thành công",
+                $"Đã chuyển tài khoản {nd.TenDangNhap} sang trạng thái {dich}.",
+                hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: $"Tài khoản đã chuyển sang \"{dich}\" nên không còn khớp bộ lọc trạng thái hiện tại.");
         });
     }
 
@@ -199,17 +196,23 @@ public partial class UcNguoiDung : UserControl
         await ThucHien(async () =>
         {
             string? maGv = cboGiaoVien.SelectedValue is string s && !string.IsNullOrEmpty(s) ? s : null;
-            string ten = _cheDo == 1 ? txtTenDangNhap.Text.Trim() : _banGoc!.TenDangNhap;
-            if (_cheDo == 1)
+            int cheDo = _cheDo;
+            string maNd = cheDo == 1 ? txtMa.Text.Trim() : _banGoc!.MaND;
+            string ten = cheDo == 1 ? txtTenDangNhap.Text.Trim() : _banGoc!.TenDangNhap;
+            if (cheDo == 1)
                 await NguoiDungBLL.ThemAsync(_phien!, txtMa.Text, txtTenDangNhap.Text, cboVaiTro.Text, cboTrangThai.Text, maGv, txtMatKhau.Text, txtXacNhan.Text);
-            else if (_cheDo == 2)
+            else if (cheDo == 2)
                 await NguoiDungBLL.SuaAsync(_phien!, _banGoc!, cboVaiTro.Text, maGv);
             else
                 await NguoiDungBLL.DatLaiMatKhauAsync(_phien!, _banGoc!.MaND, txtMatKhau.Text, txtXacNhan.Text);
             _cheDo = 0;
             _banGoc = null;
             await Tai(_trang);
-            if (!IsDisposed) { lblBao.ForeColor = MilitaryTheme.Primary; lblBao.Text = $"Đã lưu thay đổi cho tài khoản {ten}."; }
+            bool timThay = UxDesktopHelper.ChonDongTheoMa(dgv, maNd);
+            string tieuDe = cheDo == 1 ? "Tạo tài khoản thành công" : cheDo == 2 ? "Cập nhật tài khoản thành công" : "Đặt lại mật khẩu thành công";
+            string tb = cheDo == 3 ? $"Đã đặt lại mật khẩu cho tài khoản {ten}." : $"Đã lưu tài khoản {ten} ({cboVaiTro.Text}).";
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, tieuDe, tb, hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: "Tài khoản vừa lưu không còn khớp bộ lọc vai trò/trạng thái hiện tại.");
         });
     }
 
@@ -217,7 +220,7 @@ public partial class UcNguoiDung : UserControl
     {
         if (_ban || _phien == null) return;
         _ban = true;
-        Enabled = false;
+        UseWaitCursor = true;
         try { await viec(); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
         {
@@ -230,7 +233,7 @@ public partial class UcNguoiDung : UserControl
         finally
         {
             _ban = false;
-            if (!IsDisposed) { Enabled = true; CapNhatNut(); }
+            if (!IsDisposed) { UseWaitCursor = false; CapNhatNut(); }
         }
     }
 

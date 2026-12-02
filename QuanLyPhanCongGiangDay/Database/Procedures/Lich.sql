@@ -1,4 +1,4 @@
-SET QUOTED_IDENTIFIER ON;
+﻿SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
 CREATE OR ALTER PROCEDURE dbo.sp_ThemLichGiangDay
@@ -12,7 +12,7 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
         IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
-            THROW 51001, N'Tài khoản không có quyền lập lịch giảng dạy.', 1;
+            THROW 51001, N'Chỉ Phòng Đào tạo (Admin) mới có quyền thêm buổi giảng dạy mới.', 1;
         IF @TrangThai NOT IN (N'Bình thường', N'Đã học', N'Nghỉ', N'Thi') OR @NgayHoc IS NULL
            OR @TietBatDau < 1 OR @TietBatDau > 12 OR @TietKetThuc < 1 OR @TietKetThuc > 12 OR @TietBatDau > @TietKetThuc
             THROW 51004, N'Ngày học, khoảng tiết (1-12) hoặc trạng thái buổi học không hợp lệ.', 1;
@@ -130,7 +130,13 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
+        DECLARE @VaiTroND nvarchar(30), @MaKhoaND varchar(10);
+        SELECT @VaiTroND = nd.VaiTro, @MaKhoaND = bmND.MaKhoa
+        FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
+        LEFT JOIN dbo.GIAOVIEN AS gvND ON gvND.MaGV = nd.MaGV
+        LEFT JOIN dbo.BOMON AS bmND ON bmND.MaBM = gvND.MaBM
+        WHERE nd.MaND = @MaND AND nd.VaiTro IN (N'Admin', N'Trưởng khoa') AND nd.TrangThai = N'Hoạt động';
+        IF @VaiTroND IS NULL
             THROW 51001, N'Tài khoản không có quyền lập lịch giảng dạy.', 1;
         IF @TrangThai NOT IN (N'Bình thường', N'Đã học', N'Nghỉ', N'Thi') OR @NgayHoc IS NULL
            OR @TietBatDau < 1 OR @TietBatDau > 12 OR @TietKetThuc < 1 OR @TietKetThuc > 12 OR @TietBatDau > @TietKetThuc
@@ -151,6 +157,11 @@ BEGIN
         SELECT @LockDummy = COUNT(*) FROM dbo.GIAOVIEN WITH (UPDLOCK, HOLDLOCK)
         WHERE MaGV IN (SELECT MaGV FROM dbo.PHANCONGGIANGDAY WITH (HOLDLOCK) WHERE MaLHP IN (@MaLHP, @MaLHPCu) AND TrangThai = N'Đã duyệt');
         SELECT @LockDummy = COUNT(*) FROM dbo.PHONGHOC WITH (UPDLOCK, HOLDLOCK) WHERE MaPhong IN (@MaPhong, @MaPhongCu);
+
+        IF @VaiTroND = N'Trưởng khoa' AND (@MaKhoaND IS NULL
+            OR NOT EXISTS (SELECT 1 FROM dbo.LOPHOCPHAN hp JOIN dbo.MONHOC mh ON mh.MaMH = hp.MaMH JOIN dbo.BOMON bm ON bm.MaBM = mh.MaBM WHERE hp.MaLHP = @MaLHPCu AND bm.MaKhoa = @MaKhoaND)
+            OR NOT EXISTS (SELECT 1 FROM dbo.LOPHOCPHAN hp JOIN dbo.MONHOC mh ON mh.MaMH = hp.MaMH JOIN dbo.BOMON bm ON bm.MaBM = mh.MaBM WHERE hp.MaLHP = @MaLHP AND bm.MaKhoa = @MaKhoaND))
+            THROW 51001, N'Trưởng khoa chỉ được sửa lịch giảng dạy của lớp học phần thuộc khoa mình.', 1;
 
         IF NOT EXISTS (
             SELECT 1 FROM dbo.LICHGIANGDAY WITH (UPDLOCK, HOLDLOCK)
@@ -278,7 +289,7 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
         IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
-            THROW 51001, N'Tài khoản không có quyền lập lịch giảng dạy.', 1;
+            THROW 51001, N'Chỉ Phòng Đào tạo (Admin) mới có quyền hủy buổi giảng dạy.', 1;
         DECLARE @KhoaNgay nvarchar(40) = N'MTA_LICH_' + CONVERT(nvarchar(10), @NgayCu, 120);
         EXEC sys.sp_getapplock @Resource = @KhoaNgay, @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 10000;
         IF NOT EXISTS (

@@ -5,11 +5,17 @@ namespace QuanLyPhanCongGiangDay.BLL;
 
 internal static class BoMonBLL
 {
-    public static bool CoQuyen(Phien phien) => phien.VaiTro == "Admin";
+    public static bool CoQuyen(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa";
+    public static bool CoQuyenThemXoa(Phien phien) => phien.VaiTro == "Admin";
 
     private static void KiemTraQuyen(Phien phien)
     {
         if (!CoQuyen(phien)) throw new UnauthorizedAccessException("Bạn không có quyền quản lý bộ môn.");
+    }
+
+    private static void KiemTraThemXoa(Phien phien, string hanhDong)
+    {
+        if (!CoQuyenThemXoa(phien)) throw new UnauthorizedAccessException($"Chỉ Phòng Đào tạo (Admin) mới có quyền {hanhDong} bộ môn.");
     }
 
     public static Task<TrangBoMon> LayTrang(Phien phien, string tim, string? locKhoa, long trang, int co)
@@ -29,6 +35,7 @@ internal static class BoMonBLL
     public static Task Luu(Phien phien, BoMon? cu, BoMon moi)
     {
         KiemTraQuyen(phien);
+        if (cu == null) KiemTraThemXoa(phien, "thêm");
         if (string.IsNullOrWhiteSpace(moi.MaBM) || moi.MaBM.Length > 20 ||
             string.IsNullOrWhiteSpace(moi.TenBM) || moi.TenBM.Length > 100)
             throw new ArgumentException("Nhập mã bộ môn (tối đa 20 ký tự) và tên bộ môn (tối đa 100 ký tự).");
@@ -41,7 +48,7 @@ internal static class BoMonBLL
 
     public static Task Xoa(Phien phien, BoMon cu)
     {
-        KiemTraQuyen(phien);
+        KiemTraThemXoa(phien, "xóa");
         return BoMonDAL.Ghi(phien, cu, null);
     }
 }

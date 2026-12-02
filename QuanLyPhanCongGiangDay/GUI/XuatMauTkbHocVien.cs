@@ -182,10 +182,9 @@ internal static class XuatMauTkbHocVien
 
     public static void GanLoc(ComboBox cbo, string macDinh, List<LuaChonTkb> nguon)
     {
-        var ds = new List<LuaChonTkb> { new("", macDinh) };
+        var ds = new List<LuaChonTkb>(nguon.Count + 1) { new("", macDinh) };
         ds.AddRange(nguon);
-        cbo.DataSource = ds;
-        cbo.SelectedIndex = 0;
+        ComboBoxTimKiemHelper.GanNguonNhanh(cbo, ds, chonIndex: 0, hoanNapWin32: true);
     }
 
     public static void NapLcnTheoKhoa(ComboBox cboLcn, List<LuaChonTkb> tatCaLcn, string? khoaHoc)
@@ -207,28 +206,119 @@ internal static class XuatMauTkbHocVien
     public static void HienLuoiTuan(
         DataGridView dgvTuan, Dictionary<(int, int), List<BuoiThoiKhoaBieu>> oTuan, DateTime dau, List<BuoiThoiKhoaBieu> ds)
     {
-        string[] thu = ["Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy", "Chủ nhật"];
-        for (int i = 0; i < thu.Length; i++)
-            dgvTuan.Columns[i + 1].HeaderText = $"{thu[i]}\n{dau.AddDays(i):dd/MM}";
-        for (int tiet = 1; tiet <= 12; tiet++)
-            dgvTuan.Rows.Add(tiet.ToString());
+        var oDulieu = new List<BuoiThoiKhoaBieu>?[12, 7];
+        var laThiO = new bool[12, 7];
+
         foreach (var buoi in ds)
         {
             int cot = (buoi.NgayHoc.Date - dau.Date).Days + 1;
             if (cot is < 1 or > 7) continue;
-            string gv = string.IsNullOrEmpty(buoi.GiaoVien) ? "Chưa phân công" : buoi.GiaoVien;
-            string nhanThi = buoi.TrangThai == "Thi" ? "[THI] " : "";
-            string noiDung = $"{nhanThi}{buoi.TenMH} · {buoi.MaPhong}\n{buoi.MaLHP} · {buoi.TrangThai}\n{gv}";
-            for (int tiet = buoi.TietBatDau; tiet <= buoi.TietKetThuc; tiet++)
+            bool laThi = buoi.TrangThai == "Thi";
+
+            int tuTiet = Math.Max(1, (int)buoi.TietBatDau);
+            int denTiet = Math.Min(12, (int)buoi.TietKetThuc);
+            for (int tiet = tuTiet; tiet <= denTiet; tiet++)
             {
-                var khoa = (tiet - 1, cot);
+                int r = tiet - 1;
+                int c = cot - 1;
+                var khoa = (r, cot);
                 if (!oTuan.TryGetValue(khoa, out var muc)) oTuan[khoa] = muc = [];
                 muc.Add(buoi);
-                var o = dgvTuan.Rows[tiet - 1].Cells[cot];
-                o.Value = o.Value == null ? noiDung : $"{o.Value}\n\n{noiDung}";
-                if (buoi.TrangThai == "Thi") o.Style.BackColor = Color.FromArgb(255, 236, 217);
+
+                oDulieu[r, c] ??= [];
+                oDulieu[r, c]!.Add(buoi);
+                if (laThi) laThiO[r, c] = true;
             }
         }
-        dgvTuan.ClearSelection();
+
+        string[] thu = ["Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy", "Chủ nhật"];
+        var cheDoCaoCu = dgvTuan.AutoSizeRowsMode;
+        dgvTuan.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+        dgvTuan.ShowCellToolTips = true;
+        try
+        {
+            dgvTuan.Rows.Clear();
+            for (int i = 0; i < thu.Length; i++)
+                dgvTuan.Columns[i + 1].HeaderText = $"{thu[i]}\n{dau.AddDays(i):dd/MM}";
+
+            var dong = new object[8];
+            for (int r = 0; r < 12; r++)
+            {
+                dong[0] = $"Tiết {r + 1}";
+                for (int c = 0; c < 7; c++)
+                    dong[c + 1] = TaoNhanO(oDulieu[r, c]);
+
+                int rowIdx = dgvTuan.Rows.Add(dong);
+                var row = dgvTuan.Rows[rowIdx];
+                row.Cells[0].Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                row.Cells[0].Style.ForeColor = Color.FromArgb(35, 61, 36);
+                for (int c = 0; c < 7; c++)
+                {
+                    var muc = oDulieu[r, c];
+                    if (muc == null || muc.Count == 0) continue;
+
+                    var cell = row.Cells[c + 1];
+                    cell.ToolTipText = TaoChuThichO(muc);
+                    cell.Style.BackColor = laThiO[r, c]
+                        ? Color.FromArgb(255, 236, 217)
+                        : Color.FromArgb(244, 248, 241);
+                }
+            }
+            dgvTuan.ClearSelection();
+        }
+        finally
+        {
+            dgvTuan.AutoSizeRowsMode = cheDoCaoCu;
+        }
     }
+
+    private static string TaoNhanO(List<BuoiThoiKhoaBieu>? muc)
+    {
+        if (muc == null || muc.Count == 0) return "";
+        if (muc.Count == 1)
+        {
+            var b = muc[0];
+            string nhan = b.TrangThai == "Thi" ? "[THI] " : b.TrangThai == "Nghỉ" ? "[NGHỈ] " : "";
+            string ghiChu = string.Equals(b.TrangThai, "Bình thường", StringComparison.OrdinalIgnoreCase)
+                ? RutGon(b.TenMH, 22)
+                : $"{b.TrangThai} · {RutGon(b.TenMH, 16)}";
+            return $"{nhan}{b.MaLHP}\n{b.MaPhong} · {ghiChu}";
+        }
+
+        const int toiDa = 3;
+        var sb = new System.Text.StringBuilder();
+        int hien = Math.Min(toiDa, muc.Count);
+        for (int i = 0; i < hien; i++)
+        {
+            var b = muc[i];
+            if (i > 0) sb.Append('\n');
+            string nhan = b.TrangThai == "Thi" ? "[THI] " : "";
+            sb.Append($"{nhan}{b.MaLHP} ({b.MaPhong})");
+        }
+        if (muc.Count > toiDa)
+            sb.Append($"\n+{muc.Count - toiDa} lớp khác…");
+        return sb.ToString();
+    }
+
+    private static string TaoChuThichO(List<BuoiThoiKhoaBieu> muc)
+    {
+        const int toiDa = 8;
+        var sb = new System.Text.StringBuilder();
+        int hien = Math.Min(toiDa, muc.Count);
+        for (int i = 0; i < hien; i++)
+        {
+            var b = muc[i];
+            if (i > 0) sb.AppendLine();
+            string gv = string.IsNullOrEmpty(b.GiaoVien) ? "Chưa phân công" : b.GiaoVien;
+            sb.Append($"{b.MaLHP} · {b.TenMH} · Phòng {b.MaPhong} · GV: {gv} ({b.TrangThai})");
+        }
+        if (muc.Count > toiDa)
+            sb.Append($"\n… và {muc.Count - toiDa} buổi khác.");
+        return sb.ToString();
+    }
+
+    private static string RutGon(string text, int maxLen) =>
+        string.IsNullOrEmpty(text) || text.Length <= maxLen
+            ? text
+            : text[..(maxLen - 1)] + "…";
 }

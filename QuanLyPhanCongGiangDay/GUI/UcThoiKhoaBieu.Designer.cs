@@ -133,7 +133,7 @@ partial class UcThoiKhoaBieu
         khung.RowStyles.Add(new RowStyle());
         khung.RowStyles.Add(new RowStyle());
         khung.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        khung.RowStyles.Add(new RowStyle());
+        khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         khung.Size = new Size(1160, 740);
         khung.TabIndex = 0;
         // 
@@ -240,7 +240,7 @@ partial class UcThoiKhoaBieu
         nay.Location = new Point(322, 6);
         nay.Margin = new Padding(0, 0, 8, 0);
         nay.Name = "nay";
-        nay.Size = new Size(92, 38);
+        nay.Size = new Size(106, 38);
         nay.TabIndex = 3;
         nay.Text = "Tuần này";
         nay.UseVisualStyleBackColor = false;
@@ -439,7 +439,7 @@ partial class UcThoiKhoaBieu
         cboCaMau.FormattingEnabled = true;
         cboCaMau.Location = new Point(1272, 7);
         cboCaMau.Name = "cboCaMau";
-        cboCaMau.Size = new Size(178, 33);
+        cboCaMau.Size = new Size(226, 33);
         cboCaMau.TabIndex = 9;
         cboCaMau.SelectedIndexChanged += CaMau_Changed;
         // 
@@ -450,7 +450,7 @@ partial class UcThoiKhoaBieu
         btnXemMauHv.FlatAppearance.BorderColor = Color.FromArgb(205, 213, 199);
         btnXemMauHv.FlatStyle = FlatStyle.Flat;
         btnXemMauHv.ForeColor = Color.FromArgb(35, 61, 36);
-        btnXemMauHv.Location = new Point(1412, 7);
+        btnXemMauHv.Location = new Point(1504, 7);
         btnXemMauHv.Name = "btnXemMauHv";
         btnXemMauHv.Size = new Size(106, 37);
         btnXemMauHv.TabIndex = 10;
@@ -464,7 +464,7 @@ partial class UcThoiKhoaBieu
         btnXuatPdfHv.BackColor = Color.FromArgb(53, 78, 50);
         btnXuatPdfHv.FlatStyle = FlatStyle.Flat;
         btnXuatPdfHv.ForeColor = Color.White;
-        btnXuatPdfHv.Location = new Point(1524, 7);
+        btnXuatPdfHv.Location = new Point(1616, 7);
         btnXuatPdfHv.Name = "btnXuatPdfHv";
         btnXuatPdfHv.Size = new Size(106, 37);
         btnXuatPdfHv.TabIndex = 11;
@@ -507,7 +507,7 @@ partial class UcThoiKhoaBieu
         dgvTuan.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         dgvTuan.BackgroundColor = Color.White;
         dgvTuan.BorderStyle = BorderStyle.None;
-        dgvTuan.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        dgvTuan.CellBorderStyle = DataGridViewCellBorderStyle.Single;
         dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
         dataGridViewCellStyle2.BackColor = Color.FromArgb(53, 78, 50);
         dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
@@ -737,18 +737,19 @@ partial class UcThoiKhoaBieu
         // 
         // lblChiTiet
         // 
-        lblChiTiet.AutoSize = true;
+        lblChiTiet.AutoEllipsis = true;
         lblChiTiet.BackColor = Color.White;
         lblChiTiet.Dock = DockStyle.Fill;
-        lblChiTiet.Font = new Font("Segoe UI", 10F);
+        lblChiTiet.Font = new Font("Segoe UI", 9.5F);
         lblChiTiet.ForeColor = Color.FromArgb(35, 61, 36);
         lblChiTiet.Location = new Point(20, 691);
         lblChiTiet.Margin = new Padding(0, 6, 0, 0);
         lblChiTiet.Name = "lblChiTiet";
         lblChiTiet.Padding = new Padding(10, 6, 10, 6);
-        lblChiTiet.Size = new Size(1120, 35);
+        lblChiTiet.Size = new Size(1120, 32);
         lblChiTiet.TabIndex = 6;
         lblChiTiet.Text = "Chọn một buổi học để xem chi tiết.";
+        lblChiTiet.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // UcThoiKhoaBieu
         // 

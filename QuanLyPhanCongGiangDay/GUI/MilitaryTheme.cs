@@ -21,12 +21,16 @@ internal static class MilitaryTheme
         bang.BackgroundColor = Color.White;
         bang.BorderStyle = BorderStyle.FixedSingle;
         bang.GridColor = Line;
-        bang.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        bang.CellBorderStyle = bang.Name == "dgvTuan"
+            ? DataGridViewCellBorderStyle.Single
+            : DataGridViewCellBorderStyle.SingleHorizontal;
         bang.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
         bang.EnableHeadersVisualStyles = false;
         bang.RowHeadersVisible = false;
-        bang.ColumnHeadersHeight = 36;
-        if (bang.RowTemplate.Height < 34) bang.RowTemplate.Height = 34;
+        bang.ColumnHeadersHeight = 38;
+        if (bang.RowTemplate.Height < 36) bang.RowTemplate.Height = 36;
+        foreach (DataGridViewColumn col in bang.Columns)
+            if (col.MinimumWidth < 50) col.MinimumWidth = 50;
 
         bang.ColumnHeadersDefaultCellStyle.BackColor = Secondary;
         bang.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
@@ -42,10 +46,13 @@ internal static class MilitaryTheme
         bang.DefaultCellStyle.Padding = new Padding(6, 2, 6, 2);
         bang.AlternatingRowsDefaultCellStyle.BackColor = SurfaceAlt;
         UxDesktopHelper.ApDungSapXepVaCanLeBang(bang);
+        AntdMilitaryDesignSystem.GanBadgeVaTienDoBang(bang);
     }
 
     public static void ChuanHoaTatCaBang(Control goc)
     {
+        AntdMilitaryDesignSystem.NangCapManHinh(goc);
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(goc);
         foreach (Control con in goc.Controls)
         {
             if (con is DataGridView bang)
@@ -54,6 +61,8 @@ internal static class MilitaryTheme
                 {
                     bang.ColumnHeadersDefaultCellStyle.SelectionBackColor = Secondary;
                     bang.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+                    foreach (DataGridViewColumn col in bang.Columns)
+                        if (col.MinimumWidth < 50) col.MinimumWidth = 50;
                 }
                 else
                 {

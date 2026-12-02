@@ -5,7 +5,7 @@ namespace QuanLyPhanCongGiangDay.BLL;
 
 internal static class LopHocPhanBLL
 {
-    public static bool CoQuyen(Phien phien) => phien.VaiTro == "Admin";
+    public static bool CoQuyen(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa";
 
     private static void KiemTraQuyen(Phien phien)
     {
@@ -13,14 +13,15 @@ internal static class LopHocPhanBLL
     }
 
     public static Task<TrangLopHocPhan> LayTrang(
-        Phien phien, string tim, string? locHk, string? locMh, string? locTrangThai, long trang, int co)
+        Phien phien, string tim, string? locHk, string? locMh, string? locTrangThai, long trang, int co, string? locBm = null)
     {
         KiemTraQuyen(phien);
-        if (tim.Length > 100 || (locHk != null && locHk.Length > 10) || (locMh != null && locMh.Length > 10) ||
+        if (tim.Length > 100 || (locHk != null && locHk.Length > 10) || (locBm != null && locBm.Length > 20) ||
+            (locMh != null && locMh.Length > 10) ||
             (locTrangThai != null && locTrangThai is not ("Đang mở" or "Đã đóng" or "Đã hủy")) ||
             trang < 1 || co is not (20 or 50 or 100))
             throw new ArgumentException("Bộ lọc hoặc kích thước trang không hợp lệ.");
-        return LopHocPhanDAL.LayTrang(phien, tim.Trim(), locHk, locMh, locTrangThai, trang, co);
+        return LopHocPhanDAL.LayTrang(phien, tim.Trim(), locHk, locMh, locTrangThai, trang, co, locBm);
     }
 
     public static Task<ChiTietLopHocPhan?> LayTheoMa(Phien phien, string maLhp)

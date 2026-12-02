@@ -11,7 +11,8 @@ internal static class NguoiDungBLL
     private static readonly ConcurrentDictionary<string, (int SoLanSai, DateTime? KhoaDen)> _trangThaiDangNhap = new(StringComparer.OrdinalIgnoreCase);
 
     public static bool CoQuyenQuanLy(Phien phien) => phien.VaiTro == "Admin";
-    public static bool CoQuyenDoiMatKhau(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa" or "Giảng viên";
+    public static bool CoQuyenDoiMatKhau(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa" or "Chủ nhiệm bộ môn" or "Giảng viên";
+    public static void LamAmKetNoiNgam() => DuLieu.LamAmKetNoiNgam();
 
     private static void KiemTraQuanLy(Phien phien)
     {
@@ -90,7 +91,7 @@ internal static class NguoiDungBLL
             return null;
         }
         XoaKhoaTam(tenDangNhap);
-        await NhatKyBLL.GhiAnToanAsync(tt.Phien, "Đăng nhập", "Tài khoản", tt.Phien.MaND, $"Đăng nhập hệ thống ({tt.Phien.VaiTro}).");
+        _ = NhatKyBLL.GhiAnToanAsync(tt.Phien, "Đăng nhập", "Tài khoản", tt.Phien.MaND, $"Đăng nhập hệ thống ({tt.Phien.VaiTro}).");
         return tt.Phien;
     }
 
@@ -105,7 +106,7 @@ internal static class NguoiDungBLL
     {
         KiemTraQuanLy(phien);
         if (tim.Length > 100 ||
-            (locVaiTro != null && locVaiTro is not ("Admin" or "Trưởng khoa" or "Giảng viên")) ||
+            (locVaiTro != null && locVaiTro is not ("Admin" or "Trưởng khoa" or "Chủ nhiệm bộ môn" or "Giảng viên")) ||
             (locTrangThai != null && locTrangThai is not ("Hoạt động" or "Bị khóa")) ||
             trang < 1 || co is not (20 or 50 or 100))
             throw new ArgumentException("Bộ lọc hoặc kích thước trang không hợp lệ.");
@@ -132,7 +133,7 @@ internal static class NguoiDungBLL
             throw new ArgumentException("Nhập mã người dùng (1–10 ký tự, không chứa khoảng trắng).");
         if (tenDangNhap.Length is < 3 or > 50 || CoKhoangTrang(tenDangNhap))
             throw new ArgumentException("Tên đăng nhập phải từ 3–50 ký tự và không chứa khoảng trắng.");
-        if (vaiTro is not ("Admin" or "Trưởng khoa" or "Giảng viên"))
+        if (vaiTro is not ("Admin" or "Trưởng khoa" or "Chủ nhiệm bộ môn" or "Giảng viên"))
             throw new ArgumentException("Vai trò người dùng không hợp lệ.");
         if (trangThai is not ("Hoạt động" or "Bị khóa"))
             throw new ArgumentException("Trạng thái tài khoản không hợp lệ.");
@@ -147,7 +148,7 @@ internal static class NguoiDungBLL
     public static async Task SuaAsync(Phien phien, NguoiDung cu, string vaiTro, string? maGv)
     {
         KiemTraQuanLy(phien);
-        if (vaiTro is not ("Admin" or "Trưởng khoa" or "Giảng viên"))
+        if (vaiTro is not ("Admin" or "Trưởng khoa" or "Chủ nhiệm bộ môn" or "Giảng viên"))
             throw new ArgumentException("Vai trò người dùng không hợp lệ.");
         maGv = string.IsNullOrWhiteSpace(maGv) ? null : maGv.Trim();
         if (maGv != null && maGv.Length > 10)

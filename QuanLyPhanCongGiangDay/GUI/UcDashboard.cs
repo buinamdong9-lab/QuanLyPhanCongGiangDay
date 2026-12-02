@@ -7,16 +7,17 @@ public partial class UcDashboard : UserControl
 {
     private Phien? _phien;
     private CancellationTokenSource? _huy;
-    private bool _dangNapBoLoc;
+    private bool _dangNapBoLoc, _daNapHocKy;
 
     public UcDashboard()
     {
         InitializeComponent();
         dgvBoMon.AutoGenerateColumns = dgvCanhBao.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         ApDungGiaoDien();
         cboHocKy.SelectedIndexChanged += async (_, _) =>
         {
-            if (!_dangNapBoLoc) await TaiDashboardAsync();
+            if (!_dangNapBoLoc && !ComboBoxTimKiemHelper.DangLoc(cboHocKy)) await TaiDashboardAsync();
         };
         btnTaiLai.Click += async (_, _) => await TaiDashboardAsync();
         dgvCanhBao.CellFormatting += ToMauCanhBao;
@@ -24,8 +25,9 @@ public partial class UcDashboard : UserControl
 
     internal async Task MoAsync(Phien phien)
     {
+        bool doiPhien = _phien?.MaND != phien.MaND;
         _phien = phien;
-        await TaiDashboardAsync(napHocKy: true);
+        await TaiDashboardAsync(napHocKy: !_daNapHocKy || doiPhien);
     }
 
     private async Task TaiDashboardAsync(bool napHocKy = false)
@@ -38,16 +40,21 @@ public partial class UcDashboard : UserControl
         lblBao.Text = "Đang tải tổng quan đào tạo...";
         try
         {
-            if (napHocKy || cboHocKy.Items.Count == 0)
-            {
-                var boLoc = await ThongKeBLL.ChonDuLieu(_phien, cts.Token);
-                if (IsDisposed || cts.IsCancellationRequested) return;
-                NapHocKy(boLoc.HocKy);
-            }
-            string? maHk = LayMaHocKyDangChon();
-            var duLieu = await ThongKeBLL.LayDashboard(_phien, maHk, cts.Token);
+            bool canHocKy = napHocKy || cboHocKy.Items.Count == 0;
+            string? maHk = canHocKy ? null : LayMaHocKyDangChon();
+
+            Task<DuLieuLocThongKe>? tLoc = canHocKy ? ThongKeBLL.ChonDuLieu(_phien, cts.Token) : null;
+            var tDash = ThongKeBLL.LayDashboard(_phien, maHk, cts.Token);
+            if (tLoc != null) await Task.WhenAll(tLoc, tDash);
+            else await tDash;
+
             if (IsDisposed || cts.IsCancellationRequested) return;
-            HienDuLieu(duLieu);
+            if (tLoc != null)
+            {
+                NapHocKy(tLoc.Result.HocKy);
+                _daNapHocKy = true;
+            }
+            HienDuLieu(tDash.Result);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (ex is UnauthorizedAccessException or ArgumentException or InvalidOperationException)
@@ -66,14 +73,11 @@ public partial class UcDashboard : UserControl
         _dangNapBoLoc = true;
         try
         {
-            var items = new List<LuaChonHocKy> { new("", "Tất cả học kỳ") };
+            var items = new List<LuaChonHocKy>(ds.Count + 1) { new("", "Tất cả học kỳ") };
             items.AddRange(ds);
-            cboHocKy.DataSource = null;
-            cboHocKy.DisplayMember = nameof(LuaChonHocKy.HienThi);
-            cboHocKy.ValueMember = nameof(LuaChonHocKy.MaHK);
-            cboHocKy.DataSource = items;
             int idx = maCu == null ? -1 : items.FindIndex(x => x.MaHK == maCu);
-            cboHocKy.SelectedIndex = idx >= 0 ? idx : 0;
+            ComboBoxTimKiemHelper.GanNguonNhanh(cboHocKy, items, nameof(LuaChonHocKy.HienThi), nameof(LuaChonHocKy.MaHK),
+                idx >= 0 ? idx : 0);
         }
         finally { _dangNapBoLoc = false; }
     }

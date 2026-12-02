@@ -11,6 +11,7 @@ public partial class Form1 : Form
     public Form1()
     {
         InitializeComponent();
+        AntdMilitaryDesignSystem.NangCapManHinh(this);
         txtTen.TextChanged += XoaThongBao;
         txtMatKhau.TextChanged += XoaThongBao;
     }

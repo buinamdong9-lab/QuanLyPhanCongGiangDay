@@ -63,12 +63,28 @@ public sealed class BllLogicUnitTests
     [Theory]
     [InlineData("Admin", true)]
     [InlineData("Trưởng khoa", true)]
+    [InlineData("Chủ nhiệm bộ môn", true)]
     [InlineData("Giảng viên", false)]
     [InlineData("Khác", false)]
-    public void ThongKeBLL_CoQuyen_ChiChoAdminVaTruongKhoa(string vaiTro, bool kyVong)
+    public void ThongKeBLL_CoQuyen_ChoAdminTruongKhoaVaChuNhiemBoMon(string vaiTro, bool kyVong)
     {
         var phien = new Phien("ND_T", "user", vaiTro);
         Assert.Equal(kyVong, ThongKeBLL.CoQuyen(phien));
+    }
+
+    [Theory]
+    [InlineData("Admin", true, true, true, true)]
+    [InlineData("Trưởng khoa", true, true, true, true)]
+    [InlineData("Chủ nhiệm bộ môn", true, true, false, false)]
+    [InlineData("Giảng viên", false, false, false, false)]
+    public void PhanCongVaLichBLL_PhanQuyenTheoQuyTrinh3Cap(
+        string vaiTro, bool xemPc, bool deXuatPc, bool duyetPc, bool lapLich)
+    {
+        var phien = new Phien("ND_T", "user", vaiTro);
+        Assert.Equal(xemPc, PhanCongBLL.CoQuyen(phien));
+        Assert.Equal(deXuatPc, PhanCongBLL.CoQuyenDeXuat(phien));
+        Assert.Equal(duyetPc, PhanCongBLL.CoQuyenDuyet(phien));
+        Assert.Equal(lapLich, LichBLL.CoQuyen(phien));
     }
 
     [Fact]

@@ -101,7 +101,7 @@ public sealed class DesignerSeparationTests
             .OrderBy(t => t.Name, StringComparer.Ordinal)
             .ToList();
 
-        Assert.Equal(19, screenTypes.Count);
+        Assert.Equal(20, screenTypes.Count);
         var screenNames = screenTypes.Select(t => t.Name).ToHashSet(StringComparer.Ordinal);
         var classToFiles = new Dictionary<string, List<(string Path, ClassDeclarationSyntax Decl)>>(StringComparer.Ordinal);
 

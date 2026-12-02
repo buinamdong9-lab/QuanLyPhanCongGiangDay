@@ -9,28 +9,84 @@ public partial class UcThoiKhoaBieu : UserControl
     private readonly CancellationTokenSource _huy = new();
     private readonly Dictionary<(int, int), List<BuoiThoiKhoaBieu>> _oTuan = new();
     private List<BuoiThoiKhoaBieu> _danhSach = [];
+    private List<BuoiThoiKhoaBieu> _hienThiHienTai = [];
     private List<LuaChonTkb> _tatCaLcn = [];
-    private bool _dangNapLoc, _tamDungTaiNgay;
+    private bool _dangNapLoc, _tamDungTaiNgay, _daNapBoLoc, _dangTai, _canGanDgvLich;
     internal event EventHandler<string>? TrangThaiKetNoi;
 
     public UcThoiKhoaBieu()
     {
         InitializeComponent();
         dgvLich.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
     }
 
     internal async Task MoAsync(Phien phien)
     {
+        bool doiPhien = _phien?.MaND != phien.MaND;
         _phien = phien;
         btnThemLich.Visible = LichBLL.CoQuyen(phien);
+        btnThemLich.Text = LichBLL.CoQuyenThemHuy(phien) ? "Thêm / Sửa" : "Sửa buổi";
         lblPhamVi.Text = phien.VaiTro switch
         {
             "Giảng viên" => "Lịch của các lớp bạn được phân công",
+            "Chủ nhiệm bộ môn" => "Lịch các môn học thuộc bộ môn của bạn",
             "Trưởng khoa" => "Lịch các môn học thuộc khoa của bạn",
             _ => "Lịch các lớp học phần toàn học viện"
         };
-        await NapBoLocAsync();
+
+        if (!_daNapBoLoc || doiPhien)
+        {
+            await MoLanDauSongSongAsync(phien);
+            return;
+        }
+
         if (!_huy.IsCancellationRequested && !IsDisposed) await TaiLichAsync();
+    }
+
+    private async Task MoLanDauSongSongAsync(Phien phien)
+    {
+        if (_dangTai) return;
+        _dangTai = true;
+        UseWaitCursor = true;
+        DateTime dau = DaoTao.DauTuan(dtpNgay.Value);
+        lblTrangThai.Text = "Đang tải lịch…";
+        try
+        {
+            var tBoLoc = LichBLL.ChonDuLieuThoiKhoaBieu(phien, _huy.Token);
+            var tLich = LichBLL.LayThoiKhoaBieuTuan(phien, dau, null, null, null, null, null, null, _huy.Token);
+            await Task.WhenAll(tBoLoc, tLich);
+            if (_huy.IsCancellationRequested || IsDisposed) return;
+
+            GanDuLieuBoLoc(phien, tBoLoc.Result);
+            _daNapBoLoc = true;
+
+            _danhSach = tLich.Result;
+            CapNhatGiaoDienTuan(dau, maHk: null, locKhoa: null);
+            TrangThaiKetNoi?.Invoke(this, "SQL Server · Đã tải dữ liệu");
+        }
+        catch (OperationCanceledException) when (_huy.IsCancellationRequested) { }
+        catch (UnauthorizedAccessException ex)
+        {
+            if (!_huy.IsCancellationRequested && !IsDisposed)
+            {
+                lblTrangThai.Text = ex.Message;
+                lblChiTiet.Text = ex.Message;
+            }
+        }
+        catch (Exception)
+        {
+            if (!_huy.IsCancellationRequested && !IsDisposed)
+            {
+                lblTrangThai.Text = "Không tải được lịch. Kiểm tra kết nối rồi chọn Tải lại.";
+                TrangThaiKetNoi?.Invoke(this, "SQL Server · Lỗi tải dữ liệu");
+            }
+        }
+        finally
+        {
+            _dangTai = false;
+            if (!IsDisposed) UseWaitCursor = false;
+        }
     }
 
     internal void XemDanhSach(bool danhSach)
@@ -38,24 +94,24 @@ public partial class UcThoiKhoaBieu : UserControl
         dgvTuan.Visible = !danhSach;
         dgvLich.Visible = danhSach;
         lblTieuDe.Text = danhSach ? "Danh sách buổi học" : "Thời khóa biểu";
+        if (danhSach && _canGanDgvLich)
+        {
+            dgvLich.DataSource = _hienThiHienTai;
+            _canGanDgvLich = false;
+        }
     }
 
     internal void HuyTai() => _huy.Cancel();
     private static string? TuyChon(ComboBox cbo) => cbo.SelectedValue is string s && !string.IsNullOrWhiteSpace(s) ? s : null;
 
-    private async Task NapBoLocAsync()
+    private void GanDuLieuBoLoc(Phien phien, DuLieuThoiKhoaBieu dl)
     {
-        if (_phien == null) return;
         _dangNapLoc = true;
         try
         {
-            var dl = await LichBLL.ChonDuLieuThoiKhoaBieu(_phien, _huy.Token);
-            if (_huy.IsCancellationRequested || IsDisposed) return;
-
-            var hk = new List<LuaChonHocKyLich> { new("", "Tất cả học kỳ", DateTime.Today, DateTime.Today) };
+            var hk = new List<LuaChonHocKyLich>(dl.HocKy.Count + 1) { new("", "Tất cả học kỳ", DateTime.Today, DateTime.Today) };
             hk.AddRange(dl.HocKy);
-            cboLocHocKy.DataSource = hk;
-            cboLocHocKy.SelectedIndex = 0;
+            ComboBoxTimKiemHelper.GanNguonNhanh(cboLocHocKy, hk, chonIndex: 0);
 
             _tatCaLcn = dl.LopChuyenNganh;
             XuatMauTkbHocVien.GanLoc(cboLocKhoaHoc, "Tất cả khóa", dl.KhoaHoc);
@@ -63,12 +119,12 @@ public partial class UcThoiKhoaBieu : UserControl
             XuatMauTkbHocVien.GanLoc(cboLocLhp, "Tất cả lớp HP", dl.LopHocPhan);
             XuatMauTkbHocVien.NapLcnTheoKhoa(cboLocLcn, _tatCaLcn, null);
 
-            if (_phien.VaiTro == "Giảng viên")
+            if (phien.VaiTro == "Giảng viên")
             {
-                cboLocGiaoVien.DataSource = dl.GiaoVien.Count > 0
+                object nguonGv = dl.GiaoVien.Count > 0
                     ? dl.GiaoVien
-                    : [new LuaChonTkb("", "(Chưa liên kết giáo viên)")];
-                cboLocGiaoVien.SelectedIndex = 0;
+                    : new List<LuaChonTkb> { new("", "(Chưa liên kết giáo viên)") };
+                ComboBoxTimKiemHelper.GanNguonNhanh(cboLocGiaoVien, nguonGv, chonIndex: 0);
                 cboLocGiaoVien.Enabled = false;
             }
             else
@@ -78,18 +134,35 @@ public partial class UcThoiKhoaBieu : UserControl
             }
             XuatMauTkbHocVien.NapCheDoKip(cboCaMau);
         }
-        catch (OperationCanceledException) when (_huy.IsCancellationRequested) { }
-        catch (Exception) when (!IsDisposed) { TrangThaiKetNoi?.Invoke(this, "SQL Server · Lỗi tải bộ lọc"); }
         finally { _dangNapLoc = false; }
+    }
+
+    private void CapNhatGiaoDienTuan(DateTime dau, string? maHk, string? locKhoa)
+    {
+        _oTuan.Clear();
+        var hienThi = XuatMauTkbHocVien.LocBuoiTuanTheoKip(_danhSach, XuatMauTkbHocVien.DocCaMau(cboCaMau), locKhoa, maHk);
+        _hienThiHienTai = hienThi;
+        if (dgvLich.Visible)
+        {
+            dgvLich.DataSource = hienThi;
+            _canGanDgvLich = false;
+        }
+        else
+        {
+            _canGanDgvLich = true;
+        }
+        XuatMauTkbHocVien.HienLuoiTuan(dgvTuan, _oTuan, dau, hienThi);
+        string soBuoi = hienThi.Count == 0 ? "Chưa có buổi học khớp bộ lọc" : $"{hienThi.Count} buổi học";
+        lblTrangThai.Text = $"{dau:dd/MM} – {dau.AddDays(6):dd/MM/yyyy}   ·   {soBuoi}";
+        lblChiTiet.Text = XuatMauTkbHocVien.ThongBaoChiTiet(hienThi, locKhoa, maHk);
     }
 
     private async Task TaiLichAsync()
     {
-        if (_phien == null || !pnlTuan.Enabled) return;
-        pnlTuan.Enabled = pnlLoc.Enabled = false;
+        if (_phien == null || _dangTai) return;
+        _dangTai = true;
+        UseWaitCursor = true;
         DateTime dau = DaoTao.DauTuan(dtpNgay.Value);
-        dgvTuan.Rows.Clear();
-        _oTuan.Clear();
         lblTrangThai.Text = "Đang tải lịch…";
         try
         {
@@ -99,12 +172,7 @@ public partial class UcThoiKhoaBieu : UserControl
                 maHk, locGv, TuyChon(cboLocPhong), TuyChon(cboLocLhp), TuyChon(cboLocLcn), locKhoa, _huy.Token);
             if (_huy.IsCancellationRequested || IsDisposed) return;
 
-            var hienThi = XuatMauTkbHocVien.LocBuoiTuanTheoKip(_danhSach, XuatMauTkbHocVien.DocCaMau(cboCaMau), locKhoa, maHk);
-            dgvLich.DataSource = hienThi;
-            XuatMauTkbHocVien.HienLuoiTuan(dgvTuan, _oTuan, dau, hienThi);
-            string soBuoi = hienThi.Count == 0 ? "Chưa có buổi học khớp bộ lọc" : $"{hienThi.Count} buổi học";
-            lblTrangThai.Text = $"{dau:dd/MM} – {dau.AddDays(6):dd/MM/yyyy}   ·   {soBuoi}";
-            lblChiTiet.Text = XuatMauTkbHocVien.ThongBaoChiTiet(hienThi, locKhoa, maHk);
+            CapNhatGiaoDienTuan(dau, maHk, locKhoa);
             TrangThaiKetNoi?.Invoke(this, "SQL Server · Đã tải dữ liệu");
         }
         catch (OperationCanceledException) when (_huy.IsCancellationRequested) { return; }
@@ -122,7 +190,8 @@ public partial class UcThoiKhoaBieu : UserControl
         }
         finally
         {
-            if (!IsDisposed) pnlTuan.Enabled = pnlLoc.Enabled = true;
+            _dangTai = false;
+            if (!IsDisposed) UseWaitCursor = false;
         }
     }
 
@@ -135,14 +204,24 @@ public partial class UcThoiKhoaBieu : UserControl
                 : "Ô trống · Không có buổi học vào khung tiết này.";
             return;
         }
-        var dong = new List<string>(muc.Count);
-        foreach (var b in muc)
+        if (muc.Count == 1)
         {
+            var b = muc[0];
             string lcn = string.IsNullOrEmpty(b.LopChuyenNganh) ? "Chưa ghép" : b.LopChuyenNganh;
             string gv = string.IsNullOrEmpty(b.GiaoVien) ? "Chưa phân công" : b.GiaoVien;
-            dong.Add($"#{b.MaLich} · {b.NgayHoc:dd/MM/yyyy} (tiết {b.TietBatDau}–{b.TietKetThuc}) · {b.MaLHP} ({b.TenMH}) · Phòng {b.MaPhong} · GV: {gv} · Lớp CN: {lcn} · {b.TrangThai}");
+            lblChiTiet.Text = $"#{b.MaLich} · {b.NgayHoc:dd/MM/yyyy} (tiết {b.TietBatDau}–{b.TietKetThuc}) · {b.MaLHP} ({b.TenMH}) · Phòng {b.MaPhong} · GV: {gv} · Lớp CN: {lcn} · {b.TrangThai}";
+            return;
         }
-        lblChiTiet.Text = string.Join("  |  ", dong);
+
+        const int toiDa = 3;
+        var tomTat = new List<string>(toiDa);
+        for (int i = 0; i < Math.Min(toiDa, muc.Count); i++)
+        {
+            var b = muc[i];
+            tomTat.Add($"{b.MaLHP} ({b.MaPhong})");
+        }
+        string duoi = muc.Count > toiDa ? $" và +{muc.Count - toiDa} lớp khác" : "";
+        lblChiTiet.Text = $"{muc.Count} buổi cùng khung tiết: {string.Join(", ", tomTat)}{duoi} · Rê chuột lên ô hoặc dùng bộ lọc phía trên để xem chi tiết từng lớp.";
     }
 
     private void O_TuanClick(object? sender, DataGridViewCellEventArgs e)
@@ -172,13 +251,20 @@ public partial class UcThoiKhoaBieu : UserControl
 
     private async Task MoHopThoaiLichAsync(int? maLichSua, DateTime ngay, int tiet)
     {
-        if (_phien == null || !LichBLL.CoQuyen(_phien) || !pnlTuan.Enabled) return;
+        if (_phien == null || !LichBLL.CoQuyen(_phien) || _dangTai) return;
+        if (!maLichSua.HasValue && !LichBLL.CoQuyenThemHuy(_phien))
+        {
+            lblChiTiet.Text = "Trưởng khoa chỉ được sửa buổi học đã có — hãy nhấp đúp trực tiếp vào 1 buổi hoặc chọn buổi ở Danh sách buổi học.";
+            return;
+        }
         try
         {
-            var dl = await LichBLL.ChonDuLieu(_phien);
-            LichGiangDay? banGoc = maLichSua.HasValue ? await LichBLL.LayTheoMa(_phien, maLichSua.Value) : null;
+            var tDl = LichBLL.ChonDuLieu(_phien);
+            Task<LichGiangDay?>? tSua = maLichSua.HasValue ? LichBLL.LayTheoMa(_phien, maLichSua.Value) : null;
+            if (tSua != null) await Task.WhenAll(tDl, tSua);
+            else await tDl;
             if (IsDisposed) return;
-            using var frm = new FrmThemLichGiangDay(_phien, dl, banGoc, ngay, tiet);
+            using var frm = new FrmThemLichGiangDay(_phien, tDl.Result, tSua?.Result, ngay, tiet);
             if (frm.ShowDialog(this) == DialogResult.OK && !IsDisposed) await TaiLichAsync();
         }
         catch (Exception) when (!IsDisposed) { lblChiTiet.Text = "Không mở được hộp thoại lập lịch."; }
@@ -186,7 +272,7 @@ public partial class UcThoiKhoaBieu : UserControl
 
     private void LocHocKy_Changed(object? sender, EventArgs e)
     {
-        if (_dangNapLoc || cboLocHocKy.SelectedItem is not LuaChonHocKyLich hk || string.IsNullOrEmpty(hk.MaHK)) return;
+        if (_dangNapLoc || ComboBoxTimKiemHelper.DangLoc(cboLocHocKy) || cboLocHocKy.SelectedItem is not LuaChonHocKyLich hk || string.IsNullOrEmpty(hk.MaHK)) return;
         DateTime cur = dtpNgay.Value.Date;
         if (cur < hk.NgayBatDau.Date || cur > hk.NgayKetThuc.Date)
         {
@@ -205,9 +291,10 @@ public partial class UcThoiKhoaBieu : UserControl
         await TaiLichAsync();
     }
 
-    private async void CaMau_Changed(object? sender, EventArgs e)
+    private void CaMau_Changed(object? sender, EventArgs e)
     {
-        if (!_dangNapLoc && _phien != null) await TaiLichAsync();
+        if (!_dangNapLoc && _phien != null && !_dangTai)
+            CapNhatGiaoDienTuan(DaoTao.DauTuan(dtpNgay.Value), TuyChon(cboLocHocKy), TuyChon(cboLocKhoaHoc));
     }
 
     private async void XoaLoc_Click(object? sender, EventArgs e)

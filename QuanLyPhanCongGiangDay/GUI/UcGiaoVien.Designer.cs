@@ -50,6 +50,8 @@ partial class UcGiaoVien
     private Label lblDinhMuc = null!;
     private NumericUpDown nudDinhMuc = null!;
     private ComboBox cboLocTrangThai = null!;
+    private ComboBox cboLocVaiTro = null!;
+    private DataGridViewTextBoxColumn colVaiTro = null!;
     private DataGridViewTextBoxColumn colTrangThai = null!;
     private DataGridViewTextBoxColumn colEmail = null!;
     private DataGridViewTextBoxColumn colDinhMucTiet = null!;
@@ -73,6 +75,7 @@ partial class UcGiaoVien
         lblDinhMuc = new Label();
         nudDinhMuc = new NumericUpDown();
         cboLocTrangThai = new ComboBox();
+        cboLocVaiTro = new ComboBox();
         khung = new TableLayoutPanel();
         lblTieuDe = new Label();
         pnlTim = new FlowLayoutPanel();
@@ -96,6 +99,7 @@ partial class UcGiaoVien
         dgv = new DataGridView();
         colMaGV = new DataGridViewTextBoxColumn();
         colHoTen = new DataGridViewTextBoxColumn();
+        colVaiTro = new DataGridViewTextBoxColumn();
         colBoMon = new DataGridViewTextBoxColumn();
         colEmail = new DataGridViewTextBoxColumn();
         colDinhMucTiet = new DataGridViewTextBoxColumn();
@@ -265,10 +269,22 @@ partial class UcGiaoVien
         cboLocTrangThai.AccessibleName = "Lọc theo trạng thái";
         cboLocTrangThai.DropDownStyle = ComboBoxStyle.DropDownList;
         cboLocTrangThai.Items.AddRange(new object[] { "Tất cả trạng thái", "Đang giảng dạy", "Tạm nghỉ", "Đã nghỉ việc" });
-        cboLocTrangThai.Location = new Point(415, 3);
+        cboLocTrangThai.Location = new Point(554, 3);
         cboLocTrangThai.Name = "cboLocTrangThai";
-        cboLocTrangThai.Size = new Size(150, 33);
-        cboLocTrangThai.TabIndex = 2;
+        cboLocTrangThai.Size = new Size(152, 33);
+        cboLocTrangThai.TabIndex = 3;
+        cboLocTrangThai.SelectedIndexChanged += LocNhanh_Changed;
+        // 
+        // cboLocVaiTro
+        // 
+        cboLocVaiTro.AccessibleName = "Lọc theo chức vụ";
+        cboLocVaiTro.DropDownStyle = ComboBoxStyle.DropDownList;
+        cboLocVaiTro.Items.AddRange(new object[] { "Tất cả chức vụ", "Trưởng khoa", "Chủ nhiệm bộ môn", "Giảng viên", "Chưa cấp TK" });
+        cboLocVaiTro.Location = new Point(380, 3);
+        cboLocVaiTro.Name = "cboLocVaiTro";
+        cboLocVaiTro.Size = new Size(168, 33);
+        cboLocVaiTro.TabIndex = 2;
+        cboLocVaiTro.SelectedIndexChanged += LocNhanh_Changed;
         // 
         // khung
         // 
@@ -314,6 +330,7 @@ partial class UcGiaoVien
         pnlTim.AutoSizeMode = AutoSizeMode.GrowAndShrink;
         pnlTim.Controls.Add(txtTim);
         pnlTim.Controls.Add(cboLocBoMon);
+        pnlTim.Controls.Add(cboLocVaiTro);
         pnlTim.Controls.Add(cboLocTrangThai);
         pnlTim.Controls.Add(btnTim);
         pnlTim.Controls.Add(btnMoi);
@@ -329,7 +346,7 @@ partial class UcGiaoVien
         txtTim.MaxLength = 100;
         txtTim.Name = "txtTim";
         txtTim.PlaceholderText = "Mã, họ tên hoặc email";
-        txtTim.Size = new Size(220, 32);
+        txtTim.Size = new Size(190, 32);
         txtTim.TabIndex = 0;
         txtTim.KeyDown += Tim_KeyDown;
         // 
@@ -338,21 +355,22 @@ partial class UcGiaoVien
         cboLocBoMon.AccessibleName = "Lọc theo bộ môn";
         cboLocBoMon.DisplayMember = "TenBM";
         cboLocBoMon.DropDownStyle = ComboBoxStyle.DropDownList;
-        cboLocBoMon.Location = new Point(229, 3);
+        cboLocBoMon.Location = new Point(199, 3);
         cboLocBoMon.Name = "cboLocBoMon";
-        cboLocBoMon.Size = new Size(180, 33);
+        cboLocBoMon.Size = new Size(175, 33);
         cboLocBoMon.TabIndex = 1;
         cboLocBoMon.ValueMember = "MaBM";
+        cboLocBoMon.SelectedIndexChanged += LocNhanh_Changed;
         // 
         // btnTim
         // 
         btnTim.AutoSize = true;
         btnTim.BackColor = Color.White;
         btnTim.FlatStyle = FlatStyle.Flat;
-        btnTim.Location = new Point(571, 3);
+        btnTim.Location = new Point(712, 3);
         btnTim.Name = "btnTim";
         btnTim.Size = new Size(100, 40);
-        btnTim.TabIndex = 2;
+        btnTim.TabIndex = 4;
         btnTim.Text = "Tìm kiếm";
         btnTim.UseVisualStyleBackColor = false;
         btnTim.Click += Tim_Click;
@@ -362,10 +380,10 @@ partial class UcGiaoVien
         btnMoi.AutoSize = true;
         btnMoi.BackColor = Color.White;
         btnMoi.FlatStyle = FlatStyle.Flat;
-        btnMoi.Location = new Point(677, 3);
+        btnMoi.Location = new Point(818, 3);
         btnMoi.Name = "btnMoi";
         btnMoi.Size = new Size(96, 40);
-        btnMoi.TabIndex = 3;
+        btnMoi.TabIndex = 5;
         btnMoi.Text = "Làm mới";
         btnMoi.UseVisualStyleBackColor = false;
         btnMoi.Click += Moi_Click;
@@ -570,7 +588,7 @@ partial class UcGiaoVien
         dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
         dgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
         dgv.ColumnHeadersHeight = 29;
-        dgv.Columns.AddRange(new DataGridViewColumn[] { colMaGV, colHoTen, colBoMon, colEmail, colDinhMucTiet, colTrangThai });
+        dgv.Columns.AddRange(new DataGridViewColumn[] { colMaGV, colHoTen, colVaiTro, colBoMon, colEmail, colDinhMucTiet, colTrangThai });
         dgv.Dock = DockStyle.Fill;
         dgv.EnableHeadersVisualStyles = false;
         dgv.Location = new Point(19, 365);
@@ -596,6 +614,12 @@ partial class UcGiaoVien
         colHoTen.DataPropertyName = "HoTen";
         colHoTen.HeaderText = "Họ tên";
         colHoTen.Name = "colHoTen";
+        // 
+        // colVaiTro
+        // 
+        colVaiTro.DataPropertyName = "VaiTro";
+        colVaiTro.HeaderText = "Chức vụ";
+        colVaiTro.Name = "colVaiTro";
         // 
         // colBoMon
         // 

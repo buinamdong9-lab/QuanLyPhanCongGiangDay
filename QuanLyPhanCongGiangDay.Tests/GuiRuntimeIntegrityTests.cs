@@ -19,7 +19,7 @@ public sealed class GuiRuntimeIntegrityTests
         ["UcLopChuyenNganh.dgv"] = typeof(LopChuyenNganh),
         ["UcLopHocPhan.dgv"] = typeof(LopHocPhan),
         ["UcPhanCongGiangDay.dgvLop"] = typeof(LopPhanCong),
-        ["UcPhanCongGiangDay.dgvGiaoVien"] = typeof(GiaoVienPhanCong),
+        ["FrmPhanCongGiaoVien.dgvGiaoVien"] = typeof(GiaoVienPhanCong),
         ["UcPhanCongGiangDay.dgvPhanCong"] = typeof(PhanCong),
         ["UcLichGiangDay.dgvDanhSach"] = typeof(LichGiangDay),
         ["UcThoiKhoaBieu.dgvLich"] = typeof(BuoiThoiKhoaBieu),
@@ -47,6 +47,9 @@ public sealed class GuiRuntimeIntegrityTests
         var dl = new DuLieuLich([], [], [], []);
         using var internalForm = new FrmThemLichGiangDay(phien, dl, null);
         Assert.NotNull(internalForm);
+        var lopMau = new LopPhanCong("LHP001", "Lớp mẫu", "MH001", "Môn mẫu", "BM01", "Bộ môn mẫu", "KH01", "Khoa mẫu", "HK1", "HK1", 45, 0, 0, 45, 0, "Chưa phân công");
+        using var internalPcForm = new FrmPhanCongGiaoVien(phien, lopMau, null, null, null, null);
+        Assert.NotNull(internalPcForm);
 
         return list;
     }
@@ -68,7 +71,7 @@ public sealed class GuiRuntimeIntegrityTests
             var screens = CreateAll18Screens();
             try
             {
-                Assert.Equal(19, screens.Count);
+                Assert.Equal(20, screens.Count);
                 var errors = new List<string>();
                 foreach (var ctrl in screens)
                 {

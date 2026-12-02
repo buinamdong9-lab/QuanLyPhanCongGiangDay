@@ -1,4 +1,4 @@
-SET QUOTED_IDENTIFIER ON;
+﻿SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
 CREATE OR ALTER PROCEDURE dbo.sp_ThongKe_ChonDuLieu
@@ -9,22 +9,29 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        DECLARE @VaiTro nvarchar(30), @MaKhoaND varchar(10);
-        SELECT @VaiTro = nd.VaiTro, @MaKhoaND = bm.MaKhoa
+        DECLARE @VaiTro nvarchar(30), @MaKhoaND varchar(10), @MaBMND varchar(20);
+        SELECT @VaiTro = nd.VaiTro, @MaKhoaND = bm.MaKhoa, @MaBMND = gv.MaBM
         FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
         LEFT JOIN dbo.GIAOVIEN AS gv ON gv.MaGV = nd.MaGV
         LEFT JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
-        WHERE nd.MaND = @MaND AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa');
+        WHERE nd.MaND = @MaND AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa', N'Chủ nhiệm bộ môn');
         IF @VaiTro IS NULL
             THROW 51001, N'Tài khoản không có quyền xem thống kê đào tạo.', 1;
         IF @VaiTro = N'Trưởng khoa' AND @MaKhoaND IS NULL SET @MaKhoaND = '';
+        IF @VaiTro = N'Chủ nhiệm bộ môn' BEGIN IF @MaKhoaND IS NULL SET @MaKhoaND = ''; IF @MaBMND IS NULL SET @MaBMND = ''; END
         SELECT MaHK, TenHK + N' (' + NamHoc + N')' AS HienThi FROM dbo.HOCKY ORDER BY NgayBatDau DESC, MaHK;
         SELECT MaKhoa, TenKhoa FROM dbo.KHOA WHERE @VaiTro = N'Admin' OR MaKhoa = @MaKhoaND ORDER BY TenKhoa, MaKhoa;
-        SELECT MaBM, TenBM, MaKhoa FROM dbo.BOMON WHERE @VaiTro = N'Admin' OR MaKhoa = @MaKhoaND ORDER BY TenBM, MaBM;
+        SELECT MaBM, TenBM, MaKhoa FROM dbo.BOMON
+        WHERE @VaiTro = N'Admin'
+           OR (@VaiTro = N'Trưởng khoa' AND MaKhoa = @MaKhoaND)
+           OR (@VaiTro = N'Chủ nhiệm bộ môn' AND MaBM = @MaBMND)
+        ORDER BY TenBM, MaBM;
         SELECT gv.MaGV, gv.HoTen + N' (' + gv.MaGV + N')' AS HienThi
         FROM dbo.GIAOVIEN AS gv
         JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
-        WHERE @VaiTro = N'Admin' OR bm.MaKhoa = @MaKhoaND
+        WHERE @VaiTro = N'Admin'
+           OR (@VaiTro = N'Trưởng khoa' AND bm.MaKhoa = @MaKhoaND)
+           OR (@VaiTro = N'Chủ nhiệm bộ môn' AND gv.MaBM = @MaBMND)
         ORDER BY gv.HoTen, gv.MaGV;
         COMMIT;
     END TRY
@@ -62,12 +69,12 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        DECLARE @VaiTro nvarchar(30), @MaKhoaND varchar(10);
-        SELECT @VaiTro = nd.VaiTro, @MaKhoaND = bm.MaKhoa
+        DECLARE @VaiTro nvarchar(30), @MaKhoaND varchar(10), @MaBMND varchar(20);
+        SELECT @VaiTro = nd.VaiTro, @MaKhoaND = bm.MaKhoa, @MaBMND = gv.MaBM
         FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
         LEFT JOIN dbo.GIAOVIEN AS gv ON gv.MaGV = nd.MaGV
         LEFT JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
-        WHERE nd.MaND = @MaND AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa');
+        WHERE nd.MaND = @MaND AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa', N'Chủ nhiệm bộ môn');
         IF @VaiTro IS NULL
             THROW 51001, N'Tài khoản không có quyền xem thống kê đào tạo.', 1;
         IF @VaiTro = N'Trưởng khoa'
@@ -75,6 +82,14 @@ BEGIN
             IF @LocKhoa IS NOT NULL AND (@MaKhoaND IS NULL OR @LocKhoa <> @MaKhoaND)
                 THROW 51001, N'Trưởng khoa chỉ được phép xem báo cáo thuộc khoa của mình.', 1;
             SET @LocKhoa = ISNULL(@MaKhoaND, '');
+        END
+        ELSE IF @VaiTro = N'Chủ nhiệm bộ môn'
+        BEGIN
+            IF (@LocKhoa IS NOT NULL AND (@MaKhoaND IS NULL OR @LocKhoa <> @MaKhoaND))
+               OR (@LocBM IS NOT NULL AND (@MaBMND IS NULL OR @LocBM <> @MaBMND))
+                THROW 51001, N'Chủ nhiệm bộ môn chỉ được phép xem báo cáo thuộc bộ môn của mình.', 1;
+            SET @LocKhoa = ISNULL(@MaKhoaND, '');
+            SET @LocBM = ISNULL(@MaBMND, '');
         END
         IF @LoaiBaoCao NOT IN ('KhoiLuongGV', 'LopThieuTiet', 'SuDungPhong', 'GiaoVienTheoMon')
            OR @Trang < 1 OR @CoTrang NOT IN (20, 50, 100)

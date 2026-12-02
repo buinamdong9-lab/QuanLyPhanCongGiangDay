@@ -5,7 +5,7 @@ namespace QuanLyPhanCongGiangDay.BLL;
 
 internal static class MonHocBLL
 {
-    public static bool CoQuyen(Phien phien) => phien.VaiTro == "Admin";
+    public static bool CoQuyen(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa";
 
     private static void KiemTraQuyen(Phien phien)
     {

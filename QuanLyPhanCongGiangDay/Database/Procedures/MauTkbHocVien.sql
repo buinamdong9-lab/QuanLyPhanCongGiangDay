@@ -1,4 +1,4 @@
-SET QUOTED_IDENTIFIER ON;
+﻿SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
 
@@ -17,14 +17,14 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
 
-        DECLARE @VaiTro nvarchar(30), @MaGV varchar(10), @MaKhoa varchar(10);
-        SELECT @VaiTro = nd.VaiTro, @MaGV = nd.MaGV, @MaKhoa = bm.MaKhoa
+        DECLARE @VaiTro nvarchar(30), @MaGV varchar(10), @MaKhoa varchar(10), @MaBM varchar(20);
+        SELECT @VaiTro = nd.VaiTro, @MaGV = nd.MaGV, @MaKhoa = bm.MaKhoa, @MaBM = gv.MaBM
         FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
         LEFT JOIN dbo.GIAOVIEN AS gv ON gv.MaGV = nd.MaGV
         LEFT JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
         WHERE nd.MaND = @MaND
           AND nd.TrangThai = N'Hoạt động'
-          AND nd.VaiTro IN (N'Admin', N'Trưởng khoa', N'Giảng viên');
+          AND nd.VaiTro IN (N'Admin', N'Trưởng khoa', N'Chủ nhiệm bộ môn', N'Giảng viên');
 
         IF @VaiTro IS NULL
             THROW 51001, N'Tài khoản không hợp lệ hoặc không còn quyền xuất thời khóa biểu.', 1;
@@ -42,6 +42,11 @@ BEGIN
                 JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
                 WHERE gv.MaGV = @LocGV AND bm.MaKhoa = @MaKhoa))
             THROW 51001, N'Trưởng khoa chỉ được phép xuất lịch giảng viên thuộc khoa mình.', 1;
+
+        IF @VaiTro = N'Chủ nhiệm bộ môn' AND @LocGV IS NOT NULL AND (
+            @MaBM IS NULL OR NOT EXISTS (
+                SELECT 1 FROM dbo.GIAOVIEN AS gv WHERE gv.MaGV = @LocGV AND gv.MaBM = @MaBM))
+            THROW 51001, N'Chủ nhiệm bộ môn chỉ được phép xuất lịch giảng viên thuộc bộ môn mình.', 1;
 
         IF OBJECT_ID('tempdb..#LopMau') IS NOT NULL DROP TABLE #LopMau;
         CREATE TABLE #LopMau (
@@ -77,6 +82,7 @@ BEGIN
           AND (@LocLHP IS NULL OR hp.MaLHP = @LocLHP)
           AND (@VaiTro = N'Admin'
                OR (@VaiTro = N'Trưởng khoa' AND @MaKhoa IS NOT NULL AND bm.MaKhoa = @MaKhoa)
+               OR (@VaiTro = N'Chủ nhiệm bộ môn' AND @MaBM IS NOT NULL AND mh.MaBM = @MaBM)
                OR (@VaiTro = N'Giảng viên' AND @MaGV IS NOT NULL AND EXISTS (
                    SELECT 1 FROM dbo.PHANCONGGIANGDAY AS pc
                    WHERE pc.MaLHP = hp.MaLHP AND pc.MaGV = @MaGV AND pc.TrangThai = N'Đã duyệt')))

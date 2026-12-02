@@ -17,6 +17,7 @@ public partial class FrmMain : Form
         _daChuanHoa.Add(pnlContent);
         _manHinhHienTai = pnlContent;
         _nutHienTai = btnLich;
+        AntdMilitaryDesignSystem.NangCapManHinh(this);
         MilitaryTheme.ChuanHoaTatCaBang(pnlContent);
     }
 
@@ -25,8 +26,8 @@ public partial class FrmMain : Form
         _phien = phien;
         bool laAdmin = NguoiDungBLL.CoQuyenQuanLy(phien);
         bool coThongKe = ThongKeBLL.CoQuyen(phien);
-        lblDanhMuc.Visible = laAdmin;
-        lblDaoTao.Visible = laAdmin || coThongKe;
+        lblDanhMuc.Visible = laAdmin || BoMonBLL.CoQuyen(phien) || MonHocBLL.CoQuyen(phien) || GiaoVienBLL.CoQuyen(phien);
+        lblDaoTao.Visible = laAdmin || coThongKe || PhanCongBLL.CoQuyen(phien);
         btnNhatKy.Visible = btnNguoiDung.Visible = laAdmin;
         lblHeThong.Visible = laAdmin;
 

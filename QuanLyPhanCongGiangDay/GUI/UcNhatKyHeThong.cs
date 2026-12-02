@@ -14,6 +14,7 @@ public partial class UcNhatKyHeThong : UserControl
     {
         InitializeComponent();
         dgv.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         cboCo.SelectedIndex = 1;
         cboLocDoiTuong.SelectedIndex = 0;
         cboLoaiImport.SelectedIndex = 0;
@@ -103,13 +104,13 @@ public partial class UcNhatKyHeThong : UserControl
     {
         if (_ban || _phien == null) return;
         _ban = true;
-        Enabled = false;
+        UseWaitCursor = true;
         try { await viec(); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException or IOException)
         {
             if (!IsDisposed) { lblBao.ForeColor = MilitaryTheme.Danger; lblBao.Text = ex.Message; }
         }
-        finally { _ban = false; if (!IsDisposed) { Enabled = true; CapNhatNutTrang(); } }
+        finally { _ban = false; if (!IsDisposed) { UseWaitCursor = false; CapNhatNutTrang(); } }
     }
 
     private void CapNhatNutTrang()

@@ -16,6 +16,7 @@ public partial class UcLichGiangDay : UserControl
     {
         InitializeComponent();
         dgvDanhSach.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         _dangKhoiTao = true;
         cboLocTrangThai.SelectedIndex = 0;
         cboCo.SelectedIndex = 1;
@@ -27,6 +28,9 @@ public partial class UcLichGiangDay : UserControl
     internal async Task MoAsync(Phien phien)
     {
         _phien = phien;
+        bool coThemHuy = LichBLL.CoQuyenThemHuy(phien);
+        btnThem.Visible = btnHuy.Visible = coThemHuy;
+        CapNhatNut();
         await ThucHien(TaiLai);
     }
 
@@ -35,27 +39,30 @@ public partial class UcLichGiangDay : UserControl
 
     private static void GanLoc<T>(ComboBox cbo, List<T> ds, ref string? giaTri)
     {
-        cbo.DataSource = ds;
+        ComboBoxTimKiemHelper.GanNguonNhanh(cbo, ds);
         cbo.SelectedValue = giaTri ?? "";
         if (cbo.SelectedIndex < 0) { cbo.SelectedIndex = 0; giaTri = null; }
     }
 
     private async Task TaiLai()
     {
-        _duLieu = await LichBLL.ChonDuLieu(_phien!);
+        var tDl = LichBLL.ChonDuLieu(_phien!);
+        var tTrang = Tai(_trang);
+        await Task.WhenAll(tDl, tTrang);
         if (IsDisposed) return;
+
+        _duLieu = tDl.Result;
         _dangKhoiTao = true;
         try
         {
-            var hk = new List<LuaChonHocKyLich> { new("", "Tất cả học kỳ", DateTime.Today, DateTime.Today) };
+            var hk = new List<LuaChonHocKyLich>(_duLieu.HocKy.Count + 1) { new("", "Tất cả học kỳ", DateTime.Today, DateTime.Today) };
             hk.AddRange(_duLieu.HocKy);
             GanLoc(cboLocHocKy, hk, ref _locHk);
-            var ph = new List<LuaChonPhongLich> { new("", "Tất cả phòng", 0, "") };
+            var ph = new List<LuaChonPhongLich>(_duLieu.PhongHoc.Count + 1) { new("", "Tất cả phòng", 0, "") };
             ph.AddRange(_duLieu.PhongHoc);
             GanLoc(cboLocPhong, ph, ref _locPhong);
         }
         finally { _dangKhoiTao = false; }
-        await Tai(_trang);
     }
 
     private async Task Tai(long trang, int? chonMaLich = null)
@@ -69,7 +76,8 @@ public partial class UcLichGiangDay : UserControl
         _cuoi = kq.Tong == 0 ? 1 : (kq.Tong - 1) / co + 1;
         dgvDanhSach.DataSource = kq.DanhSach;
         ChonTheoMaLich(chonMaLich);
-        HienLuoiTuan(DaoTao.DauTuan(dtpTuan.Value), kq.DanhSach);
+        if (_xemTuan)
+            HienLuoiTuan(DaoTao.DauTuan(dtpTuan.Value), kq.DanhSach);
         lblTrang.Text = $"Trang {_trang}/{_cuoi} · {kq.Tong} buổi học";
         lblBao.Text = kq.Tong == 0 ? "Không có buổi giảng dạy phù hợp." : "";
     }
@@ -84,31 +92,54 @@ public partial class UcLichGiangDay : UserControl
 
     private void HienLuoiTuan(DateTime dau, List<LichGiangDay> ds)
     {
-        dgvTuan.Rows.Clear();
-        string[] thu = ["Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy", "Chủ nhật"];
-        for (int i = 0; i < 7; i++) dgvTuan.Columns[i + 1].HeaderText = $"{thu[i]}\n{dau.AddDays(i):dd/MM}";
-        for (int tiet = 1; tiet <= 12; tiet++) dgvTuan.Rows.Add(tiet.ToString());
+        var vanBanO = new System.Text.StringBuilder?[12, 7];
         foreach (var b in ds)
         {
             int cot = (b.NgayHoc.Date - dau.Date).Days + 1;
             if (cot is < 1 or > 7) continue;
             string gv = string.IsNullOrEmpty(b.GiaoVienPhanCong) ? "" : $"\n{b.GiaoVienPhanCong}";
             string nd = $"{b.TenMH} · {b.MaPhong}\n{b.MaLHP} · {b.TrangThai}{gv}";
-            for (int t = b.TietBatDau; t <= b.TietKetThuc; t++)
+            int tuTiet = Math.Max(1, (int)b.TietBatDau);
+            int denTiet = Math.Min(12, (int)b.TietKetThuc);
+            for (int t = tuTiet; t <= denTiet; t++)
             {
-                var o = dgvTuan.Rows[t - 1].Cells[cot];
-                o.Value = o.Value == null ? nd : $"{o.Value}\n\n{nd}";
+                int r = t - 1;
+                int c = cot - 1;
+                var sb = vanBanO[r, c];
+                if (sb == null) vanBanO[r, c] = new System.Text.StringBuilder(nd);
+                else sb.Append("\n\n").Append(nd);
             }
         }
-        dgvTuan.ClearSelection();
+
+        string[] thu = ["Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy", "Chủ nhật"];
+        var cheDoCaoCu = dgvTuan.AutoSizeRowsMode;
+        dgvTuan.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+        try
+        {
+            dgvTuan.Rows.Clear();
+            for (int i = 0; i < 7; i++) dgvTuan.Columns[i + 1].HeaderText = $"{thu[i]}\n{dau.AddDays(i):dd/MM}";
+            var dong = new object[8];
+            for (int r = 0; r < 12; r++)
+            {
+                dong[0] = (r + 1).ToString();
+                for (int c = 0; c < 7; c++) dong[c + 1] = (object?)vanBanO[r, c]?.ToString()!;
+                dgvTuan.Rows.Add(dong);
+            }
+            dgvTuan.ClearSelection();
+        }
+        finally
+        {
+            dgvTuan.AutoSizeRowsMode = cheDoCaoCu;
+        }
     }
 
     private void CapNhatNut()
     {
         bool coBuoi = BuoiChon != null;
-        btnThem.Enabled = _duLieu != null;
+        bool coThemHuy = _phien != null && LichBLL.CoQuyenThemHuy(_phien);
+        btnThem.Enabled = coThemHuy && _duLieu != null;
         btnSua.Enabled = !_xemTuan && coBuoi;
-        btnHuy.Enabled = !_xemTuan && coBuoi && BuoiChon?.TrangThai != "Nghỉ";
+        btnHuy.Enabled = coThemHuy && !_xemTuan && coBuoi && BuoiChon?.TrangThai != "Nghỉ";
         btnTruocTuan.Enabled = btnSauTuan.Enabled = btnTuanNay.Enabled = dtpTuan.Enabled = chkTheoTuan.Checked;
         btnDau.Enabled = btnTruoc.Enabled = _trang > 1;
         btnSau.Enabled = btnCuoi.Enabled = _trang < _cuoi;
@@ -118,10 +149,10 @@ public partial class UcLichGiangDay : UserControl
     {
         if (_ban || _phien == null) return;
         _ban = true;
-        Enabled = false;
+        UseWaitCursor = true;
         try { await viec(); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException) { if (!IsDisposed) lblBao.Text = ex.Message; }
-        finally { _ban = false; if (!IsDisposed) { Enabled = true; CapNhatNut(); } }
+        finally { _ban = false; if (!IsDisposed) { UseWaitCursor = false; CapNhatNut(); } }
     }
 
     private async Task MoHopThoaiAsync(LichGiangDay? banGoc, DateTime? ngayMacDinh = null, int tietMacDinh = 1)
@@ -133,7 +164,11 @@ public partial class UcLichGiangDay : UserControl
         await ThucHien(async () =>
         {
             await Tai(_trang, ma);
-            if (!IsDisposed) lblBao.Text = banGoc == null ? $"Đã thêm buổi học #{ma}." : $"Đã cập nhật buổi học #{ma}.";
+            bool timThay = BuoiChon?.MaLich == ma;
+            string tieuDe = banGoc == null ? "Thêm buổi học thành công" : "Cập nhật buổi học thành công";
+            string tb = banGoc == null ? $"Đã thêm buổi học #{ma}." : $"Đã cập nhật buổi học #{ma}.";
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, tieuDe, tb, hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: "Buổi học vừa lưu nằm ngoài bộ lọc tuần/trạng thái hiện tại.");
         });
     }
 
@@ -167,7 +202,11 @@ public partial class UcLichGiangDay : UserControl
                 ?? throw new InvalidOperationException("Buổi học đã bị xóa. Hãy làm mới danh sách.");
             await LichBLL.Huy(_phien!, moiNhat);
             await Tai(_trang, chon.MaLich);
-            if (!IsDisposed) lblBao.Text = $"Đã chuyển buổi học #{chon.MaLich} sang trạng thái Nghỉ.";
+            bool timThay = BuoiChon?.MaLich == chon.MaLich;
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, "Hủy buổi học thành công",
+                $"Đã chuyển buổi học #{chon.MaLich} ({chon.MaLHP}, {chon.NgayHoc:dd/MM/yyyy}) sang trạng thái Nghỉ.",
+                hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: "Buổi học đã chuyển sang trạng thái \"Nghỉ\" nên rời khỏi bộ lọc trạng thái hiện tại.");
         });
     }
 
@@ -183,7 +222,7 @@ public partial class UcLichGiangDay : UserControl
 
     private async void LuoiTuan_DoubleClick(object? sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex < 0 || e.ColumnIndex < 1) return;
+        if (e.RowIndex < 0 || e.ColumnIndex < 1 || _phien == null || !LichBLL.CoQuyenThemHuy(_phien)) return;
         DateTime ngay = DaoTao.DauTuan(dtpTuan.Value).AddDays(e.ColumnIndex - 1);
         await MoHopThoaiAsync(null, ngay, e.RowIndex + 1);
     }

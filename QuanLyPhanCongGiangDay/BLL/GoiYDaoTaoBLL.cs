@@ -5,14 +5,19 @@ namespace QuanLyPhanCongGiangDay.BLL;
 
 internal static class GoiYDaoTaoBLL
 {
-    private static void KiemTraQuyen(Phien phien)
+    private static void KiemTraQuyenPhanCong(Phien phien)
     {
-        if (phien.VaiTro != "Admin") throw new UnauthorizedAccessException("Bạn không có quyền sử dụng chức năng gợi ý đào tạo.");
+        if (!PhanCongBLL.CoQuyenDeXuat(phien)) throw new UnauthorizedAccessException("Bạn không có quyền nhận gợi ý phân công giáo viên.");
+    }
+
+    private static void KiemTraQuyenLich(Phien phien)
+    {
+        if (phien.VaiTro is not ("Admin" or "Trưởng khoa")) throw new UnauthorizedAccessException("Bạn không có quyền sử dụng chức năng gợi ý lịch giảng dạy.");
     }
 
     public static Task<List<GoiYGiaoVien>> LayGoiYGiaoVien(Phien phien, string maLhp)
     {
-        KiemTraQuyen(phien);
+        KiemTraQuyenPhanCong(phien);
         if (string.IsNullOrWhiteSpace(maLhp) || maLhp.Length > 15)
             throw new ArgumentException("Chọn lớp học phần cần gợi ý giáo viên.");
         return GoiYDAL.LayGoiYGiaoVienAsync(phien, maLhp.Trim());
@@ -21,7 +26,7 @@ internal static class GoiYDaoTaoBLL
     public static Task<List<GoiYKhungLich>> LayGoiYKhungLich(
         Phien phien, string maLhp, DateTime ngayHoc, int soTiet, int? maPc = null)
     {
-        KiemTraQuyen(phien);
+        KiemTraQuyenLich(phien);
         if (string.IsNullOrWhiteSpace(maLhp) || maLhp.Length > 15)
             throw new ArgumentException("Chọn lớp học phần cần gợi ý lịch.");
         if (ngayHoc.Year is < 2000 or > 2100)

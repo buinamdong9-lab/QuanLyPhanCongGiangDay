@@ -17,6 +17,7 @@ public partial class UcPhongHoc : UserControl
     {
         InitializeComponent();
         dgv.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         cboCo.SelectedIndex = 1;
         CapNhatNut();
     }
@@ -51,10 +52,14 @@ public partial class UcPhongHoc : UserControl
 
     private async Task TaiLai()
     {
-        var loai = await PhongHocBLL.ChonLoai(_phien!);
+        var co = int.Parse(cboCo.Text);
+        var tLoai = PhongHocBLL.ChonLoai(_phien!);
+        var tTrang = PhongHocBLL.LayTrang(_phien!, _loc, _locLoai, _trang, co);
+        await Task.WhenAll(tLoai, tTrang);
         if (IsDisposed) return;
-        NapLoaiPhong(loai);
-        await Tai(_trang);
+
+        NapLoaiPhong(tLoai.Result);
+        ApDungTrang(tTrang.Result, co);
     }
 
     private async Task Tai(long trang)
@@ -62,6 +67,11 @@ public partial class UcPhongHoc : UserControl
         var co = int.Parse(cboCo.Text);
         var kq = await PhongHocBLL.LayTrang(_phien!, _loc, _locLoai, trang, co);
         if (IsDisposed) return;
+        ApDungTrang(kq, co);
+    }
+
+    private void ApDungTrang(TrangPhongHoc kq, int co)
+    {
         _trang = kq.Trang;
         _cuoi = kq.Tong == 0 ? 1 : (kq.Tong - 1) / co + 1;
         dgv.DataSource = kq.DanhSach;
@@ -107,7 +117,7 @@ public partial class UcPhongHoc : UserControl
     {
         if (_ban || _phien == null) return;
         _ban = true;
-        Enabled = false;
+        UseWaitCursor = true;
         try { await viec(); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
         {
@@ -116,7 +126,7 @@ public partial class UcPhongHoc : UserControl
         finally
         {
             _ban = false;
-            if (!IsDisposed) { Enabled = true; CapNhatNut(); }
+            if (!IsDisposed) { UseWaitCursor = false; CapNhatNut(); }
         }
     }
 
@@ -143,13 +153,19 @@ public partial class UcPhongHoc : UserControl
     {
         var phong = new PhongHoc(txtMa.Text.Trim(), txtTen.Text.Trim(), (int)nudSucChua.Value,
             TuyChon(txtToa.Text), TuyChon(cboLoaiPhong.Text));
+        bool laThem = _banGoc == null;
         await ThucHien(async () =>
         {
             await PhongHocBLL.Luu(_phien!, _banGoc, phong);
             _sua = false;
             _banGoc = null;
             await TaiLai();
-            if (!IsDisposed) lblBao.Text = $"Đã lưu phòng học {phong.MaPhong}.";
+            bool timThay = UxDesktopHelper.ChonDongTheoMa(dgv, phong.MaPhong);
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao,
+                laThem ? "Thêm phòng học thành công" : "Cập nhật phòng học thành công",
+                $"Đã lưu phòng học {phong.MaPhong} — {phong.TenPhong} ({phong.SucChua} chỗ).",
+                hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: "Phòng học vừa lưu không còn khớp bộ lọc loại phòng/từ khóa hiện tại.");
         });
     }
 
@@ -162,7 +178,8 @@ public partial class UcPhongHoc : UserControl
         {
             await PhongHocBLL.Xoa(_phien!, phong);
             await TaiLai();
-            if (!IsDisposed) lblBao.Text = $"Đã xóa phòng học {phong.MaPhong}.";
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, "Xóa phòng học thành công",
+                $"Đã xóa phòng học {phong.MaPhong} — {phong.TenPhong}.");
         });
     }
 

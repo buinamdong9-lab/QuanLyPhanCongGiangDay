@@ -201,7 +201,7 @@ partial class UcNguoiDung
         // 
         cboLocVaiTro.DropDownStyle = ComboBoxStyle.DropDownList;
         cboLocVaiTro.Font = new Font("Segoe UI", 10F);
-        cboLocVaiTro.Items.AddRange(new object[] { "Tất cả vai trò", "Admin", "Trưởng khoa", "Giảng viên" });
+        cboLocVaiTro.Items.AddRange(new object[] { "Tất cả vai trò", "Admin", "Trưởng khoa", "Chủ nhiệm bộ môn", "Giảng viên" });
         cboLocVaiTro.Location = new Point(258, 3);
         cboLocVaiTro.Margin = new Padding(0, 3, 8, 2);
         cboLocVaiTro.Name = "cboLocVaiTro";
@@ -350,7 +350,7 @@ partial class UcNguoiDung
         cboVaiTro.Dock = DockStyle.Fill;
         cboVaiTro.DropDownStyle = ComboBoxStyle.DropDownList;
         cboVaiTro.Font = new Font("Segoe UI", 10F);
-        cboVaiTro.Items.AddRange(new object[] { "Admin", "Trưởng khoa", "Giảng viên" });
+        cboVaiTro.Items.AddRange(new object[] { "Admin", "Trưởng khoa", "Chủ nhiệm bộ môn", "Giảng viên" });
         cboVaiTro.Location = new Point(112, 52);
         cboVaiTro.Margin = new Padding(8, 4, 18, 4);
         cboVaiTro.Name = "cboVaiTro";
@@ -491,7 +491,7 @@ partial class UcNguoiDung
         btnThem.Location = new Point(0, 2);
         btnThem.Margin = new Padding(0, 2, 8, 2);
         btnThem.Name = "btnThem";
-        btnThem.Size = new Size(134, 32);
+        btnThem.Size = new Size(148, 32);
         btnThem.TabIndex = 0;
         btnThem.Text = "Thêm tài khoản";
         btnThem.UseVisualStyleBackColor = false;
@@ -503,7 +503,7 @@ partial class UcNguoiDung
         btnSua.FlatStyle = FlatStyle.Flat;
         btnSua.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         btnSua.ForeColor = Color.FromArgb(35, 61, 36);
-        btnSua.Location = new Point(142, 2);
+        btnSua.Location = new Point(156, 2);
         btnSua.Margin = new Padding(0, 2, 8, 2);
         btnSua.Name = "btnSua";
         btnSua.Size = new Size(128, 32);
@@ -518,7 +518,7 @@ partial class UcNguoiDung
         btnDatLaiMk.FlatStyle = FlatStyle.Flat;
         btnDatLaiMk.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         btnDatLaiMk.ForeColor = Color.FromArgb(35, 61, 36);
-        btnDatLaiMk.Location = new Point(278, 2);
+        btnDatLaiMk.Location = new Point(292, 2);
         btnDatLaiMk.Margin = new Padding(0, 2, 8, 2);
         btnDatLaiMk.Name = "btnDatLaiMk";
         btnDatLaiMk.Size = new Size(108, 32);
@@ -533,7 +533,7 @@ partial class UcNguoiDung
         btnKhoaMo.FlatStyle = FlatStyle.Flat;
         btnKhoaMo.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         btnKhoaMo.ForeColor = Color.White;
-        btnKhoaMo.Location = new Point(394, 2);
+        btnKhoaMo.Location = new Point(408, 2);
         btnKhoaMo.Margin = new Padding(0, 2, 8, 2);
         btnKhoaMo.Name = "btnKhoaMo";
         btnKhoaMo.Size = new Size(104, 32);
@@ -548,7 +548,7 @@ partial class UcNguoiDung
         btnLuu.FlatStyle = FlatStyle.Flat;
         btnLuu.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         btnLuu.ForeColor = Color.White;
-        btnLuu.Location = new Point(506, 2);
+        btnLuu.Location = new Point(520, 2);
         btnLuu.Margin = new Padding(0, 2, 8, 2);
         btnLuu.Name = "btnLuu";
         btnLuu.Size = new Size(88, 32);
@@ -563,7 +563,7 @@ partial class UcNguoiDung
         btnHuy.FlatStyle = FlatStyle.Flat;
         btnHuy.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         btnHuy.ForeColor = Color.FromArgb(35, 61, 36);
-        btnHuy.Location = new Point(602, 2);
+        btnHuy.Location = new Point(616, 2);
         btnHuy.Margin = new Padding(0, 2, 8, 2);
         btnHuy.Name = "btnHuy";
         btnHuy.Size = new Size(84, 32);

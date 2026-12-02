@@ -15,6 +15,49 @@ internal static class UxDesktopHelper
     private static readonly ConditionalWeakTable<DataGridView, TrangThaiSapXep> _bangDaGan = new();
     private static readonly ConditionalWeakTable<Control, ErrorProvider> _loiDaGan = new();
 
+    internal static readonly Color MauThanhCong = Color.FromArgb(22, 101, 52);
+    internal static bool TatHopThoaiChoTest { get; set; }
+    internal static string? ThongBaoHopThoaiCuoi { get; private set; }
+
+    public static bool ChonDongTheoMa(DataGridView bang, string? ma)
+    {
+        if (string.IsNullOrWhiteSpace(ma) || bang.Rows.Count == 0 || bang.Columns.Count == 0) return false;
+        for (int i = 0; i < bang.Rows.Count; i++)
+        {
+            if (string.Equals(bang.Rows[i].Cells[0].Value?.ToString(), ma, StringComparison.OrdinalIgnoreCase))
+            {
+                bang.CurrentCell = bang.Rows[i].Cells[0];
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void BaoKetQuaThaoTac(
+        Control owner,
+        Label lblBao,
+        string tieuDe,
+        string thongBaoNgan,
+        string? chiTiet = null,
+        bool hienHopThoai = true,
+        bool timThaySauTai = true,
+        string? ghiChuNgoaiBoLoc = null)
+    {
+        if (owner.IsDisposed) return;
+        string ngan = thongBaoNgan;
+        string dayDu = string.IsNullOrWhiteSpace(chiTiet) ? thongBaoNgan : chiTiet;
+        if (!timThaySauTai && !string.IsNullOrWhiteSpace(ghiChuNgoaiBoLoc))
+        {
+            ngan += $" ({ghiChuNgoaiBoLoc})";
+            dayDu += $"\n\nLưu ý: {ghiChuNgoaiBoLoc}";
+        }
+        lblBao.ForeColor = MauThanhCong;
+        lblBao.Text = $"✔ {ngan}";
+        ThongBaoHopThoaiCuoi = $"{tieuDe}: {dayDu}";
+        if (hienHopThoai && !TatHopThoaiChoTest)
+            MessageBox.Show(owner, dayDu, tieuDe, MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
     private static readonly string[] TienToSo =
     [
         "SoTiet", "SiSo", "SucChua", "DinhMuc", "Tong", "Tiet",
@@ -155,10 +198,12 @@ internal static class UxDesktopHelper
                 var target = TimControlTheoThongDiep(nhapControls, msg);
                 if (target != null) ep.SetError(target, msg);
                 baoTrangThai(msg.Contains("Lỗi") ? Cat(msg) : "Lỗi · " + Cat(msg));
+                AntdMilitaryDesignSystem.HienToastNeuHopLe(manHinh, msg, laLoi: true);
             }
             else
             {
                 baoTrangThai("SQL Server · " + Cat(msg));
+                AntdMilitaryDesignSystem.HienToastNeuHopLe(manHinh, msg, laLoi: false);
             }
         };
     }

@@ -30,6 +30,7 @@ partial class UcBoMon
     private DataGridView dgv = null!;
     private DataGridViewTextBoxColumn colMaBM = null!;
     private DataGridViewTextBoxColumn colTenBM = null!;
+    private DataGridViewTextBoxColumn colChuNhiemBM = null!;
     private DataGridViewTextBoxColumn colDienThoai = null!;
     private DataGridViewTextBoxColumn colEmail = null!;
     private FlowLayoutPanel pnlTrang = null!;
@@ -73,6 +74,7 @@ partial class UcBoMon
         colMaBM = new DataGridViewTextBoxColumn();
         colTenBM = new DataGridViewTextBoxColumn();
         colKhoa = new DataGridViewTextBoxColumn();
+        colChuNhiemBM = new DataGridViewTextBoxColumn();
         colDienThoai = new DataGridViewTextBoxColumn();
         colEmail = new DataGridViewTextBoxColumn();
         pnlTrang = new FlowLayoutPanel();
@@ -115,7 +117,7 @@ partial class UcBoMon
         khung.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         khung.RowStyles.Add(new RowStyle());
         khung.RowStyles.Add(new RowStyle());
-        khung.Size = new Size(1138, 657);
+        khung.Size = new Size(1171, 657);
         khung.TabIndex = 0;
         // 
         // lblTieuDe
@@ -140,7 +142,7 @@ partial class UcBoMon
         pnlTim.Dock = DockStyle.Fill;
         pnlTim.Location = new Point(19, 65);
         pnlTim.Name = "pnlTim";
-        pnlTim.Size = new Size(1100, 46);
+        pnlTim.Size = new Size(1133, 46);
         pnlTim.TabIndex = 1;
         // 
         // txtTim
@@ -215,7 +217,7 @@ partial class UcBoMon
         pnlNhap.RowStyles.Add(new RowStyle());
         pnlNhap.RowStyles.Add(new RowStyle());
         pnlNhap.RowStyles.Add(new RowStyle());
-        pnlNhap.Size = new Size(1100, 115);
+        pnlNhap.Size = new Size(1133, 115);
         pnlNhap.TabIndex = 2;
         // 
         // lblKhoa
@@ -236,7 +238,7 @@ partial class UcBoMon
         cboKhoa.DropDownStyle = ComboBoxStyle.DropDownList;
         cboKhoa.Location = new Point(131, 79);
         cboKhoa.Name = "cboKhoa";
-        cboKhoa.Size = new Size(966, 33);
+        cboKhoa.Size = new Size(999, 33);
         cboKhoa.TabIndex = 1;
         cboKhoa.ValueMember = "MaKhoa";
         // 
@@ -257,14 +259,14 @@ partial class UcBoMon
         txtMa.Location = new Point(131, 3);
         txtMa.MaxLength = 20;
         txtMa.Name = "txtMa";
-        txtMa.Size = new Size(421, 32);
+        txtMa.Size = new Size(438, 32);
         txtMa.TabIndex = 3;
         // 
         // lblTen
         // 
         lblTen.Anchor = AnchorStyles.Left;
         lblTen.AutoSize = true;
-        lblTen.Location = new Point(558, 6);
+        lblTen.Location = new Point(575, 6);
         lblTen.Name = "lblTen";
         lblTen.Size = new Size(111, 25);
         lblTen.TabIndex = 4;
@@ -274,10 +276,10 @@ partial class UcBoMon
         // 
         txtTen.AccessibleName = "Tên bộ môn";
         txtTen.Dock = DockStyle.Top;
-        txtTen.Location = new Point(675, 3);
+        txtTen.Location = new Point(692, 3);
         txtTen.MaxLength = 100;
         txtTen.Name = "txtTen";
-        txtTen.Size = new Size(422, 32);
+        txtTen.Size = new Size(438, 32);
         txtTen.TabIndex = 5;
         // 
         // lblDienThoai
@@ -297,14 +299,14 @@ partial class UcBoMon
         txtDienThoai.Location = new Point(131, 41);
         txtDienThoai.MaxLength = 15;
         txtDienThoai.Name = "txtDienThoai";
-        txtDienThoai.Size = new Size(421, 32);
+        txtDienThoai.Size = new Size(438, 32);
         txtDienThoai.TabIndex = 7;
         // 
         // lblEmail
         // 
         lblEmail.Anchor = AnchorStyles.Left;
         lblEmail.AutoSize = true;
-        lblEmail.Location = new Point(558, 44);
+        lblEmail.Location = new Point(575, 44);
         lblEmail.Name = "lblEmail";
         lblEmail.Size = new Size(58, 25);
         lblEmail.TabIndex = 8;
@@ -314,10 +316,10 @@ partial class UcBoMon
         // 
         txtEmail.AccessibleName = "Email";
         txtEmail.Dock = DockStyle.Top;
-        txtEmail.Location = new Point(675, 41);
+        txtEmail.Location = new Point(692, 41);
         txtEmail.MaxLength = 100;
         txtEmail.Name = "txtEmail";
-        txtEmail.Size = new Size(422, 32);
+        txtEmail.Size = new Size(438, 32);
         txtEmail.TabIndex = 9;
         // 
         // pnlLenh
@@ -332,7 +334,7 @@ partial class UcBoMon
         pnlLenh.Dock = DockStyle.Fill;
         pnlLenh.Location = new Point(19, 238);
         pnlLenh.Name = "pnlLenh";
-        pnlLenh.Size = new Size(1100, 46);
+        pnlLenh.Size = new Size(1133, 46);
         pnlLenh.TabIndex = 3;
         // 
         // btnThem
@@ -418,7 +420,7 @@ partial class UcBoMon
         dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
         dgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
         dgv.ColumnHeadersHeight = 29;
-        dgv.Columns.AddRange(new DataGridViewColumn[] { colMaBM, colTenBM, colKhoa, colDienThoai, colEmail });
+        dgv.Columns.AddRange(new DataGridViewColumn[] { colMaBM, colTenBM, colKhoa, colChuNhiemBM, colDienThoai, colEmail });
         dgv.Dock = DockStyle.Fill;
         dgv.EnableHeadersVisualStyles = false;
         dgv.Location = new Point(19, 290);
@@ -429,7 +431,7 @@ partial class UcBoMon
         dgv.RowHeadersWidth = 51;
         dgv.RowTemplate.Height = 36;
         dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgv.Size = new Size(1100, 271);
+        dgv.Size = new Size(1133, 271);
         dgv.TabIndex = 4;
         dgv.SelectionChanged += ChonBoMon;
         // 
@@ -456,6 +458,14 @@ partial class UcBoMon
         colKhoa.MinimumWidth = 6;
         colKhoa.Name = "colKhoa";
         colKhoa.ReadOnly = true;
+        // 
+        // colChuNhiemBM
+        // 
+        colChuNhiemBM.DataPropertyName = "ChuNhiemBM";
+        colChuNhiemBM.HeaderText = "Chủ nhiệm bộ môn";
+        colChuNhiemBM.MinimumWidth = 50;
+        colChuNhiemBM.Name = "colChuNhiemBM";
+        colChuNhiemBM.ReadOnly = true;
         // 
         // colDienThoai
         // 
@@ -486,7 +496,7 @@ partial class UcBoMon
         pnlTrang.Dock = DockStyle.Fill;
         pnlTrang.Location = new Point(19, 567);
         pnlTrang.Name = "pnlTrang";
-        pnlTrang.Size = new Size(1100, 46);
+        pnlTrang.Size = new Size(1133, 46);
         pnlTrang.TabIndex = 5;
         // 
         // btnDau
@@ -577,7 +587,7 @@ partial class UcBoMon
         Controls.Add(khung);
         Font = new Font("Segoe UI", 11F);
         Name = "UcBoMon";
-        Size = new Size(1138, 657);
+        Size = new Size(1171, 657);
         khung.ResumeLayout(false);
         khung.PerformLayout();
         pnlTim.ResumeLayout(false);

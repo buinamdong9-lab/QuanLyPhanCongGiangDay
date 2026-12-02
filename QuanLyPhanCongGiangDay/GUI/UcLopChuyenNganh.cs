@@ -16,6 +16,7 @@ public partial class UcLopChuyenNganh : UserControl
     {
         InitializeComponent();
         dgv.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         cboCo.SelectedIndex = 1;
         CapNhatNut();
     }
@@ -29,15 +30,20 @@ public partial class UcLopChuyenNganh : UserControl
 
     private async Task TaiLai()
     {
-        var boMon = await LopChuyenNganhBLL.ChonBoMon(_phien!);
+        var co = int.Parse(cboCo.Text);
+        var tBm = LopChuyenNganhBLL.ChonBoMon(_phien!);
+        var tTrang = LopChuyenNganhBLL.LayTrang(_phien!, _loc, _locBoMon, _trang, co);
+        await Task.WhenAll(tBm, tTrang);
         if (IsDisposed) return;
-        cboBoMon.DataSource = boMon;
-        var loc = new List<LuaChonBoMon> { new("", "Tất cả bộ môn") };
+
+        var boMon = tBm.Result;
+        ComboBoxTimKiemHelper.GanNguonNhanh(cboBoMon, boMon);
+        var loc = new List<LuaChonBoMon>(boMon.Count + 1) { new("", "Tất cả bộ môn") };
         loc.AddRange(boMon);
-        cboLocBoMon.DataSource = loc;
+        ComboBoxTimKiemHelper.GanNguonNhanh(cboLocBoMon, loc);
         cboLocBoMon.SelectedValue = _locBoMon ?? "";
         if (cboLocBoMon.SelectedIndex < 0) { cboLocBoMon.SelectedIndex = 0; _locBoMon = null; }
-        await Tai(_trang);
+        ApDungTrang(tTrang.Result, co);
     }
 
     private async Task Tai(long trang)
@@ -45,6 +51,11 @@ public partial class UcLopChuyenNganh : UserControl
         var co = int.Parse(cboCo.Text);
         var kq = await LopChuyenNganhBLL.LayTrang(_phien!, _loc, _locBoMon, trang, co);
         if (IsDisposed) return;
+        ApDungTrang(kq, co);
+    }
+
+    private void ApDungTrang(TrangLopChuyenNganh kq, int co)
+    {
         _trang = kq.Trang;
         _cuoi = kq.Tong == 0 ? 1 : (kq.Tong - 1) / co + 1;
         dgv.DataSource = kq.DanhSach;
@@ -90,7 +101,7 @@ public partial class UcLopChuyenNganh : UserControl
     {
         if (_ban || _phien == null) return;
         _ban = true;
-        Enabled = false;
+        UseWaitCursor = true;
         try { await viec(); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
         {
@@ -99,7 +110,7 @@ public partial class UcLopChuyenNganh : UserControl
         finally
         {
             _ban = false;
-            if (!IsDisposed) { Enabled = true; CapNhatNut(); }
+            if (!IsDisposed) { UseWaitCursor = false; CapNhatNut(); }
         }
     }
 
@@ -126,13 +137,19 @@ public partial class UcLopChuyenNganh : UserControl
     {
         var lop = new LopChuyenNganh(txtMa.Text.Trim(), txtTen.Text.Trim(), txtKhoaHoc.Text.Trim(),
             (int)nudSiSo.Value, cboBoMon.SelectedValue as string ?? "", cboBoMon.Text);
+        bool laThem = _banGoc == null;
         await ThucHien(async () =>
         {
             await LopChuyenNganhBLL.Luu(_phien!, _banGoc, lop);
             _sua = false;
             _banGoc = null;
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã lưu lớp chuyên ngành {lop.MaLCN}.";
+            bool timThay = UxDesktopHelper.ChonDongTheoMa(dgv, lop.MaLCN);
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao,
+                laThem ? "Thêm lớp chuyên ngành thành công" : "Cập nhật lớp chuyên ngành thành công",
+                $"Đã lưu lớp chuyên ngành {lop.MaLCN} — {lop.TenLCN} ({lop.SiSo} SV).",
+                hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: "Lớp chuyên ngành vừa lưu không còn khớp bộ lọc bộ môn/từ khóa hiện tại.");
         });
     }
 
@@ -145,7 +162,8 @@ public partial class UcLopChuyenNganh : UserControl
         {
             await LopChuyenNganhBLL.Xoa(_phien!, lop);
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã xóa lớp chuyên ngành {lop.MaLCN}.";
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, "Xóa lớp chuyên ngành thành công",
+                $"Đã xóa lớp chuyên ngành {lop.MaLCN} — {lop.TenLCN}.");
         });
     }
 

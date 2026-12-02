@@ -6,7 +6,12 @@ namespace QuanLyPhanCongGiangDay.DAL;
 internal static class DuLieu
 {
     private const string ChuoiMacDinh =
-        @"Server=.\SQLEXPRESS;Database=PhanCongGiangDay;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Connect Timeout=5";
+        @"Server=.\SQLEXPRESS;Database=PhanCongGiangDay;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Pooling=True;Min Pool Size=2;Max Pool Size=64;Connect Timeout=5";
+
+    private static string? _duongDanCache;
+    private static DateTime _thoiDiemGhiCache;
+    private static string? _chuoiCache;
+    private static int _daLamAm;
 
     internal static string LayChuoiKetNoi()
     {
@@ -14,25 +19,61 @@ internal static class DuLieu
         if (!string.IsNullOrWhiteSpace(env)) return env.Trim();
 
         string appSettingsPath = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
-        if (File.Exists(appSettingsPath))
+        try
         {
-            try
+            var info = new FileInfo(appSettingsPath);
+            if (info.Exists)
             {
+                DateTime lastWrite = info.LastWriteTimeUtc;
+                if (_chuoiCache != null && _duongDanCache == appSettingsPath && _thoiDiemGhiCache == lastWrite)
+                    return _chuoiCache;
+
                 using var doc = JsonDocument.Parse(File.ReadAllText(appSettingsPath));
                 if (doc.RootElement.TryGetProperty("ConnectionStrings", out var cs)
                     && cs.TryGetProperty("DefaultConnection", out var def))
                 {
                     string? configured = def.GetString();
-                    if (!string.IsNullOrWhiteSpace(configured)) return configured.Trim();
+                    if (!string.IsNullOrWhiteSpace(configured))
+                    {
+                        string ketQua = configured.Trim();
+                        _duongDanCache = appSettingsPath;
+                        _thoiDiemGhiCache = lastWrite;
+                        _chuoiCache = ketQua;
+                        return ketQua;
+                    }
                 }
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
-            {
-            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
         }
 
         return ChuoiMacDinh;
     }
 
     internal static SqlConnection TaoKetNoi() => new SqlConnection(LayChuoiKetNoi());
+
+    internal static void LamAmKetNoiNgam()
+    {
+        if (Interlocked.Exchange(ref _daLamAm, 1) == 1) return;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                static async Task MoThuAsync()
+                {
+                    await using var conn = TaoKetNoi();
+                    await conn.OpenAsync();
+                    await using var cmd = new SqlCommand("SELECT 1;", conn);
+                    await cmd.ExecuteScalarAsync();
+                }
+
+                await Task.WhenAll(MoThuAsync(), MoThuAsync());
+            }
+            catch
+            {
+                // Bỏ qua nếu SQL Server chưa sẵn sàng; luồng đăng nhập chính sẽ xử lý thông báo chuẩn.
+            }
+        });
+    }
 }

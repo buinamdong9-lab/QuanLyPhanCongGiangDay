@@ -5,12 +5,18 @@ namespace QuanLyPhanCongGiangDay.BLL;
 
 internal static class LichBLL
 {
-    public static bool CoQuyen(Phien phien) => phien.VaiTro == "Admin";
-    public static bool CoQuyenXemLich(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa" or "Giảng viên";
+    public static bool CoQuyen(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa";
+    public static bool CoQuyenThemHuy(Phien phien) => phien.VaiTro == "Admin";
+    public static bool CoQuyenXemLich(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa" or "Chủ nhiệm bộ môn" or "Giảng viên";
 
     private static void KiemTraQuyen(Phien phien)
     {
         if (!CoQuyen(phien)) throw new UnauthorizedAccessException("Bạn không có quyền lập lịch giảng dạy.");
+    }
+
+    private static void KiemTraThemHuy(Phien phien, string hanhDong)
+    {
+        if (!CoQuyenThemHuy(phien)) throw new UnauthorizedAccessException($"Chỉ Phòng Đào tạo (Admin) mới có quyền {hanhDong} buổi giảng dạy.");
     }
 
     private static void KiemTraQuyenXem(Phien phien)
@@ -64,7 +70,7 @@ internal static class LichBLL
     public static async Task<int> Them(
         Phien phien, string maLhp, string maPhong, DateTime ngayHoc, int tu, int den, string trangThai, string? maGvKiemTra = null, int? maPc = null)
     {
-        KiemTraQuyen(phien);
+        KiemTraThemHuy(phien, "thêm");
         KiemTraDuLieu(maLhp, maPhong, ngayHoc, tu, den, trangThai, maGvKiemTra);
         if (maPc is <= 0) throw new ArgumentException("Mã phân công không hợp lệ.");
         int maLich = await LichDAL.Them(phien, maLhp.Trim(), maPhong.Trim(), ngayHoc, (byte)tu, (byte)den, trangThai, maGvKiemTra?.Trim(), maPc);
@@ -86,7 +92,7 @@ internal static class LichBLL
 
     public static async Task<int> Huy(Phien phien, LichGiangDay cu)
     {
-        KiemTraQuyen(phien);
+        KiemTraThemHuy(phien, "hủy");
         if (cu.MaLich <= 0 || cu.TrangThai == "Nghỉ")
             throw new ArgumentException("Chỉ hủy được buổi học chưa ở trạng thái Nghỉ.");
         int maLich = await LichDAL.Huy(phien, cu);

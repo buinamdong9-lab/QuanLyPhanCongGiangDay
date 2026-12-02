@@ -1,33 +1,50 @@
-SET QUOTED_IDENTIFIER ON;
+﻿SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
-CREATE PROCEDURE dbo.sp_LopHocPhan_LayTrang
+CREATE OR ALTER PROCEDURE dbo.sp_LopHocPhan_LayTrang
     @MaND varchar(10), @TuTim nvarchar(100), @LocHK varchar(10) = NULL, @LocMH varchar(10) = NULL,
-    @LocTrangThai nvarchar(40) = NULL, @Trang bigint, @CoTrang int
+    @LocTrangThai nvarchar(40) = NULL, @Trang bigint, @CoTrang int, @LocBM varchar(20) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
+        DECLARE @VaiTroND nvarchar(30), @MaKhoaND varchar(10);
+        SELECT @VaiTroND = nd.VaiTro, @MaKhoaND = bmND.MaKhoa
+        FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
+        LEFT JOIN dbo.GIAOVIEN AS gvND ON gvND.MaGV = nd.MaGV
+        LEFT JOIN dbo.BOMON AS bmND ON bmND.MaBM = gvND.MaBM
+        WHERE nd.MaND = @MaND AND nd.VaiTro IN (N'Admin', N'Trưởng khoa') AND nd.TrangThai = N'Hoạt động';
+        IF @VaiTroND IS NULL
             THROW 51001, N'Tài khoản không có quyền quản lý lớp học phần.', 1;
+        IF @VaiTroND = N'Trưởng khoa' AND @MaKhoaND IS NULL
+            THROW 51001, N'Tài khoản Trưởng khoa chưa được gán vào khoa hợp lệ.', 1;
         IF @Trang < 1 OR @CoTrang NOT IN (20, 50, 100)
             THROW 51002, N'Tham số trang không hợp lệ.', 1;
         DECLARE @Tong bigint, @TrangCuoi bigint;
-        SELECT @Tong = COUNT_BIG(*) FROM dbo.LOPHOCPHAN AS hp
-        WHERE (@LocHK IS NULL OR hp.MaHK = @LocHK)
+        SELECT @Tong = COUNT_BIG(*)
+        FROM dbo.LOPHOCPHAN AS hp
+        JOIN dbo.MONHOC AS mh ON mh.MaMH = hp.MaMH
+        JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
+        WHERE (@VaiTroND = N'Admin' OR bm.MaKhoa = @MaKhoaND)
+          AND (@LocHK IS NULL OR hp.MaHK = @LocHK)
+          AND (@LocBM IS NULL OR mh.MaBM = @LocBM)
           AND (@LocMH IS NULL OR hp.MaMH = @LocMH)
           AND (@LocTrangThai IS NULL OR hp.TrangThai = @LocTrangThai)
-          AND (@TuTim = N'' OR CHARINDEX(@TuTim, hp.MaLHP) > 0 OR CHARINDEX(@TuTim, hp.TenLop) > 0);
+          AND (@TuTim = N'' OR CHARINDEX(@TuTim, hp.MaLHP) > 0 OR CHARINDEX(@TuTim, hp.TenLop) > 0
+               OR CHARINDEX(@TuTim, mh.TenMH) > 0 OR CHARINDEX(@TuTim, bm.TenBM) > 0);
         SET @TrangCuoi = CASE WHEN @Tong = 0 THEN 1 ELSE (@Tong - 1) / @CoTrang + 1 END;
         IF @Trang > @TrangCuoi SET @Trang = @TrangCuoi;
         SELECT @Tong AS Tong, @Trang AS Trang;
         SELECT hp.MaLHP, hp.TenLop, hp.SiSoToiDa, hp.TrangThai, hp.MaMH, mh.TenMH, hp.MaHK,
                hk.TenHK + N' (' + hk.NamHoc + N')' AS TenHK,
-               ISNULL(g.TongSiSo, 0) AS TongSiSoGhep, ISNULL(g.SoLop, 0) AS SoLopGhep
+               ISNULL(g.TongSiSo, 0) AS TongSiSoGhep, ISNULL(g.SoLop, 0) AS SoLopGhep,
+               mh.MaBM, bm.TenBM, bm.MaKhoa, k.TenKhoa
         FROM dbo.LOPHOCPHAN AS hp
         JOIN dbo.MONHOC AS mh ON mh.MaMH = hp.MaMH
+        JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
+        JOIN dbo.KHOA AS k ON k.MaKhoa = bm.MaKhoa
         JOIN dbo.HOCKY AS hk ON hk.MaHK = hp.MaHK
         OUTER APPLY (
             SELECT SUM(lcn.SiSo) AS TongSiSo, COUNT(*) AS SoLop
@@ -35,10 +52,13 @@ BEGIN
             JOIN dbo.LOPCHUYENNGANH AS lcn ON lcn.MaLCN = gl.MaLCN
             WHERE gl.MaLHP = hp.MaLHP
         ) AS g
-        WHERE (@LocHK IS NULL OR hp.MaHK = @LocHK)
+        WHERE (@VaiTroND = N'Admin' OR bm.MaKhoa = @MaKhoaND)
+          AND (@LocHK IS NULL OR hp.MaHK = @LocHK)
+          AND (@LocBM IS NULL OR mh.MaBM = @LocBM)
           AND (@LocMH IS NULL OR hp.MaMH = @LocMH)
           AND (@LocTrangThai IS NULL OR hp.TrangThai = @LocTrangThai)
-          AND (@TuTim = N'' OR CHARINDEX(@TuTim, hp.MaLHP) > 0 OR CHARINDEX(@TuTim, hp.TenLop) > 0)
+          AND (@TuTim = N'' OR CHARINDEX(@TuTim, hp.MaLHP) > 0 OR CHARINDEX(@TuTim, hp.TenLop) > 0
+               OR CHARINDEX(@TuTim, mh.TenMH) > 0 OR CHARINDEX(@TuTim, bm.TenBM) > 0)
         ORDER BY hk.NgayBatDau DESC, hp.MaLHP
         OFFSET ((@Trang - 1) * @CoTrang) ROWS FETCH NEXT @CoTrang ROWS ONLY;
         COMMIT;
@@ -50,7 +70,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_LopHocPhan_LayTheoMa
+CREATE OR ALTER PROCEDURE dbo.sp_LopHocPhan_LayTheoMa
     @MaND varchar(10), @MaLHP varchar(15)
 AS
 BEGIN
@@ -58,13 +78,24 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
+        DECLARE @VaiTroND nvarchar(30), @MaKhoaND varchar(10);
+        SELECT @VaiTroND = nd.VaiTro, @MaKhoaND = bmND.MaKhoa
+        FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
+        LEFT JOIN dbo.GIAOVIEN AS gvND ON gvND.MaGV = nd.MaGV
+        LEFT JOIN dbo.BOMON AS bmND ON bmND.MaBM = gvND.MaBM
+        WHERE nd.MaND = @MaND AND nd.VaiTro IN (N'Admin', N'Trưởng khoa') AND nd.TrangThai = N'Hoạt động';
+        IF @VaiTroND IS NULL
             THROW 51001, N'Tài khoản không có quyền quản lý lớp học phần.', 1;
+        IF @VaiTroND = N'Trưởng khoa' AND @MaKhoaND IS NULL
+            THROW 51001, N'Tài khoản Trưởng khoa chưa được gán vào khoa hợp lệ.', 1;
         SELECT hp.MaLHP, hp.TenLop, hp.SiSoToiDa, hp.TrangThai, hp.MaMH, mh.TenMH, hp.MaHK,
                hk.TenHK + N' (' + hk.NamHoc + N')' AS TenHK,
-               ISNULL(g.TongSiSo, 0) AS TongSiSoGhep, ISNULL(g.SoLop, 0) AS SoLopGhep
+               ISNULL(g.TongSiSo, 0) AS TongSiSoGhep, ISNULL(g.SoLop, 0) AS SoLopGhep,
+               mh.MaBM, bm.TenBM, bm.MaKhoa, k.TenKhoa
         FROM dbo.LOPHOCPHAN AS hp
         JOIN dbo.MONHOC AS mh ON mh.MaMH = hp.MaMH
+        JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
+        JOIN dbo.KHOA AS k ON k.MaKhoa = bm.MaKhoa
         JOIN dbo.HOCKY AS hk ON hk.MaHK = hp.MaHK
         OUTER APPLY (
             SELECT SUM(lcn.SiSo) AS TongSiSo, COUNT(*) AS SoLop
@@ -72,12 +103,15 @@ BEGIN
             JOIN dbo.LOPCHUYENNGANH AS lcn ON lcn.MaLCN = gl.MaLCN
             WHERE gl.MaLHP = hp.MaLHP
         ) AS g
-        WHERE hp.MaLHP = @MaLHP;
+        WHERE hp.MaLHP = @MaLHP AND (@VaiTroND = N'Admin' OR bm.MaKhoa = @MaKhoaND);
         SELECT lcn.MaLCN, lcn.TenLCN, lcn.KhoaHoc, lcn.SiSo, lcn.MaBM, bm.TenBM
         FROM dbo.LHP_LCN AS gl
         JOIN dbo.LOPCHUYENNGANH AS lcn ON lcn.MaLCN = gl.MaLCN
         JOIN dbo.BOMON AS bm ON bm.MaBM = lcn.MaBM
-        WHERE gl.MaLHP = @MaLHP
+        JOIN dbo.LOPHOCPHAN AS hp ON hp.MaLHP = gl.MaLHP
+        JOIN dbo.MONHOC AS mh ON mh.MaMH = hp.MaMH
+        JOIN dbo.BOMON AS bmMh ON bmMh.MaBM = mh.MaBM
+        WHERE gl.MaLHP = @MaLHP AND (@VaiTroND = N'Admin' OR bmMh.MaKhoa = @MaKhoaND)
         ORDER BY lcn.MaLCN;
         COMMIT;
     END TRY
@@ -88,7 +122,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_LopHocPhan_ChonDuLieu
+CREATE OR ALTER PROCEDURE dbo.sp_LopHocPhan_ChonDuLieu
     @MaND varchar(10)
 AS
 BEGIN
@@ -96,13 +130,31 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
+        DECLARE @VaiTroND nvarchar(30), @MaKhoaND varchar(10);
+        SELECT @VaiTroND = nd.VaiTro, @MaKhoaND = bmND.MaKhoa
+        FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
+        LEFT JOIN dbo.GIAOVIEN AS gvND ON gvND.MaGV = nd.MaGV
+        LEFT JOIN dbo.BOMON AS bmND ON bmND.MaBM = gvND.MaBM
+        WHERE nd.MaND = @MaND AND nd.VaiTro IN (N'Admin', N'Trưởng khoa') AND nd.TrangThai = N'Hoạt động';
+        IF @VaiTroND IS NULL
             THROW 51001, N'Tài khoản không có quyền quản lý lớp học phần.', 1;
-        SELECT MaMH, TenMH FROM dbo.MONHOC ORDER BY TenMH, MaMH;
+        IF @VaiTroND = N'Trưởng khoa' AND @MaKhoaND IS NULL
+            THROW 51001, N'Tài khoản Trưởng khoa chưa được gán vào khoa hợp lệ.', 1;
+        SELECT mh.MaMH, mh.TenMH, mh.MaBM, bm.TenBM, k.TenKhoa
+        FROM dbo.MONHOC AS mh
+        JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
+        JOIN dbo.KHOA AS k ON k.MaKhoa = bm.MaKhoa
+        WHERE @VaiTroND = N'Admin' OR bm.MaKhoa = @MaKhoaND
+        ORDER BY mh.TenMH, mh.MaMH;
         SELECT MaHK, TenHK + N' (' + NamHoc + N')' AS HienThi FROM dbo.HOCKY ORDER BY NgayBatDau DESC, MaHK;
         SELECT lcn.MaLCN, lcn.TenLCN, lcn.KhoaHoc, lcn.SiSo, lcn.MaBM, bm.TenBM
         FROM dbo.LOPCHUYENNGANH AS lcn JOIN dbo.BOMON AS bm ON bm.MaBM = lcn.MaBM
         ORDER BY lcn.MaLCN;
+        SELECT bm.MaBM, bm.TenBM, k.TenKhoa
+        FROM dbo.BOMON AS bm
+        JOIN dbo.KHOA AS k ON k.MaKhoa = bm.MaKhoa
+        WHERE @VaiTroND = N'Admin' OR bm.MaKhoa = @MaKhoaND
+        ORDER BY bm.TenBM, bm.MaBM;
         COMMIT;
     END TRY
     BEGIN CATCH
@@ -112,7 +164,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_LopHocPhan_Them
+CREATE OR ALTER PROCEDURE dbo.sp_LopHocPhan_Them
     @MaND varchar(10), @MaLHP varchar(15), @TenLop nvarchar(200), @SiSoToiDa int,
     @TrangThai nvarchar(40), @MaMH varchar(10), @MaHK varchar(10), @MaLcnJson nvarchar(max)
 AS
@@ -121,8 +173,19 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
+        DECLARE @VaiTroND nvarchar(30), @MaKhoaND varchar(10);
+        SELECT @VaiTroND = nd.VaiTro, @MaKhoaND = bmND.MaKhoa
+        FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
+        LEFT JOIN dbo.GIAOVIEN AS gvND ON gvND.MaGV = nd.MaGV
+        LEFT JOIN dbo.BOMON AS bmND ON bmND.MaBM = gvND.MaBM
+        WHERE nd.MaND = @MaND AND nd.VaiTro IN (N'Admin', N'Trưởng khoa') AND nd.TrangThai = N'Hoạt động';
+        IF @VaiTroND IS NULL
             THROW 51001, N'Tài khoản không có quyền quản lý lớp học phần.', 1;
+        IF @VaiTroND = N'Trưởng khoa' AND (@MaKhoaND IS NULL OR NOT EXISTS (
+            SELECT 1 FROM dbo.MONHOC AS mh WITH (HOLDLOCK)
+            JOIN dbo.BOMON AS bm WITH (HOLDLOCK) ON bm.MaBM = mh.MaBM
+            WHERE mh.MaMH = @MaMH AND bm.MaKhoa = @MaKhoaND))
+            THROW 51001, N'Trưởng khoa chỉ được thêm lớp học phần cho môn học thuộc khoa mình.', 1;
         IF @MaLcnJson IS NULL OR ISJSON(@MaLcnJson) <> 1
             THROW 51002, N'Danh sách lớp ghép không hợp lệ.', 1;
         DECLARE @Moi TABLE (MaLCN varchar(15) NOT NULL PRIMARY KEY);
@@ -152,7 +215,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_LopHocPhan_Sua
+CREATE OR ALTER PROCEDURE dbo.sp_LopHocPhan_Sua
     @MaND varchar(10), @MaLHP varchar(15), @TenLop nvarchar(200), @SiSoToiDa int,
     @TrangThai nvarchar(40), @MaMH varchar(10), @MaHK varchar(10), @MaLcnJson nvarchar(max),
     @TenLopCu nvarchar(200), @SiSoToiDaCu int, @TrangThaiCu nvarchar(40),
@@ -163,13 +226,26 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
+        DECLARE @VaiTroND nvarchar(30), @MaKhoaND varchar(10);
+        SELECT @VaiTroND = nd.VaiTro, @MaKhoaND = bmND.MaKhoa
+        FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
+        LEFT JOIN dbo.GIAOVIEN AS gvND ON gvND.MaGV = nd.MaGV
+        LEFT JOIN dbo.BOMON AS bmND ON bmND.MaBM = gvND.MaBM
+        WHERE nd.MaND = @MaND AND nd.VaiTro IN (N'Admin', N'Trưởng khoa') AND nd.TrangThai = N'Hoạt động';
+        IF @VaiTroND IS NULL
             THROW 51001, N'Tài khoản không có quyền quản lý lớp học phần.', 1;
+        IF @VaiTroND = N'Trưởng khoa' AND (@MaKhoaND IS NULL
+            OR NOT EXISTS (SELECT 1 FROM dbo.MONHOC AS mh WITH (HOLDLOCK) JOIN dbo.BOMON AS bm WITH (HOLDLOCK) ON bm.MaBM = mh.MaBM WHERE mh.MaMH = @MaMHCu AND bm.MaKhoa = @MaKhoaND)
+            OR NOT EXISTS (SELECT 1 FROM dbo.MONHOC AS mh WITH (HOLDLOCK) JOIN dbo.BOMON AS bm WITH (HOLDLOCK) ON bm.MaBM = mh.MaBM WHERE mh.MaMH = @MaMH AND bm.MaKhoa = @MaKhoaND))
+            THROW 51001, N'Trưởng khoa chỉ được sửa lớp học phần thuộc khoa mình.', 1;
         IF @MaLcnJson IS NULL OR ISJSON(@MaLcnJson) <> 1 OR @MaLcnCuJson IS NULL OR ISJSON(@MaLcnCuJson) <> 1
             THROW 51002, N'Danh sách lớp ghép không hợp lệ.', 1;
         UPDATE dbo.LOPHOCPHAN
         SET TenLop = @TenLop, SiSoToiDa = @SiSoToiDa, TrangThai = @TrangThai, MaMH = @MaMH, MaHK = @MaHK
         WHERE MaLHP = @MaLHP
+          AND (@VaiTroND = N'Admin' OR EXISTS (
+              SELECT 1 FROM dbo.MONHOC AS mh JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
+              WHERE mh.MaMH = dbo.LOPHOCPHAN.MaMH AND bm.MaKhoa = @MaKhoaND))
           AND NOT EXISTS (SELECT TenLop, SiSoToiDa, TrangThai, MaMH, MaHK EXCEPT SELECT @TenLopCu, @SiSoToiDaCu, @TrangThaiCu, @MaMHCu, @MaHKCu);
         IF @@ROWCOUNT = 0 THROW 51003, N'Lớp học phần đã thay đổi hoặc đã bị xóa. Hãy tải lại.', 1;
 
@@ -262,7 +338,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_LopHocPhan_Xoa
+CREATE OR ALTER PROCEDURE dbo.sp_LopHocPhan_Xoa
     @MaND varchar(10), @MaLHP varchar(15),
     @TenLopCu nvarchar(200), @SiSoToiDaCu int, @TrangThaiCu nvarchar(40),
     @MaMHCu varchar(10), @MaHKCu varchar(10), @MaLcnCuJson nvarchar(max)
@@ -272,8 +348,18 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        IF NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG WITH (HOLDLOCK) WHERE MaND = @MaND AND VaiTro = N'Admin' AND TrangThai = N'Hoạt động')
+        DECLARE @VaiTroND nvarchar(30), @MaKhoaND varchar(10);
+        SELECT @VaiTroND = nd.VaiTro, @MaKhoaND = bmND.MaKhoa
+        FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
+        LEFT JOIN dbo.GIAOVIEN AS gvND ON gvND.MaGV = nd.MaGV
+        LEFT JOIN dbo.BOMON AS bmND ON bmND.MaBM = gvND.MaBM
+        WHERE nd.MaND = @MaND AND nd.VaiTro IN (N'Admin', N'Trưởng khoa') AND nd.TrangThai = N'Hoạt động';
+        IF @VaiTroND IS NULL
             THROW 51001, N'Tài khoản không có quyền quản lý lớp học phần.', 1;
+        IF @VaiTroND = N'Trưởng khoa' AND (@MaKhoaND IS NULL OR NOT EXISTS (
+            SELECT 1 FROM dbo.MONHOC AS mh WITH (HOLDLOCK) JOIN dbo.BOMON AS bm WITH (HOLDLOCK) ON bm.MaBM = mh.MaBM
+            WHERE mh.MaMH = @MaMHCu AND bm.MaKhoa = @MaKhoaND))
+            THROW 51001, N'Trưởng khoa chỉ được xóa lớp học phần thuộc khoa mình.', 1;
         IF @MaLcnCuJson IS NULL OR ISJSON(@MaLcnCuJson) <> 1
             THROW 51002, N'Danh sách lớp ghép không hợp lệ.', 1;
         DECLARE @Cu TABLE (MaLCN varchar(15) NOT NULL PRIMARY KEY);
@@ -283,6 +369,9 @@ BEGIN
             THROW 51003, N'Tập lớp ghép của lớp học phần đã thay đổi. Hãy tải lại.', 1;
         DELETE FROM dbo.LOPHOCPHAN
         WHERE MaLHP = @MaLHP
+          AND (@VaiTroND = N'Admin' OR EXISTS (
+              SELECT 1 FROM dbo.MONHOC AS mh JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
+              WHERE mh.MaMH = dbo.LOPHOCPHAN.MaMH AND bm.MaKhoa = @MaKhoaND))
           AND NOT EXISTS (SELECT TenLop, SiSoToiDa, TrangThai, MaMH, MaHK EXCEPT SELECT @TenLopCu, @SiSoToiDaCu, @TrangThaiCu, @MaMHCu, @MaHKCu);
         IF @@ROWCOUNT = 0 THROW 51003, N'Lớp học phần đã thay đổi hoặc đã bị xóa. Hãy tải lại.', 1;
         COMMIT;

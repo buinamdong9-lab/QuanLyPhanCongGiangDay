@@ -5,19 +5,19 @@ namespace QuanLyPhanCongGiangDay.BLL;
 
 internal static class GiaoVienBLL
 {
-    public static bool CoQuyen(Phien phien) => phien.VaiTro == "Admin";
+    public static bool CoQuyen(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa";
 
     private static void KiemTraQuyen(Phien phien)
     {
         if (!CoQuyen(phien)) throw new UnauthorizedAccessException("Bạn không có quyền quản lý giáo viên.");
     }
 
-    public static Task<TrangGiaoVien> LayTrang(Phien phien, string tim, string? locBoMon, string? trangThai, long trang, int co)
+    public static Task<TrangGiaoVien> LayTrang(Phien phien, string tim, string? locBoMon, string? trangThai, long trang, int co, string? locVaiTro = null)
     {
         KiemTraQuyen(phien);
         if (tim.Length > 100 || trang < 1 || co is not (20 or 50 or 100))
             throw new ArgumentException("Bộ lọc hoặc kích thước trang không hợp lệ.");
-        return GiaoVienDAL.LayTrang(phien, tim.Trim(), locBoMon, trangThai, trang, co);
+        return GiaoVienDAL.LayTrang(phien, tim.Trim(), locBoMon, trangThai, trang, co, locVaiTro);
     }
 
     public static Task<List<LuaChonBoMon>> ChonBoMon(Phien phien)

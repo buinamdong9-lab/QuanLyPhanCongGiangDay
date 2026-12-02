@@ -1,4 +1,4 @@
-SET QUOTED_IDENTIFIER ON;
+﻿SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
 CREATE OR ALTER PROCEDURE dbo.sp_Dashboard_TongQuan
@@ -9,22 +9,25 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        DECLARE @VaiTro nvarchar(30), @MaKhoaND varchar(10);
-        SELECT @VaiTro = nd.VaiTro, @MaKhoaND = bm.MaKhoa
+        DECLARE @VaiTro nvarchar(30), @MaKhoaND varchar(10), @MaBMND varchar(20);
+        SELECT @VaiTro = nd.VaiTro, @MaKhoaND = bm.MaKhoa, @MaBMND = gv.MaBM
         FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
         LEFT JOIN dbo.GIAOVIEN AS gv ON gv.MaGV = nd.MaGV
         LEFT JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
-        WHERE nd.MaND = @MaND AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa');
+        WHERE nd.MaND = @MaND AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa', N'Chủ nhiệm bộ môn');
         IF @VaiTro IS NULL
             THROW 51001, N'Tài khoản không có quyền xem tổng quan đào tạo.', 1;
         IF @VaiTro = N'Trưởng khoa' AND @MaKhoaND IS NULL SET @MaKhoaND = '';
+        IF @VaiTro = N'Chủ nhiệm bộ môn' AND @MaBMND IS NULL SET @MaBMND = '';
 
         DECLARE @TongGV int = 0, @GvDangDay int = 0, @TongMH int = 0;
         SELECT @TongGV = COUNT(*),
                @GvDangDay = ISNULL(SUM(CASE WHEN gv.TrangThai = N'Đang giảng dạy' THEN 1 ELSE 0 END), 0)
         FROM dbo.GIAOVIEN AS gv
         JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
-        WHERE @VaiTro = N'Admin' OR bm.MaKhoa = @MaKhoaND;
+        WHERE @VaiTro = N'Admin'
+           OR (@VaiTro = N'Trưởng khoa' AND bm.MaKhoa = @MaKhoaND)
+           OR (@VaiTro = N'Chủ nhiệm bộ môn' AND gv.MaBM = @MaBMND);
 
         CREATE TABLE #LopPC (
             MaLHP varchar(15) COLLATE DATABASE_DEFAULT NOT NULL PRIMARY KEY,
@@ -60,9 +63,15 @@ BEGIN
             GROUP BY p.MaLHP
         ) AS pc ON pc.MaLHP = hp.MaLHP
         WHERE hp.TrangThai <> N'Đã hủy' AND (@LocHK IS NULL OR hp.MaHK = @LocHK)
-          AND (@VaiTro = N'Admin' OR bm.MaKhoa = @MaKhoaND);
+          AND (@VaiTro = N'Admin'
+               OR (@VaiTro = N'Trưởng khoa' AND bm.MaKhoa = @MaKhoaND)
+               OR (@VaiTro = N'Chủ nhiệm bộ môn' AND mh.MaBM = @MaBMND));
 
-        SELECT @TongMH = CASE WHEN @LocHK IS NULL THEN (SELECT COUNT(*) FROM dbo.MONHOC AS m JOIN dbo.BOMON AS bm ON bm.MaBM = m.MaBM WHERE @VaiTro = N'Admin' OR bm.MaKhoa = @MaKhoaND)
+        SELECT @TongMH = CASE WHEN @LocHK IS NULL THEN (
+            SELECT COUNT(*) FROM dbo.MONHOC AS m JOIN dbo.BOMON AS bm ON bm.MaBM = m.MaBM
+            WHERE @VaiTro = N'Admin'
+               OR (@VaiTro = N'Trưởng khoa' AND bm.MaKhoa = @MaKhoaND)
+               OR (@VaiTro = N'Chủ nhiệm bộ môn' AND m.MaBM = @MaBMND))
                               ELSE (SELECT COUNT(DISTINCT MaMH) FROM #LopPC) END;
 
         SELECT @TongGV AS TongGiaoVien, @GvDangDay AS GiaoVienDangDay, @TongMH AS TongMonHoc,
@@ -91,7 +100,9 @@ BEGIN
         FROM dbo.BOMON AS bm
         JOIN dbo.KHOA AS k ON k.MaKhoa = bm.MaKhoa
         LEFT JOIN #LopPC AS l ON l.MaBM = bm.MaBM
-        WHERE @VaiTro = N'Admin' OR bm.MaKhoa = @MaKhoaND
+        WHERE @VaiTro = N'Admin'
+           OR (@VaiTro = N'Trưởng khoa' AND bm.MaKhoa = @MaKhoaND)
+           OR (@VaiTro = N'Chủ nhiệm bộ môn' AND bm.MaBM = @MaBMND)
         GROUP BY bm.MaBM, bm.TenBM, k.TenKhoa
         ORDER BY bm.TenBM, bm.MaBM;
 
@@ -123,12 +134,12 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        DECLARE @VaiTro nvarchar(30), @MaKhoaND varchar(10);
-        SELECT @VaiTro = nd.VaiTro, @MaKhoaND = bm.MaKhoa
+        DECLARE @VaiTro nvarchar(30), @MaKhoaND varchar(10), @MaBMND varchar(20);
+        SELECT @VaiTro = nd.VaiTro, @MaKhoaND = bm.MaKhoa, @MaBMND = gv.MaBM
         FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
         LEFT JOIN dbo.GIAOVIEN AS gv ON gv.MaGV = nd.MaGV
         LEFT JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
-        WHERE nd.MaND = @MaND AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa');
+        WHERE nd.MaND = @MaND AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa', N'Chủ nhiệm bộ môn');
         IF @VaiTro IS NULL
             THROW 51001, N'Tài khoản không có quyền xem thống kê đào tạo.', 1;
         IF @VaiTro = N'Trưởng khoa'
@@ -136,6 +147,14 @@ BEGIN
             IF @LocKhoa IS NOT NULL AND (@MaKhoaND IS NULL OR @LocKhoa <> @MaKhoaND)
                 THROW 51001, N'Trưởng khoa chỉ được phép xem thống kê thuộc khoa của mình.', 1;
             SET @LocKhoa = ISNULL(@MaKhoaND, '');
+        END
+        ELSE IF @VaiTro = N'Chủ nhiệm bộ môn'
+        BEGIN
+            IF (@LocKhoa IS NOT NULL AND (@MaKhoaND IS NULL OR @LocKhoa <> @MaKhoaND))
+               OR (@LocBM IS NOT NULL AND (@MaBMND IS NULL OR @LocBM <> @MaBMND))
+                THROW 51001, N'Chủ nhiệm bộ môn chỉ được phép xem thống kê thuộc bộ môn của mình.', 1;
+            SET @LocKhoa = ISNULL(@MaKhoaND, '');
+            SET @LocBM = ISNULL(@MaBMND, '');
         END
 
         SELECT COUNT(*) AS TongGiaoVien,

@@ -13,15 +13,17 @@ public partial class UcLopHocPhan : UserControl
     private Phien? _phien;
     private ChiTietLopHocPhan? _banGoc;
     private List<LopChuyenNganh> _tatCaLcn = [];
+    private List<LuaChonMonHoc> _tatCaMonHoc = [];
     private long _trang = 1, _cuoi = 1, _chonSeq;
     private string _loc = "";
-    private string? _locHk, _locMh, _locTrangThai, _maDangHien;
-    private bool _sua, _ban;
+    private string? _locHk, _locBm, _locMh, _locTrangThai, _maDangHien;
+    private bool _sua, _ban, _dangNapLoc;
 
     public UcLopHocPhan()
     {
         InitializeComponent();
         dgv.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         cboLocTrangThai.SelectedIndex = 0;
         cboTrangThai.SelectedIndex = 0;
         cboCo.SelectedIndex = 1;
@@ -37,32 +39,63 @@ public partial class UcLopHocPhan : UserControl
 
     private async Task TaiLai()
     {
-        var duLieu = await LopHocPhanBLL.ChonDuLieu(_phien!);
+        var co = int.Parse(cboCo.Text);
+        var tDl = LopHocPhanBLL.ChonDuLieu(_phien!);
+        var tTrang = LopHocPhanBLL.LayTrang(_phien!, _loc, _locHk, _locMh, _locTrangThai, _trang, co, _locBm);
+        await Task.WhenAll(tDl, tTrang);
         if (IsDisposed) return;
-        _tatCaLcn = duLieu.LopChuyenNganh;
 
-        cboMonHoc.DataSource = duLieu.MonHoc;
-        var locMh = new List<LuaChonMonHoc> { new("", "Tất cả môn học") };
-        locMh.AddRange(duLieu.MonHoc);
-        cboLocMonHoc.DataSource = locMh;
+        var duLieu = tDl.Result;
+        _tatCaLcn = duLieu.LopChuyenNganh;
+        _tatCaMonHoc = duLieu.MonHoc;
+
+        _dangNapLoc = true;
+        try
+        {
+            ComboBoxTimKiemHelper.GanNguonNhanh(cboMonHoc, _tatCaMonHoc);
+
+            var dsBm = duLieu.BoMon ?? [];
+            var locBm = new List<LuaChonBoMonLhp>(dsBm.Count + 1) { new("", "Tất cả bộ môn") };
+            locBm.AddRange(dsBm);
+            ComboBoxTimKiemHelper.GanNguonNhanh(cboLocBoMon, locBm);
+            cboLocBoMon.SelectedValue = _locBm ?? "";
+            if (cboLocBoMon.SelectedIndex < 0) { cboLocBoMon.SelectedIndex = 0; _locBm = null; }
+
+            NapLocMonHoc(_locBm);
+
+            ComboBoxTimKiemHelper.GanNguonNhanh(cboHocKy, duLieu.HocKy);
+            var locHk = new List<LuaChonHocKy>(duLieu.HocKy.Count + 1) { new("", "Tất cả học kỳ") };
+            locHk.AddRange(duLieu.HocKy);
+            ComboBoxTimKiemHelper.GanNguonNhanh(cboLocHocKy, locHk);
+            cboLocHocKy.SelectedValue = _locHk ?? "";
+            if (cboLocHocKy.SelectedIndex < 0) { cboLocHocKy.SelectedIndex = 0; _locHk = null; }
+        }
+        finally { _dangNapLoc = false; }
+
+        await ApDungTrangAsync(tTrang.Result, co);
+    }
+
+    private void NapLocMonHoc(string? maBm)
+    {
+        var locMh = new List<LuaChonMonHoc>(_tatCaMonHoc.Count + 1) { new("", "Tất cả môn học") };
+        foreach (var mh in _tatCaMonHoc)
+            if (string.IsNullOrEmpty(maBm) || string.Equals(mh.MaBM, maBm, StringComparison.OrdinalIgnoreCase))
+                locMh.Add(mh);
+        ComboBoxTimKiemHelper.GanNguonNhanh(cboLocMonHoc, locMh);
         cboLocMonHoc.SelectedValue = _locMh ?? "";
         if (cboLocMonHoc.SelectedIndex < 0) { cboLocMonHoc.SelectedIndex = 0; _locMh = null; }
-
-        cboHocKy.DataSource = duLieu.HocKy;
-        var locHk = new List<LuaChonHocKy> { new("", "Tất cả học kỳ") };
-        locHk.AddRange(duLieu.HocKy);
-        cboLocHocKy.DataSource = locHk;
-        cboLocHocKy.SelectedValue = _locHk ?? "";
-        if (cboLocHocKy.SelectedIndex < 0) { cboLocHocKy.SelectedIndex = 0; _locHk = null; }
-
-        await Tai(_trang);
     }
 
     private async Task Tai(long trang)
     {
         var co = int.Parse(cboCo.Text);
-        var kq = await LopHocPhanBLL.LayTrang(_phien!, _loc, _locHk, _locMh, _locTrangThai, trang, co);
+        var kq = await LopHocPhanBLL.LayTrang(_phien!, _loc, _locHk, _locMh, _locTrangThai, trang, co, _locBm);
         if (IsDisposed) return;
+        await ApDungTrangAsync(kq, co);
+    }
+
+    private async Task ApDungTrangAsync(TrangLopHocPhan kq, int co)
+    {
         _trang = kq.Trang;
         _cuoi = kq.Tong == 0 ? 1 : (kq.Tong - 1) / co + 1;
         _maDangHien = null;
@@ -78,17 +111,24 @@ public partial class UcLopHocPhan : UserControl
     {
         long seq = ++_chonSeq;
         _maDangHien = hp?.MaLHP;
-        Hien(hp, null);
-        if (hp == null || _phien == null) return;
+        if (hp == null || _phien == null)
+        {
+            Hien(null, null);
+            return;
+        }
         try
         {
             var ct = await LopHocPhanBLL.LayTheoMa(_phien, hp.MaLHP);
             if (IsDisposed || _sua || seq != _chonSeq) return;
-            if (ct != null) Hien(ct.Lop, ct.DaGhep);
+            Hien(ct?.Lop ?? hp, ct?.DaGhep);
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
         {
-            if (!IsDisposed && !_sua) lblBao.Text = "Không tải được chi tiết lớp ghép.";
+            if (!IsDisposed && !_sua)
+            {
+                Hien(hp, null);
+                lblBao.Text = "Không tải được chi tiết lớp ghép.";
+            }
         }
     }
 
@@ -99,22 +139,59 @@ public partial class UcLopHocPhan : UserControl
         nudSiSo.Value = hp == null ? 50 : Math.Clamp(hp.SiSoToiDa, 1, int.MaxValue);
         cboTrangThai.SelectedItem = hp?.TrangThai ?? "Đang mở";
         if (cboMonHoc.Items.Count > 0) cboMonHoc.SelectedValue = hp?.MaMH ?? _locMh ?? ((LuaChonMonHoc)cboMonHoc.Items[0]!).MaMH;
+        CapNhatPhuTrach(hp);
         if (cboHocKy.Items.Count > 0) cboHocKy.SelectedValue = hp?.MaHK ?? _locHk ?? ((LuaChonHocKy)cboHocKy.Items[0]!).MaHK;
         NapDanhSachGhep(daGhep ?? []);
     }
 
+    private void CapNhatPhuTrach(LopHocPhan? hp = null)
+    {
+        if (cboMonHoc.SelectedItem is LuaChonMonHoc mh && !string.IsNullOrEmpty(mh.TenBM))
+        {
+            txtPhuTrach.Text = string.IsNullOrEmpty(mh.TenKhoa) ? $"Bộ môn {mh.TenBM}" : $"Bộ môn {mh.TenBM} · Khoa {mh.TenKhoa}";
+            return;
+        }
+        if (hp != null && !string.IsNullOrEmpty(hp.TenBM))
+        {
+            txtPhuTrach.Text = string.IsNullOrEmpty(hp.TenKhoa) ? $"Bộ môn {hp.TenBM}" : $"Bộ môn {hp.TenBM} · Khoa {hp.TenKhoa}";
+            return;
+        }
+        txtPhuTrach.Text = "";
+    }
+
+    private void MonHoc_Changed(object? sender, EventArgs e)
+    {
+        if (!_dangNapLoc) CapNhatPhuTrach();
+    }
+
     private void NapDanhSachGhep(List<LopChuyenNganh> daGhep)
     {
-        var maDaGhep = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        lstDaGhep.Items.Clear();
-        foreach (var item in daGhep)
+        var maDaGhep = new HashSet<string>(daGhep.Count, StringComparer.OrdinalIgnoreCase);
+        var mangDaGhep = new object[daGhep.Count];
+        for (int i = 0; i < daGhep.Count; i++)
         {
-            maDaGhep.Add(item.MaLCN);
-            lstDaGhep.Items.Add(new MucLopGhep(item));
+            maDaGhep.Add(daGhep[i].MaLCN);
+            mangDaGhep[i] = new MucLopGhep(daGhep[i]);
         }
-        lstCoTheGhep.Items.Clear();
+
+        var coThe = new List<object>(_tatCaLcn.Count);
         foreach (var item in _tatCaLcn)
-            if (!maDaGhep.Contains(item.MaLCN)) lstCoTheGhep.Items.Add(new MucLopGhep(item));
+            if (!maDaGhep.Contains(item.MaLCN)) coThe.Add(new MucLopGhep(item));
+
+        lstDaGhep.BeginUpdate();
+        lstCoTheGhep.BeginUpdate();
+        try
+        {
+            lstDaGhep.Items.Clear();
+            if (mangDaGhep.Length > 0) lstDaGhep.Items.AddRange(mangDaGhep);
+            lstCoTheGhep.Items.Clear();
+            if (coThe.Count > 0) lstCoTheGhep.Items.AddRange(coThe.ToArray());
+        }
+        finally
+        {
+            lstCoTheGhep.EndUpdate();
+            lstDaGhep.EndUpdate();
+        }
         CapNhatTongSiSo();
     }
 
@@ -162,7 +239,7 @@ public partial class UcLopHocPhan : UserControl
     {
         if (_ban || _phien == null) return;
         _ban = true;
-        Enabled = false;
+        UseWaitCursor = true;
         try { await viec(); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
         {
@@ -171,7 +248,7 @@ public partial class UcLopHocPhan : UserControl
         finally
         {
             _ban = false;
-            if (!IsDisposed) { Enabled = true; CapNhatNut(); }
+            if (!IsDisposed) { UseWaitCursor = false; CapNhatNut(); }
         }
     }
 
@@ -238,6 +315,7 @@ public partial class UcLopHocPhan : UserControl
     private async void Luu_Click(object? sender, EventArgs e)
     {
         var daGhep = LayLopDaGhep();
+        bool laThem = _banGoc == null;
         var lop = new LopHocPhan(txtMa.Text.Trim(), txtTen.Text.Trim(), (int)nudSiSo.Value,
             cboTrangThai.Text, cboMonHoc.SelectedValue as string ?? "", cboMonHoc.Text,
             cboHocKy.SelectedValue as string ?? "", cboHocKy.Text, 0, daGhep.Count);
@@ -247,7 +325,13 @@ public partial class UcLopHocPhan : UserControl
             _sua = false;
             _banGoc = null;
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã lưu lớp học phần {lop.MaLHP}.";
+            bool timThay = UxDesktopHelper.ChonDongTheoMa(dgv, lop.MaLHP);
+            string hanhDong = laThem ? "Thêm lớp học phần thành công" : "Cập nhật lớp học phần thành công";
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, hanhDong,
+                $"Đã lưu lớp học phần {lop.MaLHP} ({lop.TrangThai}, {daGhep.Count} lớp ghép).",
+                $"{hanhDong}!\n\n• Mã lớp HP: {lop.MaLHP}\n• Tên lớp: {lop.TenLop}\n• Môn học: {cboMonHoc.Text}\n• Phụ trách: {txtPhuTrach.Text}\n• Trạng thái: {lop.TrangThai} · Đã ghép {daGhep.Count} lớp.",
+                hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: "Lớp vừa lưu không còn nằm trong điều kiện lọc/trang hiện tại (bấm Làm mới hoặc bỏ lọc để xem).");
         });
     }
 
@@ -262,16 +346,35 @@ public partial class UcLopHocPhan : UserControl
                 ?? throw new InvalidOperationException("Lớp học phần đã bị xóa. Hãy làm mới danh sách.");
             await LopHocPhanBLL.Xoa(_phien!, ct);
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã xóa lớp học phần {lop.MaLHP}.";
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, "Xóa lớp học phần thành công",
+                $"Đã xóa lớp học phần {lop.MaLHP} ({lop.TenLop}).");
         });
     }
 
     private static string? TuyChon(string s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
+    private async void LocBoMon_Changed(object? sender, EventArgs e)
+    {
+        if (_dangNapLoc || _phien == null || ComboBoxTimKiemHelper.DangLoc(cboLocBoMon)) return;
+        _dangNapLoc = true;
+        try
+        {
+            _locBm = TuyChon(cboLocBoMon.SelectedValue as string ?? "");
+            _locMh = null;
+            NapLocMonHoc(_locBm);
+        }
+        finally { _dangNapLoc = false; }
+        _loc = txtTim.Text.Trim();
+        _locHk = TuyChon(cboLocHocKy.SelectedValue as string ?? "");
+        _locTrangThai = cboLocTrangThai.SelectedIndex > 0 ? cboLocTrangThai.Text : null;
+        await ThucHien(() => Tai(1));
+    }
+
     private async void Tim_Click(object? sender, EventArgs e)
     {
         _loc = txtTim.Text.Trim();
         _locHk = TuyChon(cboLocHocKy.SelectedValue as string ?? "");
+        _locBm = TuyChon(cboLocBoMon.SelectedValue as string ?? "");
         _locMh = TuyChon(cboLocMonHoc.SelectedValue as string ?? "");
         _locTrangThai = cboLocTrangThai.SelectedIndex > 0 ? cboLocTrangThai.Text : null;
         await ThucHien(() => Tai(1));

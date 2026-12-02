@@ -15,6 +15,7 @@ public partial class UcKhoa : UserControl
     {
         InitializeComponent();
         dgv.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         cboCo.SelectedIndex = 1;
         CapNhatNut();
     }
@@ -75,7 +76,7 @@ public partial class UcKhoa : UserControl
     {
         if (_ban || _phien == null) return;
         _ban = true;
-        Enabled = false;
+        UseWaitCursor = true;
         try { await viec(); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
         {
@@ -84,7 +85,7 @@ public partial class UcKhoa : UserControl
         finally
         {
             _ban = false;
-            if (!IsDisposed) { Enabled = true; CapNhatNut(); }
+            if (!IsDisposed) { UseWaitCursor = false; CapNhatNut(); }
         }
     }
 
@@ -110,13 +111,19 @@ public partial class UcKhoa : UserControl
     private async void Luu_Click(object? sender, EventArgs e)
     {
         var khoa = new Khoa(txtMa.Text.Trim(), txtTen.Text.Trim(), TuyChon(txtDienThoai.Text), TuyChon(txtEmail.Text));
+        bool laThem = _banGoc == null;
         await ThucHien(async () =>
         {
             await KhoaBLL.Luu(_phien!, _banGoc, khoa);
             _sua = false;
             _banGoc = null;
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã lưu khoa {khoa.MaKhoa}.";
+            bool timThay = UxDesktopHelper.ChonDongTheoMa(dgv, khoa.MaKhoa);
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao,
+                laThem ? "Thêm khoa thành công" : "Cập nhật khoa thành công",
+                $"Đã lưu khoa {khoa.MaKhoa} — {khoa.TenKhoa}.",
+                hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: "Khoa vừa lưu không còn khớp từ khóa tìm kiếm hiện tại.");
         });
     }
 
@@ -129,7 +136,8 @@ public partial class UcKhoa : UserControl
         {
             await KhoaBLL.Xoa(_phien!, khoa);
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã xóa khoa {khoa.MaKhoa}.";
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, "Xóa khoa thành công",
+                $"Đã xóa khoa {khoa.MaKhoa} — {khoa.TenKhoa}.");
         });
     }
 

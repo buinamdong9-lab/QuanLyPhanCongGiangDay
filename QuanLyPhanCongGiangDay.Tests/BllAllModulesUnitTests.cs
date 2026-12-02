@@ -8,25 +8,48 @@ public sealed class BllAllModulesUnitTests
 {
     private static readonly Phien Admin = new("ND001", "admin", "Admin");
     private static readonly Phien TruongKhoa = new("ND003", "tk", "Trưởng khoa");
+    private static readonly Phien ChuNhiemBoMon = new("CBM001", "cnbm", "Chủ nhiệm bộ môn");
     private static readonly Phien GiangVien = new("ND004", "gv", "Giảng viên");
 
     [Fact]
     public async Task PhanQuyen_Khoa_BoMon_MonHoc_HocKy_Phong_Lcn_Lhp_Pc_Lich_ChanVaiTroKhongPhaiAdmin()
     {
-        foreach (var user in new[] { TruongKhoa, GiangVien })
+        foreach (var user in new[] { TruongKhoa, ChuNhiemBoMon, GiangVien })
         {
             await Assert.ThrowsAsync<UnauthorizedAccessException>(() => KhoaBLL.LayTrang(user, "", 1, 50));
-            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => BoMonBLL.LayTrang(user, "", null, 1, 50));
-            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => GiaoVienBLL.LayTrang(user, "", null, null, 1, 50));
-            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => MonHocBLL.LayTrang(user, "", null, 1, 50));
             await Assert.ThrowsAsync<UnauthorizedAccessException>(() => HocKyBLL.LayTrang(user, "", 1, 50));
             await Assert.ThrowsAsync<UnauthorizedAccessException>(() => PhongHocBLL.LayTrang(user, "", null, 1, 50));
             await Assert.ThrowsAsync<UnauthorizedAccessException>(() => LopChuyenNganhBLL.LayTrang(user, "", null, 1, 50));
-            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => LopHocPhanBLL.LayTrang(user, "", null, null, null, 1, 50));
-            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => PhanCongBLL.LayTrang(user, "", null, null, null, null, 1, 50));
-            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => LichBLL.LayTrang(user, "", null, null, null, null, null, 1, 50));
             await Assert.ThrowsAsync<UnauthorizedAccessException>(() => NguoiDungBLL.LayTrangAsync(user, "", null, null, 1, 50));
         }
+        foreach (var user in new[] { ChuNhiemBoMon, GiangVien })
+        {
+            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => BoMonBLL.LayTrang(user, "", null, 1, 50));
+            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => GiaoVienBLL.LayTrang(user, "", null, null, 1, 50));
+            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => MonHocBLL.LayTrang(user, "", null, 1, 50));
+            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => LopHocPhanBLL.LayTrang(user, "", null, null, null, 1, 50));
+            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => LichBLL.LayTrang(user, "", null, null, null, null, null, 1, 50));
+        }
+        Assert.True(BoMonBLL.CoQuyen(TruongKhoa));
+        Assert.False(BoMonBLL.CoQuyenThemXoa(TruongKhoa));
+        Assert.True(GiaoVienBLL.CoQuyen(TruongKhoa));
+        Assert.True(MonHocBLL.CoQuyen(TruongKhoa));
+        Assert.True(LopHocPhanBLL.CoQuyen(TruongKhoa));
+        Assert.True(LichBLL.CoQuyen(TruongKhoa));
+        Assert.False(LichBLL.CoQuyenThemHuy(TruongKhoa));
+        Assert.True(PhanCongBLL.CoQuyenDeXuat(TruongKhoa));
+        Assert.True(PhanCongBLL.CoQuyenDuyet(TruongKhoa));
+
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => BoMonBLL.Luu(TruongKhoa, null, new BoMon("BM99", "Mới", null, null, "KH01", "")));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => BoMonBLL.Xoa(TruongKhoa, new BoMon("BM99", "Cũ", null, null, "KH01", "")));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => LichBLL.Them(TruongKhoa, "LHP01", "P01", DateTime.Today, 1, 3, "Bình thường"));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => LichBLL.Huy(TruongKhoa, new LichGiangDay(1, "LHP01", "Lớp", "Môn", "HK1", "HK1", "P01", "Phòng", 40, DateTime.Today, 1, 3, 3, 2, "Bình thường", 30, "")));
+
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => PhanCongBLL.LayTrang(GiangVien, "", null, null, null, null, 1, 50));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => PhanCongBLL.Giao(GiangVien, "LHP01", "GV01", "Giảng chính", 15, DateTime.Today));
+        await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.Giao(TruongKhoa, "LHP01", "GV01", "Giảng chính", 0, DateTime.Today));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => PhanCongBLL.Duyet(ChuNhiemBoMon, new PhanCong(1, "LHP01", "GV01", "A", "TS", "BM", "Giảng chính", 15, DateTime.Today, "Chờ duyệt", "Đang giảng dạy")));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => PhanCongBLL.TuChoi(ChuNhiemBoMon, new PhanCong(1, "LHP01", "GV01", "A", "TS", "BM", "Giảng chính", 15, DateTime.Today, "Chờ duyệt", "Đang giảng dạy")));
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() => ThongKeBLL.LayDashboard(GiangVien, null));
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() => LichBLL.LayThoiKhoaBieuTuan(new Phien("ND9", "x", "Khách"), DateTime.Today));
     }
@@ -77,6 +100,11 @@ public sealed class BllAllModulesUnitTests
         await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.Giao(Admin, "LHP01", "GV01", "Khách", 15, DateTime.Today));
         await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.Giao(Admin, "LHP01", "GV01", "Giảng chính", 0, DateTime.Today));
         await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.Huy(Admin, new PhanCong(1, "LHP01", "GV01", "A", "TS", "BM", "Giảng chính", 15, DateTime.Today, "Đã hủy", "Đang giảng dạy")));
+        await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.Huy(ChuNhiemBoMon, new PhanCong(1, "LHP01", "GV01", "A", "TS", "BM", "Giảng chính", 15, DateTime.Today, "Đã duyệt", "Đang giảng dạy")));
+        await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.CapNhat(ChuNhiemBoMon, new PhanCong(1, "LHP01", "GV01", "A", "TS", "BM", "Giảng chính", 15, DateTime.Today, "Đã duyệt", "Đang giảng dạy"), "GV01", "Giảng chính", 15, DateTime.Today));
+        await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.Duyet(TruongKhoa, new PhanCong(1, "LHP01", "GV01", "A", "TS", "BM", "Giảng chính", 15, DateTime.Today, "Đã duyệt", "Đang giảng dạy")));
+        await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.TuChoi(TruongKhoa, new PhanCong(1, "LHP01", "GV01", "A", "TS", "BM", "Giảng chính", 15, DateTime.Today, "Từ chối", "Đang giảng dạy")));
+        await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.TuChoi(TruongKhoa, new PhanCong(1, "LHP01", "GV01", "A", "TS", "BM", "Giảng chính", 15, DateTime.Today, "Chờ duyệt", "Đang giảng dạy"), new string('a', 301)));
 
         await Assert.ThrowsAsync<ArgumentException>(() => LichBLL.Them(Admin, "LHP01", "P01", DateTime.Today, 4, 3, "Bình thường"));
         await Assert.ThrowsAsync<ArgumentException>(() => LichBLL.Them(Admin, "LHP01", "P01", DateTime.Today, 1, 13, "Bình thường"));

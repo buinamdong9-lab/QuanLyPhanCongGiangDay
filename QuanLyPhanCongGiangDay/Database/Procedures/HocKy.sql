@@ -1,4 +1,4 @@
-CREATE PROCEDURE dbo.sp_HocKy_LayTrang
+﻿CREATE PROCEDURE dbo.sp_HocKy_LayTrang
     @MaND varchar(10), @TuTim nvarchar(100), @Trang bigint, @CoTrang int
 AS
 BEGIN

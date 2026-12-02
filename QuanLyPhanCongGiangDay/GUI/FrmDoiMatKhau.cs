@@ -82,6 +82,7 @@ public partial class FrmDoiMatKhau : Form
 
     private void ApDungGiaoDien()
     {
+        AntdMilitaryDesignSystem.NangCapManHinh(this);
         MilitaryTheme.GanTrangThaiNut(btnHuy, Color.White, MilitaryTheme.Primary);
         MilitaryTheme.GanTrangThaiNut(btnLuu, MilitaryTheme.Secondary, Color.White);
     }

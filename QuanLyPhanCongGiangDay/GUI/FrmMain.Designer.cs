@@ -299,7 +299,7 @@ partial class FrmMain
         pnlMenu.Dock = DockStyle.Fill;
         pnlMenu.Margin = new Padding(0);
         pnlMenu.Name = "pnlMenu";
-        pnlMenu.Padding = new Padding(10, 8, 10, 4);
+        pnlMenu.Padding = new Padding(10, 6, 10, 4);
         pnlMenu.RowCount = 20;
         pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -325,7 +325,7 @@ partial class FrmMain
         // pnlMenuBottom
         // 
         pnlMenuBottom.AutoSize = true;
-        pnlMenuBottom.BackColor = Color.FromArgb(53, 78, 50);
+        pnlMenuBottom.BackColor = Color.FromArgb(41, 63, 39);
         pnlMenuBottom.ColumnCount = 1;
         pnlMenuBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         pnlMenuBottom.Controls.Add(pnlVachMenu, 0, 0);
@@ -334,7 +334,7 @@ partial class FrmMain
         pnlMenuBottom.Dock = DockStyle.Fill;
         pnlMenuBottom.Margin = new Padding(0);
         pnlMenuBottom.Name = "pnlMenuBottom";
-        pnlMenuBottom.Padding = new Padding(10, 2, 10, 8);
+        pnlMenuBottom.Padding = new Padding(10, 6, 10, 10);
         pnlMenuBottom.RowCount = 3;
         pnlMenuBottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         pnlMenuBottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -345,7 +345,7 @@ partial class FrmMain
         pnlVachMenu.BackColor = Color.FromArgb(89, 107, 59);
         pnlVachMenu.Dock = DockStyle.Top;
         pnlVachMenu.Height = 1;
-        pnlVachMenu.Margin = new Padding(0, 0, 0, 4);
+        pnlVachMenu.Margin = new Padding(2, 0, 2, 8);
         pnlVachMenu.Name = "pnlVachMenu";
         // 
         // lblTraCuu
@@ -354,7 +354,7 @@ partial class FrmMain
         lblTraCuu.AutoSize = true;
         lblTraCuu.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
         lblTraCuu.ForeColor = Color.FromArgb(197, 163, 83);
-        lblTraCuu.Margin = new Padding(10, 2, 0, 2);
+        lblTraCuu.Margin = new Padding(10, 2, 0, 1);
         lblTraCuu.Name = "lblTraCuu";
         lblTraCuu.Text = "TRA CỨU";
         // 
@@ -364,7 +364,7 @@ partial class FrmMain
         lblDanhMuc.AutoSize = true;
         lblDanhMuc.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
         lblDanhMuc.ForeColor = Color.FromArgb(197, 163, 83);
-        lblDanhMuc.Margin = new Padding(10, 8, 0, 2);
+        lblDanhMuc.Margin = new Padding(10, 5, 0, 1);
         lblDanhMuc.Name = "lblDanhMuc";
         lblDanhMuc.Text = "DANH MỤC";
         // 
@@ -374,7 +374,7 @@ partial class FrmMain
         lblDaoTao.AutoSize = true;
         lblDaoTao.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
         lblDaoTao.ForeColor = Color.FromArgb(197, 163, 83);
-        lblDaoTao.Margin = new Padding(10, 8, 0, 2);
+        lblDaoTao.Margin = new Padding(10, 5, 0, 1);
         lblDaoTao.Name = "lblDaoTao";
         lblDaoTao.Text = "ĐÀO TẠO & BÁO CÁO";
         // 
@@ -384,7 +384,7 @@ partial class FrmMain
         lblHeThong.AutoSize = true;
         lblHeThong.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
         lblHeThong.ForeColor = Color.FromArgb(197, 163, 83);
-        lblHeThong.Margin = new Padding(10, 8, 0, 2);
+        lblHeThong.Margin = new Padding(10, 5, 0, 1);
         lblHeThong.Name = "lblHeThong";
         lblHeThong.Text = "HỆ THỐNG";
         // 
@@ -402,8 +402,8 @@ partial class FrmMain
         btnLich.FlatStyle = FlatStyle.Flat;
         btnLich.Font = new Font("Segoe UI", 9.5F);
         btnLich.ForeColor = Color.White;
-        btnLich.Height = 30;
-        btnLich.Margin = new Padding(0, 1, 0, 1);
+        btnLich.Height = 28;
+        btnLich.Margin = new Padding(0, 1, 0, 0);
         btnLich.Name = "btnLich";
         btnLich.Padding = new Padding(12, 0, 6, 0);
         btnLich.Text = "Thời khóa biểu";
@@ -424,8 +424,8 @@ partial class FrmMain
         btnDanhSach.FlatStyle = FlatStyle.Flat;
         btnDanhSach.Font = new Font("Segoe UI", 9.5F);
         btnDanhSach.ForeColor = Color.White;
-        btnDanhSach.Height = 30;
-        btnDanhSach.Margin = new Padding(0, 1, 0, 1);
+        btnDanhSach.Height = 28;
+        btnDanhSach.Margin = new Padding(0, 1, 0, 0);
         btnDanhSach.Name = "btnDanhSach";
         btnDanhSach.Padding = new Padding(12, 0, 6, 0);
         btnDanhSach.Text = "Danh sách buổi học";
@@ -446,8 +446,8 @@ partial class FrmMain
         btnKhoa.FlatStyle = FlatStyle.Flat;
         btnKhoa.Font = new Font("Segoe UI", 9.5F);
         btnKhoa.ForeColor = Color.White;
-        btnKhoa.Height = 30;
-        btnKhoa.Margin = new Padding(0, 1, 0, 1);
+        btnKhoa.Height = 28;
+        btnKhoa.Margin = new Padding(0, 1, 0, 0);
         btnKhoa.Name = "btnKhoa";
         btnKhoa.Padding = new Padding(12, 0, 6, 0);
         btnKhoa.Text = "Khoa";
@@ -468,8 +468,8 @@ partial class FrmMain
         btnBoMon.FlatStyle = FlatStyle.Flat;
         btnBoMon.Font = new Font("Segoe UI", 9.5F);
         btnBoMon.ForeColor = Color.White;
-        btnBoMon.Height = 30;
-        btnBoMon.Margin = new Padding(0, 1, 0, 1);
+        btnBoMon.Height = 28;
+        btnBoMon.Margin = new Padding(0, 1, 0, 0);
         btnBoMon.Name = "btnBoMon";
         btnBoMon.Padding = new Padding(12, 0, 6, 0);
         btnBoMon.Text = "Bộ môn";
@@ -490,8 +490,8 @@ partial class FrmMain
         btnMonHoc.FlatStyle = FlatStyle.Flat;
         btnMonHoc.Font = new Font("Segoe UI", 9.5F);
         btnMonHoc.ForeColor = Color.White;
-        btnMonHoc.Height = 30;
-        btnMonHoc.Margin = new Padding(0, 1, 0, 1);
+        btnMonHoc.Height = 28;
+        btnMonHoc.Margin = new Padding(0, 1, 0, 0);
         btnMonHoc.Name = "btnMonHoc";
         btnMonHoc.Padding = new Padding(12, 0, 6, 0);
         btnMonHoc.Text = "Môn học";
@@ -512,8 +512,8 @@ partial class FrmMain
         btnGiaoVien.FlatStyle = FlatStyle.Flat;
         btnGiaoVien.Font = new Font("Segoe UI", 9.5F);
         btnGiaoVien.ForeColor = Color.White;
-        btnGiaoVien.Height = 30;
-        btnGiaoVien.Margin = new Padding(0, 1, 0, 1);
+        btnGiaoVien.Height = 28;
+        btnGiaoVien.Margin = new Padding(0, 1, 0, 0);
         btnGiaoVien.Name = "btnGiaoVien";
         btnGiaoVien.Padding = new Padding(12, 0, 6, 0);
         btnGiaoVien.Text = "Giáo viên";
@@ -534,8 +534,8 @@ partial class FrmMain
         btnHocKy.FlatStyle = FlatStyle.Flat;
         btnHocKy.Font = new Font("Segoe UI", 9.5F);
         btnHocKy.ForeColor = Color.White;
-        btnHocKy.Height = 30;
-        btnHocKy.Margin = new Padding(0, 1, 0, 1);
+        btnHocKy.Height = 28;
+        btnHocKy.Margin = new Padding(0, 1, 0, 0);
         btnHocKy.Name = "btnHocKy";
         btnHocKy.Padding = new Padding(12, 0, 6, 0);
         btnHocKy.Text = "Học kỳ";
@@ -556,8 +556,8 @@ partial class FrmMain
         btnPhongHoc.FlatStyle = FlatStyle.Flat;
         btnPhongHoc.Font = new Font("Segoe UI", 9.5F);
         btnPhongHoc.ForeColor = Color.White;
-        btnPhongHoc.Height = 30;
-        btnPhongHoc.Margin = new Padding(0, 1, 0, 1);
+        btnPhongHoc.Height = 28;
+        btnPhongHoc.Margin = new Padding(0, 1, 0, 0);
         btnPhongHoc.Name = "btnPhongHoc";
         btnPhongHoc.Padding = new Padding(12, 0, 6, 0);
         btnPhongHoc.Text = "Phòng học";
@@ -578,8 +578,8 @@ partial class FrmMain
         btnLopChuyenNganh.FlatStyle = FlatStyle.Flat;
         btnLopChuyenNganh.Font = new Font("Segoe UI", 9.5F);
         btnLopChuyenNganh.ForeColor = Color.White;
-        btnLopChuyenNganh.Height = 30;
-        btnLopChuyenNganh.Margin = new Padding(0, 1, 0, 1);
+        btnLopChuyenNganh.Height = 28;
+        btnLopChuyenNganh.Margin = new Padding(0, 1, 0, 0);
         btnLopChuyenNganh.Name = "btnLopChuyenNganh";
         btnLopChuyenNganh.Padding = new Padding(12, 0, 6, 0);
         btnLopChuyenNganh.Text = "Lớp chuyên ngành";
@@ -600,8 +600,8 @@ partial class FrmMain
         btnLopHocPhan.FlatStyle = FlatStyle.Flat;
         btnLopHocPhan.Font = new Font("Segoe UI", 9.5F);
         btnLopHocPhan.ForeColor = Color.White;
-        btnLopHocPhan.Height = 30;
-        btnLopHocPhan.Margin = new Padding(0, 1, 0, 1);
+        btnLopHocPhan.Height = 28;
+        btnLopHocPhan.Margin = new Padding(0, 1, 0, 0);
         btnLopHocPhan.Name = "btnLopHocPhan";
         btnLopHocPhan.Padding = new Padding(12, 0, 6, 0);
         btnLopHocPhan.Text = "Lớp học phần";
@@ -622,8 +622,8 @@ partial class FrmMain
         btnPhanCong.FlatStyle = FlatStyle.Flat;
         btnPhanCong.Font = new Font("Segoe UI", 9.5F);
         btnPhanCong.ForeColor = Color.White;
-        btnPhanCong.Height = 30;
-        btnPhanCong.Margin = new Padding(0, 1, 0, 1);
+        btnPhanCong.Height = 28;
+        btnPhanCong.Margin = new Padding(0, 1, 0, 0);
         btnPhanCong.Name = "btnPhanCong";
         btnPhanCong.Padding = new Padding(12, 0, 6, 0);
         btnPhanCong.Text = "Phân công giảng dạy";
@@ -644,8 +644,8 @@ partial class FrmMain
         btnLapLich.FlatStyle = FlatStyle.Flat;
         btnLapLich.Font = new Font("Segoe UI", 9.5F);
         btnLapLich.ForeColor = Color.White;
-        btnLapLich.Height = 30;
-        btnLapLich.Margin = new Padding(0, 1, 0, 1);
+        btnLapLich.Height = 28;
+        btnLapLich.Margin = new Padding(0, 1, 0, 0);
         btnLapLich.Name = "btnLapLich";
         btnLapLich.Padding = new Padding(12, 0, 6, 0);
         btnLapLich.Text = "Lập lịch giảng dạy";
@@ -666,8 +666,8 @@ partial class FrmMain
         btnDashboard.FlatStyle = FlatStyle.Flat;
         btnDashboard.Font = new Font("Segoe UI", 9.5F);
         btnDashboard.ForeColor = Color.White;
-        btnDashboard.Height = 30;
-        btnDashboard.Margin = new Padding(0, 1, 0, 1);
+        btnDashboard.Height = 28;
+        btnDashboard.Margin = new Padding(0, 1, 0, 0);
         btnDashboard.Name = "btnDashboard";
         btnDashboard.Padding = new Padding(12, 0, 6, 0);
         btnDashboard.Text = "Tổng quan đào tạo";
@@ -688,8 +688,8 @@ partial class FrmMain
         btnThongKe.FlatStyle = FlatStyle.Flat;
         btnThongKe.Font = new Font("Segoe UI", 9.5F);
         btnThongKe.ForeColor = Color.White;
-        btnThongKe.Height = 30;
-        btnThongKe.Margin = new Padding(0, 1, 0, 1);
+        btnThongKe.Height = 28;
+        btnThongKe.Margin = new Padding(0, 1, 0, 0);
         btnThongKe.Name = "btnThongKe";
         btnThongKe.Padding = new Padding(12, 0, 6, 0);
         btnThongKe.Text = "Thống kê, báo cáo";
@@ -710,8 +710,8 @@ partial class FrmMain
         btnNguoiDung.FlatStyle = FlatStyle.Flat;
         btnNguoiDung.Font = new Font("Segoe UI", 9.5F);
         btnNguoiDung.ForeColor = Color.White;
-        btnNguoiDung.Height = 30;
-        btnNguoiDung.Margin = new Padding(0, 1, 0, 1);
+        btnNguoiDung.Height = 28;
+        btnNguoiDung.Margin = new Padding(0, 1, 0, 0);
         btnNguoiDung.Name = "btnNguoiDung";
         btnNguoiDung.Padding = new Padding(12, 0, 6, 0);
         btnNguoiDung.Text = "Quản lý tài khoản";
@@ -732,30 +732,30 @@ partial class FrmMain
         btnNhatKy.FlatStyle = FlatStyle.Flat;
         btnNhatKy.Font = new Font("Segoe UI", 9.5F);
         btnNhatKy.ForeColor = Color.White;
-        btnNhatKy.Height = 30;
-        btnNhatKy.Margin = new Padding(0, 1, 0, 1);
+        btnNhatKy.Height = 28;
+        btnNhatKy.Margin = new Padding(0, 1, 0, 0);
         btnNhatKy.Name = "btnNhatKy";
         btnNhatKy.Padding = new Padding(12, 0, 6, 0);
-        btnNhatKy.Text = "Nhật ký & Nhập liệu";
+        btnNhatKy.Text = "Nhật ký · Nhập liệu";
         btnNhatKy.TextAlign = ContentAlignment.MiddleLeft;
         btnNhatKy.UseVisualStyleBackColor = false;
         btnNhatKy.Click += NhatKy_Click;
         // 
         // btnDoiMatKhau
         // 
-        btnDoiMatKhau.BackColor = Color.FromArgb(53, 78, 50);
+        btnDoiMatKhau.BackColor = Color.FromArgb(56, 82, 52);
         btnDoiMatKhau.Cursor = Cursors.Hand;
         btnDoiMatKhau.Dock = DockStyle.Top;
         btnDoiMatKhau.FlatAppearance.BorderSize = 0;
-        btnDoiMatKhau.FlatAppearance.MouseDownBackColor = Color.FromArgb(89, 107, 59);
-        btnDoiMatKhau.FlatAppearance.MouseOverBackColor = Color.FromArgb(69, 90, 56);
+        btnDoiMatKhau.FlatAppearance.MouseDownBackColor = Color.FromArgb(46, 68, 43);
+        btnDoiMatKhau.FlatAppearance.MouseOverBackColor = Color.FromArgb(72, 100, 62);
         btnDoiMatKhau.FlatStyle = FlatStyle.Flat;
-        btnDoiMatKhau.Font = new Font("Segoe UI", 9.5F);
+        btnDoiMatKhau.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         btnDoiMatKhau.ForeColor = Color.White;
-        btnDoiMatKhau.Height = 32;
-        btnDoiMatKhau.Margin = new Padding(0, 1, 0, 1);
+        btnDoiMatKhau.Height = 36;
+        btnDoiMatKhau.Margin = new Padding(0, 0, 0, 6);
         btnDoiMatKhau.Name = "btnDoiMatKhau";
-        btnDoiMatKhau.Padding = new Padding(12, 0, 6, 0);
+        btnDoiMatKhau.Padding = new Padding(38, 0, 8, 0);
         btnDoiMatKhau.Text = "Đổi mật khẩu";
         btnDoiMatKhau.TextAlign = ContentAlignment.MiddleLeft;
         btnDoiMatKhau.UseVisualStyleBackColor = false;
@@ -763,19 +763,19 @@ partial class FrmMain
         // 
         // thoat
         // 
-        thoat.BackColor = Color.FromArgb(53, 78, 50);
+        thoat.BackColor = Color.FromArgb(62, 47, 45);
         thoat.Cursor = Cursors.Hand;
         thoat.Dock = DockStyle.Top;
         thoat.FlatAppearance.BorderSize = 0;
-        thoat.FlatAppearance.MouseDownBackColor = Color.FromArgb(89, 107, 59);
-        thoat.FlatAppearance.MouseOverBackColor = Color.FromArgb(69, 90, 56);
+        thoat.FlatAppearance.MouseDownBackColor = Color.FromArgb(132, 38, 36);
+        thoat.FlatAppearance.MouseOverBackColor = Color.FromArgb(156, 48, 46);
         thoat.FlatStyle = FlatStyle.Flat;
-        thoat.Font = new Font("Segoe UI", 9.5F);
+        thoat.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         thoat.ForeColor = Color.White;
-        thoat.Height = 32;
-        thoat.Margin = new Padding(0, 1, 0, 1);
+        thoat.Height = 36;
+        thoat.Margin = new Padding(0);
         thoat.Name = "thoat";
-        thoat.Padding = new Padding(12, 0, 6, 0);
+        thoat.Padding = new Padding(38, 0, 8, 0);
         thoat.Text = "Đăng xuất";
         thoat.TextAlign = ContentAlignment.MiddleLeft;
         thoat.UseVisualStyleBackColor = false;
@@ -874,6 +874,7 @@ partial class FrmMain
         lblKetNoi.ForeColor = Color.FromArgb(53, 78, 50);
         lblKetNoi.Margin = new Padding(0);
         lblKetNoi.Name = "lblKetNoi";
+        lblKetNoi.Padding = new Padding(0, 0, 6, 0);
         lblKetNoi.Text = "SQL Server · Sẵn sàng";
         // 
         // lblPhienBan

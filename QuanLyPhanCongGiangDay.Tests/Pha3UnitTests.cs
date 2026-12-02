@@ -11,6 +11,7 @@ public sealed class Pha3UnitTests
 {
     private static readonly Phien Admin = new("ND001", "admin", "Admin");
     private static readonly Phien TruongKhoa = new("ND003", "tk", "Trưởng khoa");
+    private static readonly Phien ChuNhiemBoMon = new("CBM001", "cnbm", "Chủ nhiệm bộ môn");
 
     [Fact]
     public void DocBangImport_DocCsvCoDauNgoacKepVaDauPhayTrongChuoi()
@@ -58,7 +59,12 @@ public sealed class Pha3UnitTests
         await Assert.ThrowsAsync<ArgumentException>(() => NhatKyBLL.LayTrangAsync(Admin, "", null, new DateTime(2027, 2, 1), new DateTime(2027, 1, 1), 1, 50));
         await Assert.ThrowsAsync<ArgumentException>(() => NhatKyBLL.LayTrangAsync(Admin, "", null, null, null, 1, 15));
 
-        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => GoiYDaoTaoBLL.LayGoiYGiaoVien(TruongKhoa, "LHP01"));
+        var giangVien = new Phien("ND004", "gv", "Giảng viên");
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => GoiYDaoTaoBLL.LayGoiYGiaoVien(giangVien, "LHP01"));
+        await Assert.ThrowsAsync<ArgumentException>(() => GoiYDaoTaoBLL.LayGoiYGiaoVien(TruongKhoa, ""));
+        await Assert.ThrowsAsync<ArgumentException>(() => GoiYDaoTaoBLL.LayGoiYGiaoVien(ChuNhiemBoMon, ""));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => GoiYDaoTaoBLL.LayGoiYKhungLich(ChuNhiemBoMon, "LHP01", DateTime.Today, 3));
+        await Assert.ThrowsAsync<ArgumentException>(() => GoiYDaoTaoBLL.LayGoiYKhungLich(TruongKhoa, "LHP01", DateTime.Today, 0));
         await Assert.ThrowsAsync<ArgumentException>(() => GoiYDaoTaoBLL.LayGoiYGiaoVien(Admin, ""));
         await Assert.ThrowsAsync<ArgumentException>(() => GoiYDaoTaoBLL.LayGoiYKhungLich(Admin, "LHP01", DateTime.Today, 0));
         await Assert.ThrowsAsync<ArgumentException>(() => GoiYDaoTaoBLL.LayGoiYKhungLich(Admin, "LHP01", DateTime.Today, 3, 0));

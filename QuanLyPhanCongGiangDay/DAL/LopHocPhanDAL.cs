@@ -21,13 +21,14 @@ internal static class LopHocPhanDAL
 
     private static LopHocPhan Doc(SqlDataReader doc) => new(doc.GetString(0), doc.GetString(1),
         doc.GetInt32(2), doc.GetString(3), doc.GetString(4), doc.GetString(5),
-        doc.GetString(6), doc.GetString(7), doc.GetInt32(8), doc.GetInt32(9));
+        doc.GetString(6), doc.GetString(7), doc.GetInt32(8), doc.GetInt32(9),
+        doc.GetString(10), doc.GetString(11), doc.GetString(12), doc.GetString(13));
 
     private static LopChuyenNganh DocLopCn(SqlDataReader doc) => new(doc.GetString(0), doc.GetString(1),
         doc.GetString(2), doc.GetInt32(3), doc.GetString(4), doc.GetString(5));
 
     public static async Task<TrangLopHocPhan> LayTrang(
-        Phien phien, string tim, string? locHk, string? locMh, string? locTrangThai, long trang, int co)
+        Phien phien, string tim, string? locHk, string? locMh, string? locTrangThai, long trang, int co, string? locBm = null)
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = Lenh(conn, "LayTrang", phien);
@@ -37,6 +38,7 @@ internal static class LopHocPhanDAL
         Chuoi(cmd, "@LocTrangThai", SqlDbType.NVarChar, 40, locTrangThai);
         cmd.Parameters.Add("@Trang", SqlDbType.BigInt).Value = trang;
         cmd.Parameters.Add("@CoTrang", SqlDbType.Int).Value = co;
+        Chuoi(cmd, "@LocBM", SqlDbType.VarChar, 20, locBm);
         try
         {
             await conn.OpenAsync();
@@ -78,14 +80,21 @@ internal static class LopHocPhanDAL
             await conn.OpenAsync();
             using var doc = await cmd.ExecuteReaderAsync();
             var monHoc = new List<LuaChonMonHoc>();
-            while (await doc.ReadAsync()) monHoc.Add(new LuaChonMonHoc(doc.GetString(0), doc.GetString(1)));
+            while (await doc.ReadAsync())
+                monHoc.Add(new LuaChonMonHoc(doc.GetString(0), doc.GetString(1), doc.GetString(2), doc.GetString(3), doc.GetString(4)));
             await doc.NextResultAsync();
             var hocKy = new List<LuaChonHocKy>();
             while (await doc.ReadAsync()) hocKy.Add(new LuaChonHocKy(doc.GetString(0), doc.GetString(1)));
             await doc.NextResultAsync();
             var lopCn = new List<LopChuyenNganh>();
             while (await doc.ReadAsync()) lopCn.Add(DocLopCn(doc));
-            return new DuLieuLopHocPhan(monHoc, hocKy, lopCn);
+            var boMon = new List<LuaChonBoMonLhp>();
+            if (await doc.NextResultAsync())
+            {
+                while (await doc.ReadAsync())
+                    boMon.Add(new LuaChonBoMonLhp(doc.GetString(0), doc.GetString(1), doc.GetString(2)));
+            }
+            return new DuLieuLopHocPhan(monHoc, hocKy, lopCn, boMon);
         }
         catch (SqlException ex) { throw LoiSql.ChuyenDoi(ex); }
     }

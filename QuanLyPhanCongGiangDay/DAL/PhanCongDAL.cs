@@ -26,12 +26,17 @@ internal static class PhanCongDAL
 
     private static GiaoVienPhanCong DocGiaoVien(SqlDataReader doc) => new(
         doc.GetString(0), doc.GetString(1), doc.GetString(2), doc.GetString(3),
-        doc.GetString(4), doc.GetString(5), doc.GetInt32(6), doc.GetInt32(7));
+        doc.GetString(4), doc.GetString(5), doc.GetInt32(6), doc.GetInt32(7),
+        doc.FieldCount > 8 && !doc.IsDBNull(8) ? doc.GetString(8) : "Giảng viên");
 
     private static PhanCong DocPhanCong(SqlDataReader doc) => new(
         doc.GetInt32(0), doc.GetString(1), doc.GetString(2), doc.GetString(3),
         doc.GetString(4), doc.GetString(5), doc.GetString(6), doc.GetInt32(7),
-        doc.GetDateTime(8), doc.GetString(9), doc.GetString(10));
+        doc.GetDateTime(8), doc.GetString(9), doc.GetString(10),
+        doc.FieldCount > 11 ? doc.GetString(11) : "",
+        doc.FieldCount > 12 ? doc.GetString(12) : "",
+        doc.FieldCount > 13 && !doc.IsDBNull(13) ? doc.GetDateTime(13) : null,
+        doc.FieldCount > 14 ? doc.GetString(14) : "");
 
     private static KetQuaPhanCong DocKetQua(SqlDataReader doc) => new(
         doc.GetInt32(0), doc.GetInt32(1), doc.GetInt32(2), doc.GetInt32(3));
@@ -189,6 +194,23 @@ internal static class PhanCongDAL
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = Lenh(conn, "sp_PhanCong_Huy", phien);
         ThemThongTinCu(cmd, cu);
+        return await ThucThiGhi(conn, cmd);
+    }
+
+    public static async Task<KetQuaPhanCong> Duyet(Phien phien, PhanCong cu)
+    {
+        using var conn = DuLieu.TaoKetNoi();
+        using var cmd = Lenh(conn, "sp_PhanCong_Duyet", phien);
+        ThemThongTinCu(cmd, cu);
+        return await ThucThiGhi(conn, cmd);
+    }
+
+    public static async Task<KetQuaPhanCong> TuChoi(Phien phien, PhanCong cu, string? lyDoTuChoi = null)
+    {
+        using var conn = DuLieu.TaoKetNoi();
+        using var cmd = Lenh(conn, "sp_PhanCong_TuChoi", phien);
+        ThemThongTinCu(cmd, cu);
+        Chuoi(cmd, "@LyDoTuChoi", SqlDbType.NVarChar, 300, lyDoTuChoi);
         return await ThucThiGhi(conn, cmd);
     }
 }

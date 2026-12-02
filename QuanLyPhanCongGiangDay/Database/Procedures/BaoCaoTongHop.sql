@@ -1,4 +1,4 @@
-SET ANSI_NULLS ON;
+﻿SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
 CREATE OR ALTER VIEW dbo.vw_ChiTietPhanCong AS
@@ -33,29 +33,31 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRANSACTION;
-        DECLARE @VaiTro nvarchar(30), @MaKhoaND varchar(10);
-        SELECT @VaiTro = nd.VaiTro, @MaKhoaND = bm.MaKhoa
+        DECLARE @VaiTro nvarchar(30), @MaKhoaND varchar(10), @MaBMND varchar(20);
+        SELECT @VaiTro = nd.VaiTro, @MaKhoaND = bm.MaKhoa, @MaBMND = gv.MaBM
         FROM dbo.NGUOIDUNG AS nd WITH (HOLDLOCK)
         LEFT JOIN dbo.GIAOVIEN AS gv ON gv.MaGV = nd.MaGV
         LEFT JOIN dbo.BOMON AS bm ON bm.MaBM = gv.MaBM
-        WHERE nd.MaND = @MaND AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa');
+        WHERE nd.MaND = @MaND AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa', N'Chủ nhiệm bộ môn');
         IF @VaiTro IS NULL
             THROW 51001, N'Tài khoản không có quyền xem báo cáo tổng hợp.', 1;
         IF @VaiTro = N'Trưởng khoa' AND @MaKhoaND IS NULL SET @MaKhoaND = '';
+        IF @VaiTro = N'Chủ nhiệm bộ môn' AND @MaBMND IS NULL SET @MaBMND = '';
 
         ;WITH Lop AS (
             SELECT hp.MaHK, COUNT_BIG(*) AS SoLop
             FROM dbo.LOPHOCPHAN AS hp
             JOIN dbo.MONHOC AS mh ON mh.MaMH = hp.MaMH
             JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
-            WHERE hp.TrangThai <> N'Đã hủy' AND (@VaiTro = N'Admin' OR bm.MaKhoa = @MaKhoaND)
+            WHERE hp.TrangThai <> N'Đã hủy'
+              AND (@VaiTro = N'Admin' OR (@VaiTro = N'Trưởng khoa' AND bm.MaKhoa = @MaKhoaND) OR (@VaiTro = N'Chủ nhiệm bộ môn' AND mh.MaBM = @MaBMND))
             GROUP BY hp.MaHK
         ), Chua AS (
             SELECT v.MaHK, COUNT_BIG(*) AS SoLop
             FROM dbo.vw_LopChuaPhanCong AS v
             JOIN dbo.MONHOC AS mh ON mh.MaMH = v.MaMH
             JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
-            WHERE @VaiTro = N'Admin' OR bm.MaKhoa = @MaKhoaND
+            WHERE @VaiTro = N'Admin' OR (@VaiTro = N'Trưởng khoa' AND bm.MaKhoa = @MaKhoaND) OR (@VaiTro = N'Chủ nhiệm bộ môn' AND mh.MaBM = @MaBMND)
             GROUP BY v.MaHK
         ), PhanCong AS (
             SELECT v.MaHK, COUNT(DISTINCT v.MaGV) AS SoGV,
@@ -66,7 +68,7 @@ BEGIN
             JOIN dbo.MONHOC AS mh ON mh.MaMH = hp.MaMH
             JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
             WHERE v.TrangThai = N'Đã duyệt' AND hp.TrangThai <> N'Đã hủy'
-              AND (@VaiTro = N'Admin' OR bm.MaKhoa = @MaKhoaND)
+              AND (@VaiTro = N'Admin' OR (@VaiTro = N'Trưởng khoa' AND bm.MaKhoa = @MaKhoaND) OR (@VaiTro = N'Chủ nhiệm bộ môn' AND mh.MaBM = @MaBMND))
             GROUP BY v.MaHK
         ), Lich AS (
             SELECT v.MaHK, COUNT_BIG(*) AS SoBuoi
@@ -75,7 +77,7 @@ BEGIN
             JOIN dbo.MONHOC AS mh ON mh.MaMH = hp.MaMH
             JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
             WHERE v.TrangThai <> N'Nghỉ' AND hp.TrangThai <> N'Đã hủy'
-              AND (@VaiTro = N'Admin' OR bm.MaKhoa = @MaKhoaND)
+              AND (@VaiTro = N'Admin' OR (@VaiTro = N'Trưởng khoa' AND bm.MaKhoa = @MaKhoaND) OR (@VaiTro = N'Chủ nhiệm bộ môn' AND mh.MaBM = @MaBMND))
             GROUP BY v.MaHK
         )
         SELECT hk.MaHK, hk.TenHK, hk.NamHoc, ISNULL(l.SoLop,0) AS SoLop,

@@ -26,6 +26,7 @@ partial class UcKhoa
     private DataGridView dgv = null!;
     private DataGridViewTextBoxColumn colMaKhoa = null!;
     private DataGridViewTextBoxColumn colTenKhoa = null!;
+    private DataGridViewTextBoxColumn colTruongKhoa = null!;
     private DataGridViewTextBoxColumn colDienThoai = null!;
     private DataGridViewTextBoxColumn colEmail = null!;
     private FlowLayoutPanel pnlTrang = null!;
@@ -65,6 +66,7 @@ partial class UcKhoa
         dgv = new DataGridView();
         colMaKhoa = new DataGridViewTextBoxColumn();
         colTenKhoa = new DataGridViewTextBoxColumn();
+        colTruongKhoa = new DataGridViewTextBoxColumn();
         colDienThoai = new DataGridViewTextBoxColumn();
         colEmail = new DataGridViewTextBoxColumn();
         pnlTrang = new FlowLayoutPanel();
@@ -374,7 +376,7 @@ partial class UcKhoa
         dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
         dgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
         dgv.ColumnHeadersHeight = 29;
-        dgv.Columns.AddRange(new DataGridViewColumn[] { colMaKhoa, colTenKhoa, colDienThoai, colEmail });
+        dgv.Columns.AddRange(new DataGridViewColumn[] { colMaKhoa, colTenKhoa, colTruongKhoa, colDienThoai, colEmail });
         dgv.Dock = DockStyle.Fill;
         dgv.EnableHeadersVisualStyles = false;
         dgv.Location = new Point(19, 251);
@@ -400,6 +402,12 @@ partial class UcKhoa
         colTenKhoa.DataPropertyName = "TenKhoa";
         colTenKhoa.HeaderText = "Tên khoa";
         colTenKhoa.Name = "colTenKhoa";
+        // 
+        // colTruongKhoa
+        // 
+        colTruongKhoa.DataPropertyName = "TruongKhoa";
+        colTruongKhoa.HeaderText = "Trưởng khoa";
+        colTruongKhoa.Name = "colTruongKhoa";
         // 
         // colDienThoai
         // 

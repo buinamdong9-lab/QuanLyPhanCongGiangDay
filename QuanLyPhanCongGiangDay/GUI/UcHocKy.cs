@@ -15,6 +15,7 @@ public partial class UcHocKy : UserControl
     {
         InitializeComponent();
         dgv.AutoGenerateColumns = false;
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         cboCo.SelectedIndex = 1;
         CapNhatNut();
     }
@@ -76,7 +77,7 @@ public partial class UcHocKy : UserControl
     {
         if (_ban || _phien == null) return;
         _ban = true;
-        Enabled = false;
+        UseWaitCursor = true;
         try { await viec(); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
         {
@@ -85,7 +86,7 @@ public partial class UcHocKy : UserControl
         finally
         {
             _ban = false;
-            if (!IsDisposed) { Enabled = true; CapNhatNut(); }
+            if (!IsDisposed) { UseWaitCursor = false; CapNhatNut(); }
         }
     }
 
@@ -117,13 +118,19 @@ public partial class UcHocKy : UserControl
             return;
         }
         var hocKy = new HocKy(txtMa.Text.Trim(), txtTen.Text.Trim(), txtNamHoc.Text.Trim(), dau, cuoi);
+        bool laThem = _banGoc == null;
         await ThucHien(async () =>
         {
             await HocKyBLL.Luu(_phien!, _banGoc, hocKy);
             _sua = false;
             _banGoc = null;
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã lưu học kỳ {hocKy.MaHK}.";
+            bool timThay = UxDesktopHelper.ChonDongTheoMa(dgv, hocKy.MaHK);
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao,
+                laThem ? "Thêm học kỳ thành công" : "Cập nhật học kỳ thành công",
+                $"Đã lưu học kỳ {hocKy.MaHK} — {hocKy.TenHK} ({hocKy.NamHoc}).",
+                hienHopThoai: true, timThaySauTai: timThay,
+                ghiChuNgoaiBoLoc: "Học kỳ vừa lưu không còn khớp từ khóa tìm kiếm hiện tại.");
         });
     }
 
@@ -136,7 +143,8 @@ public partial class UcHocKy : UserControl
         {
             await HocKyBLL.Xoa(_phien!, hocKy);
             await Tai(_trang);
-            if (!IsDisposed) lblBao.Text = $"Đã xóa học kỳ {hocKy.MaHK}.";
+            UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, "Xóa học kỳ thành công",
+                $"Đã xóa học kỳ {hocKy.MaHK} — {hocKy.TenHK}.");
         });
     }
 

@@ -1,4 +1,4 @@
-SET QUOTED_IDENTIFIER ON;
+﻿SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
 CREATE OR ALTER PROCEDURE dbo.sp_DangNhap_LayTaiKhoan
@@ -221,7 +221,7 @@ BEGIN
         FROM dbo.NGUOIDUNG WITH (HOLDLOCK)
         WHERE MaND = @MaND
           AND TrangThai = N'Hoạt động'
-          AND VaiTro IN (N'Admin', N'Trưởng khoa', N'Giảng viên');
+          AND VaiTro IN (N'Admin', N'Trưởng khoa', N'Chủ nhiệm bộ môn', N'Giảng viên');
         IF @Hash IS NULL
             THROW 51001, N'Tài khoản không còn hoạt động hoặc không có quyền đổi mật khẩu.', 1;
         SELECT @Hash AS MatKhau;

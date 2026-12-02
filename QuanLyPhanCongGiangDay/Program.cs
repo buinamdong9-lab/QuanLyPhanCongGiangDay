@@ -1,3 +1,4 @@
+using QuanLyPhanCongGiangDay.BLL;
 using QuanLyPhanCongGiangDay.GUI;
 
 namespace QuanLyPhanCongGiangDay
@@ -13,6 +14,8 @@ namespace QuanLyPhanCongGiangDay
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+            AntdMilitaryDesignSystem.KhoiTaoThemeToanCuc();
+            NguoiDungBLL.LamAmKetNoiNgam();
             while (true)
             {
                 using var login = new Form1();

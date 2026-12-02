@@ -14,6 +14,8 @@ public partial class FrmThemLichGiangDay : Form
     public FrmThemLichGiangDay()
     {
         InitializeComponent();
+        AntdMilitaryDesignSystem.NangCapManHinh(this);
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         _phien = new Phien("", "", "");
         _duLieu = new DuLieuLich([], [], [], []);
     }
@@ -22,6 +24,8 @@ public partial class FrmThemLichGiangDay : Form
         Phien phien, DuLieuLich duLieu, LichGiangDay? banGoc, DateTime? ngayMacDinh = null, int tietMacDinh = 1)
     {
         InitializeComponent();
+        AntdMilitaryDesignSystem.NangCapManHinh(this);
+        ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         _phien = phien;
         _duLieu = duLieu;
         _banGoc = banGoc;
@@ -100,8 +104,8 @@ public partial class FrmThemLichGiangDay : Form
         lblSoTiet.ForeColor = tu <= den ? MilitaryTheme.Primary : MilitaryTheme.Danger;
     }
 
-    private void Lop_Changed(object? sender, EventArgs e) => CapNhatThongTinLop();
-    private void Phong_Changed(object? sender, EventArgs e) => CapNhatThongTinPhong();
+    private void Lop_Changed(object? sender, EventArgs e) { if (!ComboBoxTimKiemHelper.DangLoc(cboLop)) CapNhatThongTinLop(); }
+    private void Phong_Changed(object? sender, EventArgs e) { if (!ComboBoxTimKiemHelper.DangLoc(cboPhong)) CapNhatThongTinPhong(); }
     private void Ngay_Changed(object? sender, EventArgs e) => CapNhatThongTinNgayTiet();
     private void Tiet_Changed(object? sender, EventArgs e) => CapNhatThongTinNgayTiet();
 
