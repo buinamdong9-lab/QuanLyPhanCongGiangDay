@@ -326,12 +326,25 @@ BEGIN TRY
                       AND (gv.MaBM = @MaBM OR bm.MaKhoa = @MaKhoa)
                       AND NOT EXISTS (
                           SELECT 1
-                          FROM dbo.LICHGIANGDAY AS l
-                          JOIN dbo.PHANCONGGIANGDAY AS pc
-                            ON (l.MaPC IS NOT NULL AND pc.MaPC = l.MaPC)
-                            OR (l.MaPC IS NULL AND pc.MaLHP = l.MaLHP AND pc.TrangThai = N'Đã duyệt')
+                          FROM dbo.PHANCONGGIANGDAY AS pc
+                          JOIN dbo.LICHGIANGDAY AS l ON l.MaPC = pc.MaPC
                           JOIN dbo.LOPHOCPHAN AS hp ON hp.MaLHP = l.MaLHP
                           WHERE pc.MaGV = gv.MaGV
+                            AND hp.MaHK = @MaHK
+                            AND hp.TrangThai <> N'Đã hủy'
+                            AND l.TrangThai <> N'Nghỉ'
+                            AND l.NgayHoc BETWEEN DATEADD(WEEK, @StartW, DATEADD(DAY, @D, @NgayBD))
+                                              AND DATEADD(WEEK, @StartW + @PrimaryWeeks - 1, DATEADD(DAY, @D, @NgayBD))
+                            AND ((DATEDIFF(DAY, @NgayBD, l.NgayHoc) % 7)) = @D
+                            AND l.TietBatDau <= @TietKT AND @TietBD <= l.TietKetThuc
+                      )
+                      AND NOT EXISTS (
+                          SELECT 1
+                          FROM dbo.PHANCONGGIANGDAY AS pc
+                          JOIN dbo.LICHGIANGDAY AS l ON l.MaLHP = pc.MaLHP AND l.MaPC IS NULL
+                          JOIN dbo.LOPHOCPHAN AS hp ON hp.MaLHP = l.MaLHP
+                          WHERE pc.MaGV = gv.MaGV
+                            AND pc.TrangThai = N'Đã duyệt'
                             AND hp.MaHK = @MaHK
                             AND hp.TrangThai <> N'Đã hủy'
                             AND l.TrangThai <> N'Nghỉ'

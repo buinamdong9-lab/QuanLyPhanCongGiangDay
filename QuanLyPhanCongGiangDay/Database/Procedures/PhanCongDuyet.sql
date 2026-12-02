@@ -42,12 +42,46 @@ BEGIN
             THROW 51003, N'Phân công đã được xử lý hoặc thay đổi ở phiên khác. Hãy tải lại.', 1;
 
         DECLARE @TrangThaiGV nvarchar(20);
-        SELECT @TrangThaiGV = TrangThai FROM dbo.GIAOVIEN WITH (HOLDLOCK) WHERE MaGV = @MaGVCu;
+        SELECT @TrangThaiGV = TrangThai FROM dbo.GIAOVIEN WITH (UPDLOCK, HOLDLOCK) WHERE MaGV = @MaGVCu;
         IF @TrangThaiGV IS NULL OR @TrangThaiGV <> N'Đang giảng dạy'
             THROW 51005, N'Giáo viên được đề xuất hiện không còn ở trạng thái Đang giảng dạy.', 1;
 
         IF EXISTS (SELECT 1 FROM dbo.PHANCONGGIANGDAY WITH (HOLDLOCK) WHERE MaLHP = @MaLHP AND MaGV = @MaGVCu AND TrangThai = N'Đã duyệt' AND MaPC <> @MaPC)
             THROW 51004, N'Giáo viên này đã có phân công đang duyệt khác trong lớp học phần.', 1;
+
+        DECLARE @NgayTrungLich date, @TuTrungLich tinyint, @DenTrungLich tinyint, @LhpTrungLich varchar(15);
+        SELECT TOP (1)
+               @NgayTrungLich = l1.NgayHoc,
+               @TuTrungLich = l1.TietBatDau,
+               @DenTrungLich = l1.TietKetThuc,
+               @LhpTrungLich = l2.MaLHP
+        FROM dbo.LICHGIANGDAY AS l1 WITH (HOLDLOCK)
+        JOIN dbo.LICHGIANGDAY AS l2 WITH (HOLDLOCK)
+          ON l2.MaLHP <> @MaLHP
+         AND l2.NgayHoc = l1.NgayHoc
+         AND l2.TrangThai <> N'Nghỉ'
+         AND l1.TietBatDau <= l2.TietKetThuc
+         AND l2.TietBatDau <= l1.TietKetThuc
+        LEFT JOIN dbo.PHANCONGGIANGDAY AS pc2b WITH (HOLDLOCK) ON pc2b.MaPC = l2.MaPC
+        WHERE l1.MaLHP = @MaLHP
+          AND l1.MaPC IS NULL
+          AND l1.TrangThai <> N'Nghỉ'
+          AND (
+               (l2.MaPC IS NOT NULL AND pc2b.MaGV = @MaGVCu AND pc2b.TrangThai = N'Đã duyệt')
+               OR (l2.MaPC IS NULL AND EXISTS (
+                   SELECT 1 FROM dbo.PHANCONGGIANGDAY AS pc2 WITH (HOLDLOCK)
+                   WHERE pc2.MaLHP = l2.MaLHP AND pc2.MaGV = @MaGVCu AND pc2.TrangThai = N'Đã duyệt'))
+              )
+        ORDER BY l1.NgayHoc, l1.TietBatDau, l1.MaLich;
+        IF @LhpTrungLich IS NOT NULL
+        BEGIN
+            DECLARE @LoiTrungLich nvarchar(260) = N'Không thể duyệt vì giáo viên ' + @MaGVCu
+                + N' bị trùng giờ với lớp ' + @LhpTrungLich
+                + N' vào ngày ' + CONVERT(nvarchar(10), @NgayTrungLich, 103)
+                + N' (tiết ' + CAST(@TuTrungLich AS nvarchar(5)) + N'-' + CAST(@DenTrungLich AS nvarchar(5))
+                + N') do lớp ' + @MaLHP + N' đã có lịch chung.';
+            THROW 51005, @LoiTrungLich, 1;
+        END
 
         DECLARE @TongGC int = 0, @TongTG int = 0;
         SELECT @TongGC = ISNULL(SUM(CASE WHEN VaiTro = N'Giảng chính' THEN SoTietPhanCong ELSE 0 END), 0),

@@ -32,6 +32,38 @@ internal static class AntdMilitaryDesignSystem
     private static readonly Font FontBadge = new("Segoe UI", 8.5F, FontStyle.Bold);
     private static readonly Font FontToast = new("Segoe UI", 9.5F, FontStyle.Regular);
     private static readonly Font FontChevron = new("Segoe UI", 11F, FontStyle.Bold);
+    private const string TenTaiNguyenIcon = "QuanLyPhanCongGiangDay.Resources.MTA_Logo.ico";
+    private static readonly Lazy<Icon?> BieuTuongUngDung = new(NapBieuTuongUngDung, LazyThreadSafetyMode.ExecutionAndPublication);
+
+    private static Icon? NapBieuTuongUngDung()
+    {
+        try
+        {
+            using Stream? stream = typeof(AntdMilitaryDesignSystem).Assembly.GetManifestResourceStream(TenTaiNguyenIcon);
+            if (stream != null) return new Icon(stream);
+        }
+        catch { }
+
+        try
+        {
+            string exePath = Application.ExecutablePath;
+            if (!string.IsNullOrEmpty(exePath) && File.Exists(exePath))
+                return Icon.ExtractAssociatedIcon(exePath);
+        }
+        catch { }
+
+        return null;
+    }
+
+    public static Icon? LayBieuTuongUngDung() => BieuTuongUngDung.Value;
+
+    public static void GanBieuTuongUngDung(Form form)
+    {
+        Icon? icon = BieuTuongUngDung.Value;
+        if (icon == null) return;
+        form.Icon = icon;
+        form.ShowIcon = true;
+    }
 
     private const string SvgDoiMatKhau = "<svg viewBox='0 0 24 24'><path d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z'/></svg>";
     private const string SvgDangXuat = "<svg viewBox='0 0 24 24'><path d='M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z'/></svg>";
@@ -91,6 +123,7 @@ internal static class AntdMilitaryDesignSystem
     public static void NangCapManHinh(Control goc)
     {
         KhoiTaoThemeToanCuc();
+        if (goc is Form form) GanBieuTuongUngDung(form);
         BatDoubleBuffer(goc);
         GanAccessibleNameTuDong(goc);
         NangCapDeQuy(goc);

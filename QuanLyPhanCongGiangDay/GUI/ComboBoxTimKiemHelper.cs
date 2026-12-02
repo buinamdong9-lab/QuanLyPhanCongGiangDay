@@ -842,14 +842,6 @@ internal static class ComboBoxTimKiemHelper
         return sb.ToString().Normalize(NormalizationForm.FormC);
     }
 
-    public static bool KhopTimKiem(string hienThi, string tuKhoa)
-    {
-        if (string.IsNullOrWhiteSpace(tuKhoa)) return true;
-        string nguon = BoDau(hienThi);
-        string[] tokens = BoDau(tuKhoa).Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        return KhopTokens(nguon, tokens);
-    }
-
     private static List<(int Start, int Length)> TimDoanKhop(string goc, string[] tokens)
     {
         if (string.IsNullOrEmpty(goc) || tokens.Length == 0) return [];

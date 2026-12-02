@@ -246,46 +246,48 @@ public sealed class PerformanceBenchmarkTests
     [Fact]
     public async Task ChuNhiemBoMon_CoLopMoVaKhongDuocPhanCongTruongKhoa()
     {
-        Phien? cnbm = LayPhienTheoTenDangNhapNeuCoSql("cnbm.bmmh");
-        if (cnbm == null) return;
+        Phien? admin = LayPhienAdminNeuCoSql();
+        if (admin == null) return;
 
-        var trangLop = await PhanCongBLL.LayTrang(cnbm, "", null, null, null, null, 1, 50);
+        Phien? cnbm = LayPhienTheoTenDangNhapNeuCoSql("cnbm.bmmh");
+        Assert.NotNull(cnbm);
+
+        var trangLop = await PhanCongBLL.LayTrang(cnbm!, "", null, null, null, null, 1, 50);
         Assert.True(trangLop.Tong >= 4, $"Chủ nhiệm bộ môn cnbm.bmmh phải có ít nhất 4 lớp học phần đang mở, thực tế: {trangLop.Tong}.");
         var lopDau = trangLop.DanhSach[0];
 
-        var trangGv = await PhanCongBLL.LayGiaoVien(cnbm, "", null, null, lopDau.MaHK, lopDau.MaBM, false, 1, 50);
+        var trangGv = await PhanCongBLL.LayGiaoVien(cnbm!, "", null, null, lopDau.MaHK, lopDau.MaBM, false, 1, 50);
         Assert.True(trangGv.DanhSach.Count > 0, "Chủ nhiệm bộ môn phải thấy danh sách giảng viên thuộc phạm vi phân công.");
         Assert.DoesNotContain(trangGv.DanhSach, g => g.ChucVu is "Trưởng khoa" or "Admin");
         Assert.DoesNotContain(trangGv.DanhSach, g => string.Equals(g.MaGV, "GV206", StringComparison.OrdinalIgnoreCase));
 
-        var goiY = await GoiYDaoTaoBLL.LayGoiYGiaoVien(cnbm, lopDau.MaLHP);
+        var goiY = await GoiYDaoTaoBLL.LayGoiYGiaoVien(cnbm!, lopDau.MaLHP);
         Assert.DoesNotContain(goiY, g => string.Equals(g.MaGV, "GV206", StringComparison.OrdinalIgnoreCase));
 
         var ex = await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
-            PhanCongBLL.Giao(cnbm, lopDau.MaLHP, "GV206", "Giảng chính", 15, DateTime.Today));
+            PhanCongBLL.Giao(cnbm!, lopDau.MaLHP, "GV206", "Giảng chính", 15, DateTime.Today));
         Assert.Contains("Trưởng khoa", ex.Message, StringComparison.OrdinalIgnoreCase);
 
-        Phien? admin = LayPhienAdminNeuCoSql();
-        if (admin != null)
-        {
-            var trangAdmin = await PhanCongBLL.LayTrang(admin, "", null, null, null, null, 1, 50);
-            Assert.NotEmpty(trangAdmin.DanhSach);
-            Assert.Equal("Đang mở", trangAdmin.DanhSach[0].TrangThaiLop);
+        var trangAdmin = await PhanCongBLL.LayTrang(admin, "", null, null, null, null, 1, 50);
+        Assert.NotEmpty(trangAdmin.DanhSach);
+        Assert.Equal("Đang mở", trangAdmin.DanhSach[0].TrangThaiLop);
 
-            var exHuy = await Assert.ThrowsAsync<InvalidOperationException>(() =>
-                PhanCongBLL.Giao(admin, "HV262.001", "GV015", "Giảng chính", 45, DateTime.Today));
-            Assert.Contains("đang mở", exHuy.Message, StringComparison.OrdinalIgnoreCase);
-            Assert.DoesNotContain("Không thể kết nối", exHuy.Message, StringComparison.OrdinalIgnoreCase);
-        }
+        var exHuy = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            PhanCongBLL.Giao(admin, "HV262.001", "GV015", "Giảng chính", 45, DateTime.Today));
+        Assert.Contains("đang mở", exHuy.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Không thể kết nối", exHuy.Message, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
     public async Task TruongKhoa_CoQuyenMoRongTrongPhamViKhoa_VaBiChanKhoaKhac()
     {
-        Phien? tk = LayPhienTheoVaiTroNeuCoSql("Trưởng khoa");
-        if (tk == null) return;
+        Phien? admin = LayPhienAdminNeuCoSql();
+        if (admin == null) return;
 
-        var dsKhoaTk = await BoMonBLL.ChonKhoa(tk);
+        Phien? tk = LayPhienTheoVaiTroNeuCoSql("Trưởng khoa");
+        Assert.NotNull(tk);
+
+        var dsKhoaTk = await BoMonBLL.ChonKhoa(tk!);
         Assert.Single(dsKhoaTk);
         string maKhoaTk = dsKhoaTk[0].MaKhoa;
 

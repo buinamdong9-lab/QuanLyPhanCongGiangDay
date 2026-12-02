@@ -1,7 +1,7 @@
 ﻿SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
-CREATE PROCEDURE dbo.sp_PhongHoc_LayTrang
+CREATE OR ALTER PROCEDURE dbo.sp_PhongHoc_LayTrang
     @MaND varchar(10), @TuTim nvarchar(100), @LocLoai nvarchar(60) = NULL, @Trang bigint, @CoTrang int
 AS
 BEGIN
@@ -36,7 +36,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_PhongHoc_LayTheoMa
+CREATE OR ALTER PROCEDURE dbo.sp_PhongHoc_LayTheoMa
     @MaND varchar(10), @MaPhong varchar(10)
 AS
 BEGIN
@@ -56,7 +56,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_PhongHoc_ChonLoai
+CREATE OR ALTER PROCEDURE dbo.sp_PhongHoc_ChonLoai
     @MaND varchar(10)
 AS
 BEGIN
@@ -76,7 +76,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_PhongHoc_Them
+CREATE OR ALTER PROCEDURE dbo.sp_PhongHoc_Them
     @MaND varchar(10), @MaPhong varchar(10), @TenPhong nvarchar(100), @SucChua int, @Toa nvarchar(60), @LoaiPhong nvarchar(60)
 AS
 BEGIN
@@ -97,7 +97,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_PhongHoc_Sua
+CREATE OR ALTER PROCEDURE dbo.sp_PhongHoc_Sua
     @MaND varchar(10), @MaPhong varchar(10),
     @TenPhong nvarchar(100), @SucChua int, @Toa nvarchar(60), @LoaiPhong nvarchar(60),
     @TenPhongCu nvarchar(100), @SucChuaCu int, @ToaCu nvarchar(60), @LoaiPhongCu nvarchar(60)
@@ -155,7 +155,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_PhongHoc_Xoa
+CREATE OR ALTER PROCEDURE dbo.sp_PhongHoc_Xoa
     @MaND varchar(10), @MaPhong varchar(10),
     @TenPhongCu nvarchar(100), @SucChuaCu int, @ToaCu nvarchar(60), @LoaiPhongCu nvarchar(60)
 AS

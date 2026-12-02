@@ -54,21 +54,6 @@ internal static class NguoiDungDAL
         }
     }
 
-    public static async Task<List<(string MaND, string TenDangNhap)>> LayDanhSachCanDatLaiAsync(Phien phien)
-    {
-        using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_NguoiDung_LayCanDatLai", phien);
-        try
-        {
-            await conn.OpenAsync();
-            using var doc = await cmd.ExecuteReaderAsync();
-            var ds = new List<(string, string)>();
-            while (await doc.ReadAsync()) ds.Add((doc.GetString(0), doc.GetString(1)));
-            return ds;
-        }
-        catch (SqlException ex) { throw DichLoiSql(ex); }
-    }
-
     public static async Task<List<LuaChonGvTaiKhoan>> ChonGiaoVienAsync(Phien phien)
     {
         using var conn = DuLieu.TaoKetNoi();

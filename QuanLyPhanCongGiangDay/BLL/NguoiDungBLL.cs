@@ -201,17 +201,4 @@ internal static class NguoiDungBLL
         await NguoiDungDAL.DoiMatKhauAsync(phien, hashCu, hashMoi);
         await NhatKyBLL.GhiAnToanAsync(phien, "Đổi mật khẩu", "Tài khoản", phien.MaND);
     }
-
-    public static async Task<int> ChuanHoaMatKhauCuAsync(Phien phien, string matKhauTam, string xacNhan)
-    {
-        KiemTraQuanLy(phien);
-        KiemTraMatKhauMoi(matKhauTam, xacNhan);
-        var ds = await NguoiDungDAL.LayDanhSachCanDatLaiAsync(phien);
-        if (ds.Count == 0) return 0;
-        string bam = await Task.Run(() => BCrypt.Net.BCrypt.HashPassword(matKhauTam, 11));
-        foreach (var (maNd, _) in ds)
-            await NguoiDungDAL.DatLaiMatKhauAsync(phien, maNd, bam);
-        await NhatKyBLL.GhiAnToanAsync(phien, "Chuẩn hóa mật khẩu cũ", "Người dùng", null, $"Đã đặt lại {ds.Count} tài khoản.");
-        return ds.Count;
-    }
 }

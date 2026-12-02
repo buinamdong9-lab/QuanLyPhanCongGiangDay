@@ -37,7 +37,7 @@ BEGIN
         IF @TrangThaiLop <> N'Đang mở' THROW 51006, N'Chỉ phân công cho lớp học phần đang mở.', 1;
 
         SELECT @TrangThaiGV = gv.TrangThai, @MaBMGV = gv.MaBM, @MaKhoaGV = bmGv.MaKhoa
-        FROM dbo.GIAOVIEN AS gv WITH (HOLDLOCK)
+        FROM dbo.GIAOVIEN AS gv WITH (UPDLOCK, HOLDLOCK)
         JOIN dbo.BOMON AS bmGv WITH (HOLDLOCK) ON bmGv.MaBM = gv.MaBM
         WHERE gv.MaGV = @MaGV;
         IF @TrangThaiGV IS NULL THROW 51006, N'Giáo viên không tồn tại.', 1;
@@ -74,6 +74,43 @@ BEGIN
             THROW 51004, N'Tổng tiết trợ giảng vượt số tiết môn học.', 1;
 
         DECLARE @TrangThaiMoi nvarchar(20) = CASE WHEN @VaiTroND IN (N'Admin', N'Trưởng khoa') THEN N'Đã duyệt' ELSE N'Chờ duyệt' END;
+        IF @TrangThaiMoi = N'Đã duyệt'
+        BEGIN
+            DECLARE @NgayTrungLich date, @TuTrungLich tinyint, @DenTrungLich tinyint, @LhpTrungLich varchar(15);
+            SELECT TOP (1)
+                   @NgayTrungLich = l1.NgayHoc,
+                   @TuTrungLich = l1.TietBatDau,
+                   @DenTrungLich = l1.TietKetThuc,
+                   @LhpTrungLich = l2.MaLHP
+            FROM dbo.LICHGIANGDAY AS l1 WITH (HOLDLOCK)
+            JOIN dbo.LICHGIANGDAY AS l2 WITH (HOLDLOCK)
+              ON l2.MaLHP <> @MaLHP
+             AND l2.NgayHoc = l1.NgayHoc
+             AND l2.TrangThai <> N'Nghỉ'
+             AND l1.TietBatDau <= l2.TietKetThuc
+             AND l2.TietBatDau <= l1.TietKetThuc
+            LEFT JOIN dbo.PHANCONGGIANGDAY AS pc2b WITH (HOLDLOCK) ON pc2b.MaPC = l2.MaPC
+            WHERE l1.MaLHP = @MaLHP
+              AND l1.MaPC IS NULL
+              AND l1.TrangThai <> N'Nghỉ'
+              AND (
+                   (l2.MaPC IS NOT NULL AND pc2b.MaGV = @MaGV AND pc2b.TrangThai = N'Đã duyệt')
+                   OR (l2.MaPC IS NULL AND EXISTS (
+                       SELECT 1 FROM dbo.PHANCONGGIANGDAY AS pc2 WITH (HOLDLOCK)
+                       WHERE pc2.MaLHP = l2.MaLHP AND pc2.MaGV = @MaGV AND pc2.TrangThai = N'Đã duyệt'))
+                  )
+            ORDER BY l1.NgayHoc, l1.TietBatDau, l1.MaLich;
+            IF @LhpTrungLich IS NOT NULL
+            BEGIN
+                DECLARE @LoiTrungLich nvarchar(260) = N'Giáo viên ' + @MaGV
+                    + N' bị trùng giờ với lớp ' + @LhpTrungLich
+                    + N' vào ngày ' + CONVERT(nvarchar(10), @NgayTrungLich, 103)
+                    + N' (tiết ' + CAST(@TuTrungLich AS nvarchar(5)) + N'-' + CAST(@DenTrungLich AS nvarchar(5))
+                    + N') do lớp ' + @MaLHP + N' đã có lịch chung.';
+                THROW 51005, @LoiTrungLich, 1;
+            END
+        END
+
         DECLARE @NguoiDuyetMoi varchar(10) = CASE WHEN @VaiTroND IN (N'Admin', N'Trưởng khoa') THEN @MaND ELSE NULL END;
         DECLARE @NgayDuyetMoi datetime2(0) = CASE WHEN @VaiTroND IN (N'Admin', N'Trưởng khoa') THEN SYSDATETIME() ELSE NULL END;
         INSERT dbo.PHANCONGGIANGDAY (MaLHP, MaGV, VaiTro, SoTietPhanCong, NgayPhanCong, TrangThai, NguoiDeXuat, NguoiDuyet, NgayDuyet)
@@ -141,7 +178,7 @@ BEGIN
             THROW 51001, N'Chủ nhiệm bộ môn chỉ được điều chỉnh đề xuất đang chờ duyệt.', 1;
 
         SELECT @TrangThaiGV = gv.TrangThai, @MaBMGV = gv.MaBM, @MaKhoaGV = bmGv.MaKhoa
-        FROM dbo.GIAOVIEN AS gv WITH (HOLDLOCK)
+        FROM dbo.GIAOVIEN AS gv WITH (UPDLOCK, HOLDLOCK)
         JOIN dbo.BOMON AS bmGv WITH (HOLDLOCK) ON bmGv.MaBM = gv.MaBM
         WHERE gv.MaGV = @MaGV;
         IF @TrangThaiGV IS NULL THROW 51006, N'Giáo viên không tồn tại.', 1;
@@ -168,6 +205,42 @@ BEGIN
             THROW 51005, N'Lớp học phần vẫn còn buổi giảng dạy; phải còn ít nhất một phân công giảng chính đang duyệt.', 1;
         IF @TrangThaiCu = N'Đã duyệt' AND @MaGV <> @MaGVCu AND EXISTS (SELECT 1 FROM dbo.LICHGIANGDAY WITH (HOLDLOCK) WHERE MaPC = @MaPC AND TrangThai <> N'Nghỉ')
             THROW 51005, N'Phân công đang được gán cho buổi giảng dạy hoạt động; không thể đổi sang giáo viên khác trước khi điều chỉnh lịch.', 1;
+        IF @TrangThaiCu = N'Đã duyệt' AND @MaGV <> @MaGVCu
+        BEGIN
+            DECLARE @NgayTrungSua date, @TuTrungSua tinyint, @DenTrungSua tinyint, @LhpTrungSua varchar(15);
+            SELECT TOP (1)
+                   @NgayTrungSua = l1.NgayHoc,
+                   @TuTrungSua = l1.TietBatDau,
+                   @DenTrungSua = l1.TietKetThuc,
+                   @LhpTrungSua = l2.MaLHP
+            FROM dbo.LICHGIANGDAY AS l1 WITH (HOLDLOCK)
+            JOIN dbo.LICHGIANGDAY AS l2 WITH (HOLDLOCK)
+              ON l2.MaLHP <> @MaLHP
+             AND l2.NgayHoc = l1.NgayHoc
+             AND l2.TrangThai <> N'Nghỉ'
+             AND l1.TietBatDau <= l2.TietKetThuc
+             AND l2.TietBatDau <= l1.TietKetThuc
+            LEFT JOIN dbo.PHANCONGGIANGDAY AS pc2b WITH (HOLDLOCK) ON pc2b.MaPC = l2.MaPC
+            WHERE l1.MaLHP = @MaLHP
+              AND l1.MaPC IS NULL
+              AND l1.TrangThai <> N'Nghỉ'
+              AND (
+                   (l2.MaPC IS NOT NULL AND pc2b.MaGV = @MaGV AND pc2b.TrangThai = N'Đã duyệt')
+                   OR (l2.MaPC IS NULL AND EXISTS (
+                       SELECT 1 FROM dbo.PHANCONGGIANGDAY AS pc2 WITH (HOLDLOCK)
+                       WHERE pc2.MaLHP = l2.MaLHP AND pc2.MaGV = @MaGV AND pc2.TrangThai = N'Đã duyệt'))
+                  )
+            ORDER BY l1.NgayHoc, l1.TietBatDau, l1.MaLich;
+            IF @LhpTrungSua IS NOT NULL
+            BEGIN
+                DECLARE @LoiTrungSua nvarchar(260) = N'Giáo viên ' + @MaGV
+                    + N' bị trùng giờ với lớp ' + @LhpTrungSua
+                    + N' vào ngày ' + CONVERT(nvarchar(10), @NgayTrungSua, 103)
+                    + N' (tiết ' + CAST(@TuTrungSua AS nvarchar(5)) + N'-' + CAST(@DenTrungSua AS nvarchar(5))
+                    + N') do lớp ' + @MaLHP + N' đã có lịch chung.';
+                THROW 51005, @LoiTrungSua, 1;
+            END
+        END
 
         DECLARE @TongGCCu int = 0, @TongTGCu int = 0, @TongGCKhac int = 0, @TongTGKhac int = 0;
         SELECT @TongGCCu = ISNULL(SUM(CASE WHEN VaiTro = N'Giảng chính' THEN SoTietPhanCong ELSE 0 END), 0),

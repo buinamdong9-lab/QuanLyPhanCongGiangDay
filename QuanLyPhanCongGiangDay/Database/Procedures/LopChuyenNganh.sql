@@ -1,7 +1,7 @@
 ﻿SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
-CREATE PROCEDURE dbo.sp_LopChuyenNganh_LayTrang
+CREATE OR ALTER PROCEDURE dbo.sp_LopChuyenNganh_LayTrang
     @MaND varchar(10), @TuTim nvarchar(100), @LocBoMon varchar(20) = NULL, @Trang bigint, @CoTrang int
 AS
 BEGIN
@@ -34,7 +34,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_LopChuyenNganh_LayTheoMa
+CREATE OR ALTER PROCEDURE dbo.sp_LopChuyenNganh_LayTheoMa
     @MaND varchar(10), @MaLCN varchar(15)
 AS
 BEGIN
@@ -56,7 +56,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_LopChuyenNganh_Them
+CREATE OR ALTER PROCEDURE dbo.sp_LopChuyenNganh_Them
     @MaND varchar(10), @MaLCN varchar(15), @TenLCN nvarchar(200), @KhoaHoc varchar(10), @SiSo int, @MaBM varchar(20)
 AS
 BEGIN
@@ -77,7 +77,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_LopChuyenNganh_Sua
+CREATE OR ALTER PROCEDURE dbo.sp_LopChuyenNganh_Sua
     @MaND varchar(10), @MaLCN varchar(15),
     @TenLCN nvarchar(200), @KhoaHoc varchar(10), @SiSo int, @MaBM varchar(20),
     @TenLCNCu nvarchar(200), @KhoaHocCu varchar(10), @SiSoCu int, @MaBMCu varchar(20)
@@ -162,7 +162,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_LopChuyenNganh_Xoa
+CREATE OR ALTER PROCEDURE dbo.sp_LopChuyenNganh_Xoa
     @MaND varchar(10), @MaLCN varchar(15),
     @TenLCNCu nvarchar(200), @KhoaHocCu varchar(10), @SiSoCu int, @MaBMCu varchar(20)
 AS

@@ -391,6 +391,7 @@ BEGIN TRY
         ('K62', N'Khóa 62', 0),
         ('K66', N'Khóa 66', 5);
 
+    IF NOT EXISTS (SELECT 1 FROM dbo.LOPCHUYENNGANH WHERE MaLCN LIKE '%-K66')
     INSERT INTO dbo.LOPCHUYENNGANH (MaLCN, TenLCN, KhoaHoc, SiSo, MaBM)
     SELECT bm.MaBM + '-' + kh.KhoaHoc AS MaLCN,
            bm.TenBM + N' - ' + kh.Nhan AS TenLCN,

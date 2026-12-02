@@ -6,7 +6,20 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Resources\MTA_Logo.ico</ApplicationIcon>
+    <AssemblyTitle>MTA · Quản lý phân công giảng dạy</AssemblyTitle>
+    <Product>MTA-TMS · Hệ thống Quản lý Phân công Giảng dạy</Product>
+    <Company>Học viện Kỹ thuật Quân sự (MTA)</Company>
+    <Description>Phần mềm Quản lý Phân công Giảng dạy và Lập Thời khóa biểu</Description>
+    <Copyright>© Học viện Kỹ thuật Quân sự</Copyright>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\MTA_Logo.ico" LogicalName="QuanLyPhanCongGiangDay.Resources.MTA_Logo.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="AntdUI" Version="2.4.22" />

@@ -50,6 +50,49 @@ public sealed class ActionFeedbackAndWorkflowTests
     }
 
     [Fact]
+    public void BieuTuongUngDungMta_DaNhungVaoExeVaGanChoTatCaForm()
+    {
+        string icoPath = Path.Combine(GuiTestPaths.ProjectDirectory, "Resources", "MTA_Logo.ico");
+        Assert.True(File.Exists(icoPath), "Thiếu tệp biểu tượng ứng dụng Resources/MTA_Logo.ico.");
+
+        byte[] icoBytes = File.ReadAllBytes(icoPath);
+        Assert.True(icoBytes.Length > 22, "Tệp MTA_Logo.ico không hợp lệ.");
+        Assert.Equal(1, BitConverter.ToUInt16(icoBytes, 2)); // Type = 1 (ICO)
+        ushort frameCount = BitConverter.ToUInt16(icoBytes, 4);
+        Assert.True(frameCount >= 5, $"MTA_Logo.ico cần nhiều kích thước DPI (>= 5), thực tế: {frameCount}.");
+
+        string csprojPath = Path.Combine(GuiTestPaths.ProjectDirectory, "QuanLyPhanCongGiangDay.csproj");
+        string csproj = File.ReadAllText(csprojPath);
+        Assert.Contains("<ApplicationIcon>Resources\\MTA_Logo.ico</ApplicationIcon>", csproj, StringComparison.Ordinal);
+
+        Icon? appIcon = AntdMilitaryDesignSystem.LayBieuTuongUngDung();
+        Assert.NotNull(appIcon);
+
+        GuiTestPaths.RunOnStaThread(() =>
+        {
+            Form[] forms =
+            [
+                new Form1(),
+                new FrmMain(),
+                new FrmDoiMatKhau(),
+                new FrmPhanCongGiaoVien(),
+                new FrmThemLichGiangDay()
+            ];
+            foreach (var form in forms)
+            {
+                using (form)
+                {
+                    Assert.True(form.ShowIcon, $"{form.GetType().Name} phải bật ShowIcon = true.");
+                    Assert.Same(appIcon, form.Icon);
+                }
+            }
+
+            // Xác nhận đóng các form không giải phóng nhầm icon dùng chung
+            Assert.NotEqual(IntPtr.Zero, appIcon!.Handle);
+        });
+    }
+
+    [Fact]
     public void UxDesktopHelper_BaoKetQuaThaoTacVaChonDongTheoMa_HienThiMauXanhVaGhiChuNgoaiBoLoc()
     {
         GuiTestPaths.RunOnStaThread(() =>
@@ -102,7 +145,7 @@ public sealed class ActionFeedbackAndWorkflowTests
     [Fact]
     public async Task PhanCongGiangDay_KhiLocChuaPhanCong_SauGiaoVanHienKetQuaOBuoc2VaThongBaoRoRang()
     {
-        Phien? admin = LayPhienTheoSql("SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE VaiTro = N'Admin' AND TrangThai = N'Hoạt động' ORDER BY MaND;");
+        Phien? admin = LayPhienAdminNeuCoSql();
         if (admin == null) return;
 
         var (maMh, maHk, maGv, soTietYc) = LayNguonThaoTacChoTest();
@@ -194,78 +237,142 @@ public sealed class ActionFeedbackAndWorkflowTests
     [Fact]
     public async Task QuyTrinhPhanCong3Cap_CnbmDeXuat_TruongKhoaDuyetTuChoiDieuChinhHuy_ChinhXac()
     {
-        Phien? admin = LayPhienTheoSql("SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE VaiTro = N'Admin' AND TrangThai = N'Hoạt động' ORDER BY MaND;");
-        Phien? cnbm = LayPhienTheoSql("SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE TenDangNhap = 'cnbm.bmmh' AND TrangThai = N'Hoạt động';");
-        if (admin == null || cnbm == null) return;
+        Phien? admin = LayPhienAdminNeuCoSql();
+        if (admin == null) return;
 
-        // Lấy Trưởng khoa cùng khoa với cnbm.bmmh, 1 môn học thuộc BMMH và 1 giảng viên (không phải Trưởng khoa) thuộc BMMH
-        var (tk, maMh, maHk, maGvThuong) = LayNguonQuyTrinh3CapBmmh();
-        if (tk == null || maMh == null || maHk == null || maGvThuong == null) return;
-
-        string maLhp = "T3" + Guid.NewGuid().ToString("N")[..9].ToUpperInvariant();
+        var env = await TaoMoiTruong3CapCoLapAsync(admin);
+        string maLhp = "T3" + env.Tag + "A";
         try
         {
-            await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(maLhp, "Lớp test quy trình 3 cấp", 45, "Đang mở", maMh, "", maHk, "", 0, 0), []);
+            await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(maLhp, "Lớp test quy trình 3 cấp", 45, "Đang mở", env.MaMh, "", env.MaHk, "", 0, 0), []);
 
             // 1. CNBM đề xuất -> Chờ duyệt
-            var kq1 = await PhanCongBLL.Giao(cnbm, maLhp, maGvThuong, "Giảng chính", 15, DateTime.Today);
-            var ct1 = await PhanCongBLL.LayTheoLop(cnbm, maLhp);
+            var kq1 = await PhanCongBLL.Giao(env.Cnbm, maLhp, env.MaGv1, "Giảng chính", 15, DateTime.Today);
+            var ct1 = await PhanCongBLL.LayTheoLop(env.Cnbm, maLhp);
             var pc1 = Assert.Single(ct1!.DanhSach, p => p.MaPC == kq1.MaPC);
             Assert.Equal("Chờ duyệt", pc1.TrangThai);
 
             // 2. CNBM điều chỉnh đề xuất Chờ duyệt -> Thành công
-            await PhanCongBLL.CapNhat(cnbm, pc1, maGvThuong, "Giảng chính", 20, DateTime.Today);
-            var ct2 = await PhanCongBLL.LayTheoLop(tk, maLhp);
+            await PhanCongBLL.CapNhat(env.Cnbm, pc1, env.MaGv1, "Giảng chính", 20, DateTime.Today);
+            var ct2 = await PhanCongBLL.LayTheoLop(env.TruongKhoa, maLhp);
             var pc2 = Assert.Single(ct2!.DanhSach, p => p.MaPC == kq1.MaPC);
             Assert.Equal(20, pc2.SoTietPhanCong);
 
             // 3. Trưởng khoa từ chối kèm lý do -> Từ chối
-            await PhanCongBLL.TuChoi(tk, pc2, "Cân đối lại giờ giảng");
-            var ct3 = await PhanCongBLL.LayTheoLop(cnbm, maLhp);
+            await PhanCongBLL.TuChoi(env.TruongKhoa, pc2, "Cân đối lại giờ giảng");
+            var ct3 = await PhanCongBLL.LayTheoLop(env.Cnbm, maLhp);
             var pc3 = Assert.Single(ct3!.DanhSach, p => p.MaPC == kq1.MaPC);
             Assert.Equal("Từ chối", pc3.TrangThai);
             Assert.Equal("Cân đối lại giờ giảng", pc3.LyDoTuChoi);
 
             // 4. CNBM gửi đề xuất mới -> Trưởng khoa duyệt -> Đã duyệt
-            var kq4 = await PhanCongBLL.Giao(cnbm, maLhp, maGvThuong, "Giảng chính", 30, DateTime.Today);
-            var ct4 = await PhanCongBLL.LayTheoLop(tk, maLhp);
+            var kq4 = await PhanCongBLL.Giao(env.Cnbm, maLhp, env.MaGv1, "Giảng chính", 30, DateTime.Today);
+            var ct4 = await PhanCongBLL.LayTheoLop(env.TruongKhoa, maLhp);
             var pc4 = Assert.Single(ct4!.DanhSach, p => p.MaPC == kq4.MaPC);
-            await PhanCongBLL.Duyet(tk, pc4);
+            await PhanCongBLL.Duyet(env.TruongKhoa, pc4);
 
-            var ct5 = await PhanCongBLL.LayTheoLop(tk, maLhp);
+            var ct5 = await PhanCongBLL.LayTheoLop(env.TruongKhoa, maLhp);
             var pc5 = Assert.Single(ct5!.DanhSach, p => p.MaPC == kq4.MaPC);
             Assert.Equal("Đã duyệt", pc5.TrangThai);
 
             // 5. CNBM bị chặn sửa/hủy phân công Đã duyệt; Trưởng khoa sửa và hủy trực tiếp thành công
-            await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.CapNhat(cnbm, pc5, maGvThuong, "Giảng chính", 25, DateTime.Today));
-            await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.Huy(cnbm, pc5));
+            await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.CapNhat(env.Cnbm, pc5, env.MaGv1, "Giảng chính", 25, DateTime.Today));
+            await Assert.ThrowsAsync<ArgumentException>(() => PhanCongBLL.Huy(env.Cnbm, pc5));
 
-            await PhanCongBLL.CapNhat(tk, pc5, maGvThuong, "Giảng chính", 25, DateTime.Today);
-            var ct6 = await PhanCongBLL.LayTheoLop(tk, maLhp);
+            await PhanCongBLL.CapNhat(env.TruongKhoa, pc5, env.MaGv1, "Giảng chính", 25, DateTime.Today);
+            var ct6 = await PhanCongBLL.LayTheoLop(env.TruongKhoa, maLhp);
             var pc6 = Assert.Single(ct6!.DanhSach, p => p.MaPC == kq4.MaPC);
             Assert.Equal(25, pc6.SoTietPhanCong);
 
-            await PhanCongBLL.Huy(tk, pc6);
-            var ct7 = await PhanCongBLL.LayTheoLop(tk, maLhp);
+            await PhanCongBLL.Huy(env.TruongKhoa, pc6);
+            var ct7 = await PhanCongBLL.LayTheoLop(env.TruongKhoa, maLhp);
             var pc7 = Assert.Single(ct7!.DanhSach, p => p.MaPC == kq4.MaPC);
             Assert.Equal("Đã hủy", pc7.TrangThai);
 
             // 6. Trưởng khoa giao phân công trực tiếp -> Đã duyệt ngay lập tức
-            var kq8 = await PhanCongBLL.Giao(tk, maLhp, maGvThuong, "Giảng chính", 30, DateTime.Today);
-            var ct8 = await PhanCongBLL.LayTheoLop(tk, maLhp);
+            var kq8 = await PhanCongBLL.Giao(env.TruongKhoa, maLhp, env.MaGv1, "Giảng chính", 30, DateTime.Today);
+            var ct8 = await PhanCongBLL.LayTheoLop(env.TruongKhoa, maLhp);
             var pc8 = Assert.Single(ct8!.DanhSach, p => p.MaPC == kq8.MaPC);
             Assert.Equal("Đã duyệt", pc8.TrangThai);
         }
         finally
         {
-            DonDepLopVaPhanCongTest(maLhp, null);
+            DonDepMoiTruong3Cap(env);
+        }
+    }
+
+    [Fact]
+    public async Task PhanCong_TrungGioKhiDuyetHoacGiaoVaoLopDaCoLichChung_PhaiBiChan()
+    {
+        Phien? admin = LayPhienAdminNeuCoSql();
+        if (admin == null) return;
+
+        var env = await TaoMoiTruong3CapCoLapAsync(admin);
+        string maLhpA = "TC" + env.Tag + "A";
+        string maLhpB = "TC" + env.Tag + "B";
+        DateTime ngayTrung = new(2029, 10, 15);
+
+        try
+        {
+            await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(maLhpA, "Lớp A có lịch chung", 45, "Đang mở", env.MaMh, "", env.MaHk, "", 0, 0), []);
+            await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(maLhpB, "Lớp B trùng giờ GV2", 45, "Đang mở", env.MaMh, "", env.MaHk, "", 0, 0), []);
+
+            // Lớp A: GV1 giảng chính (15 tiết) + buổi lịch CHUNG (MaPC = null), tiết 4-6 tại phòng A
+            await PhanCongBLL.Giao(admin, maLhpA, env.MaGv1, "Giảng chính", 15, DateTime.Today);
+            int maLichChungA = await LichBLL.Them(admin, maLhpA, env.MaPhongA, ngayTrung, 4, 6, "Bình thường", null, null);
+            Assert.True(maLichChungA > 0);
+
+            // Lớp B: GV2 giảng chính (15 tiết) + buổi lịch riêng tiết 5-7 tại phòng B (chồng tiết 5-6 với Lớp A)
+            var pcB = await PhanCongBLL.Giao(admin, maLhpB, env.MaGv2, "Giảng chính", 15, DateTime.Today);
+            int maLichB = await LichBLL.Them(admin, maLhpB, env.MaPhongB, ngayTrung, 5, 7, "Bình thường", env.MaGv2, pcB.MaPC);
+            Assert.True(maLichB > 0);
+
+            // 1. Luồng giao trực tiếp (sp_PhanCongGiangDay): Trưởng khoa giao trực tiếp GV2 vào Lớp A PHẢI bị chặn (SQL 51005)
+            var exGiao = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+                PhanCongBLL.Giao(env.TruongKhoa, maLhpA, env.MaGv2, "Trợ giảng", 15, DateTime.Today));
+            Assert.Contains("trùng", exGiao.Message, StringComparison.OrdinalIgnoreCase);
+
+            // 2. Luồng điều chỉnh (sp_CapNhatPhanCong): GV3 rảnh được giao thành công, nhưng đổi GV3 -> GV2 PHẢI bị chặn (SQL 51005)
+            var kqGv3 = await PhanCongBLL.Giao(admin, maLhpA, env.MaGv3, "Giảng chính", 15, DateTime.Today);
+            var ctGv3 = await PhanCongBLL.LayTheoLop(admin, maLhpA);
+            var pcGv3 = Assert.Single(ctGv3!.DanhSach, p => p.MaPC == kqGv3.MaPC);
+            Assert.Equal("Đã duyệt", pcGv3.TrangThai);
+
+            var exCapNhat = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+                PhanCongBLL.CapNhat(admin, pcGv3, env.MaGv2, "Giảng chính", 15, DateTime.Today));
+            Assert.Contains("trùng", exCapNhat.Message, StringComparison.OrdinalIgnoreCase);
+
+            // 3. Luồng duyệt (sp_PhanCong_Duyet): CNBM đề xuất GV2 vào Lớp A -> Trưởng khoa duyệt PHẢI bị chặn (SQL 51005)
+            var kqDeXuat = await PhanCongBLL.Giao(env.Cnbm, maLhpA, env.MaGv2, "Trợ giảng", 15, DateTime.Today);
+            var ctDeXuat = await PhanCongBLL.LayTheoLop(env.TruongKhoa, maLhpA);
+            var pcDeXuat = Assert.Single(ctDeXuat!.DanhSach, p => p.MaPC == kqDeXuat.MaPC);
+            Assert.Equal("Chờ duyệt", pcDeXuat.TrangThai);
+
+            var exDuyet = await Assert.ThrowsAsync<InvalidOperationException>(() => PhanCongBLL.Duyet(env.TruongKhoa, pcDeXuat));
+            Assert.Contains("trùng", exDuyet.Message, StringComparison.OrdinalIgnoreCase);
+
+            var ctSauChan = await PhanCongBLL.LayTheoLop(env.TruongKhoa, maLhpA);
+            Assert.Equal("Chờ duyệt", Assert.Single(ctSauChan!.DanhSach, p => p.MaPC == kqDeXuat.MaPC).TrangThai);
+
+            // 4. Đối chứng dương tính: khi hủy buổi trùng của Lớp B sang "Nghỉ", duyệt GV2 vào Lớp A PHẢI thành công
+            var buoiB = await LichBLL.LayTheoMa(admin, maLichB);
+            Assert.NotNull(buoiB);
+            await LichBLL.Huy(admin, buoiB!);
+
+            await PhanCongBLL.Duyet(env.TruongKhoa, pcDeXuat);
+            var ctSauDuyet = await PhanCongBLL.LayTheoLop(env.TruongKhoa, maLhpA);
+            Assert.Equal("Đã duyệt", Assert.Single(ctSauDuyet!.DanhSach, p => p.MaPC == kqDeXuat.MaPC).TrangThai);
+        }
+        finally
+        {
+            DonDepMoiTruong3Cap(env);
         }
     }
 
     [Fact]
     public async Task ThaoTacDanhMuc_KhoaBoMonMonHocGiaoVienLopHocPhanPhongHocKyLcn_ThemSuaXoaVaLocBoMon_ChinhXac()
     {
-        Phien? admin = LayPhienTheoSql("SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE VaiTro = N'Admin' AND TrangThai = N'Hoạt động' ORDER BY MaND;");
+        Phien? admin = LayPhienAdminNeuCoSql();
         if (admin == null) return;
 
         string tag = Guid.NewGuid().ToString("N")[..5].ToUpperInvariant();
@@ -361,43 +468,39 @@ public sealed class ActionFeedbackAndWorkflowTests
     [Fact]
     public async Task ThaoTacLichGiangDay_ThemSuaHuyVaChongTrungPhong_ChinhXac()
     {
-        Phien? admin = LayPhienTheoSql("SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE VaiTro = N'Admin' AND TrangThai = N'Hoạt động' ORDER BY MaND;");
+        Phien? admin = LayPhienAdminNeuCoSql();
         if (admin == null) return;
 
-        var (tk, maMh, maHk, maGvThuong) = LayNguonQuyTrinh3CapBmmh();
-        if (tk == null || maMh == null || maHk == null || maGvThuong == null) return;
-
-        var (ngayTrongHk, maPhong) = LayNgayVaPhongChoLich(maHk);
-        if (maPhong == null) return;
-
-        string maLhp = "TL" + Guid.NewGuid().ToString("N")[..9].ToUpperInvariant();
-        string maLhp2 = "TK" + Guid.NewGuid().ToString("N")[..9].ToUpperInvariant();
+        var env = await TaoMoiTruong3CapCoLapAsync(admin);
+        DateTime ngayTrongHk = new(2029, 10, 20);
+        string maLhp = "TL" + env.Tag + "A";
+        string maLhp2 = "TL" + env.Tag + "B";
         try
         {
-            await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(maLhp, "Lớp test lịch 1", 30, "Đang mở", maMh, "", maHk, "", 0, 0), []);
-            await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(maLhp2, "Lớp test lịch 2", 30, "Đang mở", maMh, "", maHk, "", 0, 0), []);
-            var pc1 = await PhanCongBLL.Giao(admin, maLhp, maGvThuong, "Giảng chính", 30, DateTime.Today);
-            var pc2 = await PhanCongBLL.Giao(admin, maLhp2, maGvThuong, "Giảng chính", 30, DateTime.Today);
+            await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(maLhp, "Lớp test lịch 1", 30, "Đang mở", env.MaMh, "", env.MaHk, "", 0, 0), []);
+            await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(maLhp2, "Lớp test lịch 2", 30, "Đang mở", env.MaMh, "", env.MaHk, "", 0, 0), []);
+            var pc1 = await PhanCongBLL.Giao(admin, maLhp, env.MaGv1, "Giảng chính", 30, DateTime.Today);
+            var pc2 = await PhanCongBLL.Giao(admin, maLhp2, env.MaGv1, "Giảng chính", 30, DateTime.Today);
 
             // 1. Admin thêm buổi học thành công
-            int maLich = await LichBLL.Them(admin, maLhp, maPhong, ngayTrongHk, 10, 12, "Bình thường", maGvThuong, pc1.MaPC);
+            int maLich = await LichBLL.Them(admin, maLhp, env.MaPhongA, ngayTrongHk, 10, 12, "Bình thường", env.MaGv1, pc1.MaPC);
             Assert.True(maLich > 0);
 
             // 2. Chống trùng phòng / giáo viên khi xếp chồng cùng khung tiết
             await Assert.ThrowsAsync<InvalidOperationException>(() =>
-                LichBLL.Them(admin, maLhp2, maPhong, ngayTrongHk, 11, 12, "Bình thường", maGvThuong, pc2.MaPC));
+                LichBLL.Them(admin, maLhp2, env.MaPhongA, ngayTrongHk, 11, 12, "Bình thường", env.MaGv1, pc2.MaPC));
 
             // 3. Trưởng khoa được Sửa buổi học thuộc khoa mình, nhưng bị chặn Thêm mới & Hủy buổi
-            var buoiGoc = await LichBLL.LayTheoMa(tk, maLich);
+            var buoiGoc = await LichBLL.LayTheoMa(env.TruongKhoa, maLich);
             Assert.NotNull(buoiGoc);
-            await LichBLL.Sua(tk, buoiGoc!, maLhp, maPhong, ngayTrongHk, 10, 11, "Đã học", maGvThuong, pc1.MaPC);
+            await LichBLL.Sua(env.TruongKhoa, buoiGoc!, maLhp, env.MaPhongA, ngayTrongHk, 10, 11, "Đã học", env.MaGv1, pc1.MaPC);
             var buoiSauSua = await LichBLL.LayTheoMa(admin, maLich);
             Assert.Equal("Đã học", buoiSauSua!.TrangThai);
             Assert.Equal((byte)11, buoiSauSua.TietKetThuc);
 
             await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
-                LichBLL.Them(tk, maLhp, maPhong, ngayTrongHk, 7, 9, "Bình thường", maGvThuong, pc1.MaPC));
-            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => LichBLL.Huy(tk, buoiSauSua));
+                LichBLL.Them(env.TruongKhoa, maLhp, env.MaPhongA, ngayTrongHk, 7, 9, "Bình thường", env.MaGv1, pc1.MaPC));
+            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => LichBLL.Huy(env.TruongKhoa, buoiSauSua));
 
             // 4. Admin hủy buổi học -> Nghỉ
             await LichBLL.Huy(admin, buoiSauSua);
@@ -406,8 +509,7 @@ public sealed class ActionFeedbackAndWorkflowTests
         }
         finally
         {
-            DonDepLopVaPhanCongTest(maLhp, null);
-            DonDepLopVaPhanCongTest(maLhp2, null);
+            DonDepMoiTruong3Cap(env);
         }
     }
 
@@ -438,18 +540,149 @@ public sealed class ActionFeedbackAndWorkflowTests
         }
     }
 
-    private static Phien? LayPhienTheoSql(string sql)
+    private sealed record MoiTruong3Cap(
+        string Tag,
+        string MaKhoa,
+        string MaBm,
+        string MaMh,
+        string MaHk,
+        string MaPhongA,
+        string MaPhongB,
+        string MaGvTk,
+        string MaGvCnbm,
+        string MaGv1,
+        string MaGv2,
+        string MaGv3,
+        Phien TruongKhoa,
+        Phien Cnbm);
+
+    private static Phien? LayPhienAdminNeuCoSql()
+    {
+        SqlConnection? conn = null;
+        try
+        {
+            conn = DuLieu.TaoKetNoi();
+            conn.Open();
+        }
+        catch
+        {
+            conn?.Dispose();
+            return null;
+        }
+
+        using (conn)
+        using (var cmd = new SqlCommand(
+            "SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE VaiTro = N'Admin' AND TrangThai = N'Hoạt động' ORDER BY MaND;",
+            conn))
+        using (var r = cmd.ExecuteReader())
+        {
+            Assert.True(r.Read(), "SQL Server đang kết nối nhưng không có tài khoản Admin hoạt động trong dbo.NGUOIDUNG.");
+            return new Phien(r.GetString(0), r.GetString(1), r.GetString(2));
+        }
+    }
+
+    private static async Task<MoiTruong3Cap> TaoMoiTruong3CapCoLapAsync(Phien admin)
+    {
+        const string hashMacDinh = "$2a$11$mtCgmhx4AyL3zHyi4r2YK.LUTbC76Q6IITvw.qfPpZ06nEfH9Rsh6";
+        string tag = Guid.NewGuid().ToString("N")[..5].ToUpperInvariant();
+        string lower = tag.ToLowerInvariant();
+        string maKhoa = "K3" + tag;
+        string maBm = "BM3" + tag;
+        string maMh = "MH3" + tag;
+        string maHk = "HK3" + tag;
+        string maPhongA = "P3A" + tag;
+        string maPhongB = "P3B" + tag;
+        string maGvTk = "GT" + tag;
+        string maGvCnbm = "GC" + tag;
+        string maGv1 = "G1" + tag;
+        string maGv2 = "G2" + tag;
+        string maGv3 = "G3" + tag;
+        string maNdTk = "NT" + tag;
+        string maNdCnbm = "NC" + tag;
+        string userTk = "tk." + lower;
+        string userCnbm = "cnbm." + lower;
+
+        await KhoaBLL.Luu(admin, null, new Khoa(maKhoa, "Khoa Test 3C " + tag, "0243000111", $"k3{lower}@mta.edu.vn"));
+        await BoMonBLL.Luu(admin, null, new BoMon(maBm, "Bộ môn Test 3C " + tag, "0243000222", $"bm3{lower}@mta.edu.vn", maKhoa, ""));
+        await MonHocBLL.Luu(admin, null, new MonHoc(maMh, "Môn Test 3C " + tag, 3, 30, 15, maBm, "", 45));
+        await HocKyBLL.Luu(admin, null, new HocKy(maHk, "Học kỳ 3C " + tag, "2029-2030", new DateTime(2029, 9, 1), new DateTime(2029, 12, 31)));
+        await PhongHocBLL.Luu(admin, null, new PhongHoc(maPhongA, "Phòng 3C A " + tag, 60, "T3", "Lý thuyết"));
+        await PhongHocBLL.Luu(admin, null, new PhongHoc(maPhongB, "Phòng 3C B " + tag, 60, "T3", "Lý thuyết"));
+
+        await GiaoVienBLL.Luu(admin, null, new GiaoVien(maGvTk, "Trưởng khoa Test " + tag, new DateTime(1980, 1, 10), "Nam", "Tiến sĩ", $"gt{lower}@mta.edu.vn", "0911000001", "Đang giảng dạy", 270, maBm, ""));
+        await GiaoVienBLL.Luu(admin, null, new GiaoVien(maGvCnbm, "CNBM Test " + tag, new DateTime(1983, 2, 12), "Nữ", "Tiến sĩ", $"gc{lower}@mta.edu.vn", "0911000002", "Đang giảng dạy", 270, maBm, ""));
+        await GiaoVienBLL.Luu(admin, null, new GiaoVien(maGv1, "Giảng viên 1 Test " + tag, new DateTime(1988, 3, 15), "Nam", "Thạc sĩ", $"g1{lower}@mta.edu.vn", "0911000003", "Đang giảng dạy", 300, maBm, ""));
+        await GiaoVienBLL.Luu(admin, null, new GiaoVien(maGv2, "Giảng viên 2 Test " + tag, new DateTime(1990, 4, 20), "Nữ", "Thạc sĩ", $"g2{lower}@mta.edu.vn", "0911000004", "Đang giảng dạy", 300, maBm, ""));
+        await GiaoVienBLL.Luu(admin, null, new GiaoVien(maGv3, "Giảng viên 3 Test " + tag, new DateTime(1991, 5, 25), "Nam", "Thạc sĩ", $"g3{lower}@mta.edu.vn", "0911000005", "Đang giảng dạy", 300, maBm, ""));
+
+        using (var conn = DuLieu.TaoKetNoi())
+        {
+            await conn.OpenAsync();
+            using var cmd = new SqlCommand("""
+                INSERT INTO dbo.NGUOIDUNG (MaND, TenDangNhap, MatKhau, VaiTro, TrangThai, NgayTao, MaGV)
+                VALUES
+                    (@ndTk,   @uTk,   @hash, N'Trưởng khoa',      N'Hoạt động', GETDATE(), @gvTk),
+                    (@ndCnbm, @uCnbm, @hash, N'Chủ nhiệm bộ môn', N'Hoạt động', GETDATE(), @gvCnbm);
+                """, conn);
+            cmd.Parameters.AddWithValue("@ndTk", maNdTk);
+            cmd.Parameters.AddWithValue("@uTk", userTk);
+            cmd.Parameters.AddWithValue("@ndCnbm", maNdCnbm);
+            cmd.Parameters.AddWithValue("@uCnbm", userCnbm);
+            cmd.Parameters.AddWithValue("@hash", hashMacDinh);
+            cmd.Parameters.AddWithValue("@gvTk", maGvTk);
+            cmd.Parameters.AddWithValue("@gvCnbm", maGvCnbm);
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+        return new MoiTruong3Cap(
+            tag, maKhoa, maBm, maMh, maHk, maPhongA, maPhongB,
+            maGvTk, maGvCnbm, maGv1, maGv2, maGv3,
+            new Phien(maNdTk, userTk, "Trưởng khoa"),
+            new Phien(maNdCnbm, userCnbm, "Chủ nhiệm bộ môn"));
+    }
+
+    private static void DonDepMoiTruong3Cap(MoiTruong3Cap env)
     {
         try
         {
             using var conn = DuLieu.TaoKetNoi();
             conn.Open();
-            using var cmd = new SqlCommand(sql, conn);
-            using var r = cmd.ExecuteReader();
-            if (!r.Read()) return null;
-            return new Phien(r.GetString(0), r.GetString(1), r.GetString(2));
+            using var cmd = new SqlCommand("""
+                DELETE FROM dbo.LICHGIANGDAY
+                WHERE MaPhong IN (@pa, @pb)
+                   OR MaLHP IN (SELECT MaLHP FROM dbo.LOPHOCPHAN WHERE MaMH = @mh OR MaHK = @hk);
+                DELETE FROM dbo.PHANCONGGIANGDAY
+                WHERE MaLHP IN (SELECT MaLHP FROM dbo.LOPHOCPHAN WHERE MaMH = @mh OR MaHK = @hk)
+                   OR MaGV IN (@gvTk, @gvCnbm, @gv1, @gv2, @gv3);
+                DELETE FROM dbo.LHP_LCN
+                WHERE MaLHP IN (SELECT MaLHP FROM dbo.LOPHOCPHAN WHERE MaMH = @mh OR MaHK = @hk);
+                DELETE FROM dbo.LOPHOCPHAN WHERE MaMH = @mh OR MaHK = @hk;
+                IF OBJECT_ID('dbo.NHATKYHETHONG', 'U') IS NOT NULL
+                    DELETE FROM dbo.NHATKYHETHONG WHERE MaND IN (@ndTk, @ndCnbm);
+                DELETE FROM dbo.NGUOIDUNG WHERE MaND IN (@ndTk, @ndCnbm);
+                DELETE FROM dbo.GIAOVIEN WHERE MaBM = @bm;
+                DELETE FROM dbo.MONHOC WHERE MaBM = @bm;
+                DELETE FROM dbo.BOMON WHERE MaKhoa = @kh;
+                DELETE FROM dbo.KHOA WHERE MaKhoa = @kh;
+                DELETE FROM dbo.HOCKY WHERE MaHK = @hk;
+                DELETE FROM dbo.PHONGHOC WHERE MaPhong IN (@pa, @pb);
+                """, conn);
+            cmd.Parameters.AddWithValue("@pa", env.MaPhongA);
+            cmd.Parameters.AddWithValue("@pb", env.MaPhongB);
+            cmd.Parameters.AddWithValue("@mh", env.MaMh);
+            cmd.Parameters.AddWithValue("@hk", env.MaHk);
+            cmd.Parameters.AddWithValue("@gvTk", env.MaGvTk);
+            cmd.Parameters.AddWithValue("@gvCnbm", env.MaGvCnbm);
+            cmd.Parameters.AddWithValue("@gv1", env.MaGv1);
+            cmd.Parameters.AddWithValue("@gv2", env.MaGv2);
+            cmd.Parameters.AddWithValue("@gv3", env.MaGv3);
+            cmd.Parameters.AddWithValue("@ndTk", env.TruongKhoa.MaND);
+            cmd.Parameters.AddWithValue("@ndCnbm", env.Cnbm.MaND);
+            cmd.Parameters.AddWithValue("@bm", env.MaBm);
+            cmd.Parameters.AddWithValue("@kh", env.MaKhoa);
+            cmd.ExecuteNonQuery();
         }
-        catch { return null; }
+        catch { }
     }
 
     private static (string MaMH, string MaHK, string MaGV, int SoTietYc) LayNguonThaoTacChoTest()
@@ -466,66 +699,6 @@ public sealed class ActionFeedbackAndWorkflowTests
         using var r = cmd.ExecuteReader();
         Assert.True(r.Read());
         return (r.GetString(0), r.GetString(1), r.GetString(2), r.GetInt32(3));
-    }
-
-    private static (Phien? Tk, string? MaMH, string? MaHK, string? MaGV) LayNguonQuyTrinh3CapBmmh()
-    {
-        using var conn = DuLieu.TaoKetNoi();
-        conn.Open();
-        Phien? tk = null;
-        using (var cmdTk = new SqlCommand("""
-            SELECT TOP 1 nd.MaND, nd.TenDangNhap, nd.VaiTro
-            FROM dbo.NGUOIDUNG nd
-            JOIN dbo.GIAOVIEN gv ON gv.MaGV = nd.MaGV
-            JOIN dbo.BOMON bm ON bm.MaBM = gv.MaBM
-            WHERE nd.VaiTro = N'Trưởng khoa' AND nd.TrangThai = N'Hoạt động'
-              AND bm.MaKhoa = (SELECT TOP 1 MaKhoa FROM dbo.BOMON WHERE MaBM = 'BMMH');
-            """, conn))
-        using (var r = cmdTk.ExecuteReader())
-            if (r.Read()) tk = new Phien(r.GetString(0), r.GetString(1), r.GetString(2));
-
-        string? maMh = null, maHk = null, maGv = null;
-        using (var cmd = new SqlCommand("""
-            SELECT TOP 1 mh.MaMH, hk.MaHK, gv.MaGV
-            FROM dbo.MONHOC mh
-            JOIN dbo.GIAOVIEN gv ON gv.MaBM = mh.MaBM AND gv.TrangThai = N'Đang giảng dạy'
-            CROSS JOIN (SELECT TOP 1 MaHK FROM dbo.HOCKY ORDER BY NgayBatDau DESC) hk
-            WHERE mh.MaBM = 'BMMH'
-              AND NOT EXISTS (SELECT 1 FROM dbo.NGUOIDUNG nd WHERE nd.MaGV = gv.MaGV AND nd.TrangThai = N'Hoạt động' AND nd.VaiTro IN (N'Admin', N'Trưởng khoa'))
-            ORDER BY mh.MaMH, gv.MaGV;
-            """, conn))
-        using (var r = cmd.ExecuteReader())
-            if (r.Read()) { maMh = r.GetString(0); maHk = r.GetString(1); maGv = r.GetString(2); }
-
-        return (tk, maMh, maHk, maGv);
-    }
-
-    private static (DateTime Ngay, string? MaPhong) LayNgayVaPhongChoLich(string maHk)
-    {
-        using var conn = DuLieu.TaoKetNoi();
-        conn.Open();
-        DateTime ngay = DateTime.Today;
-        using (var cmd = new SqlCommand("SELECT NgayKetThuc FROM dbo.HOCKY WHERE MaHK = @hk;", conn))
-        {
-            cmd.Parameters.AddWithValue("@hk", maHk);
-            if (cmd.ExecuteScalar() is DateTime kt) ngay = kt.Date;
-        }
-        string? maPhong = null;
-        using (var cmd = new SqlCommand("""
-            SELECT TOP 1 p.MaPhong
-            FROM dbo.PHONGHOC p
-            WHERE p.SucChua >= 30
-              AND NOT EXISTS (
-                  SELECT 1 FROM dbo.LICHGIANGDAY l
-                  WHERE l.MaPhong = p.MaPhong AND l.NgayHoc = @ngay AND l.TrangThai <> N'Nghỉ'
-                    AND l.TietBatDau <= 12 AND 10 <= l.TietKetThuc)
-            ORDER BY p.SucChua ASC, p.MaPhong;
-            """, conn))
-        {
-            cmd.Parameters.AddWithValue("@ngay", ngay);
-            maPhong = cmd.ExecuteScalar() as string;
-        }
-        return (ngay, maPhong);
     }
 
     private static void DonDepLopVaPhanCongTest(string maLhp, int? maPc)

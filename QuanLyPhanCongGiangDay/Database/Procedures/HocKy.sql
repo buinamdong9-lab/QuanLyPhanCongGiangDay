@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE dbo.sp_HocKy_LayTrang
+﻿CREATE OR ALTER PROCEDURE dbo.sp_HocKy_LayTrang
     @MaND varchar(10), @TuTim nvarchar(100), @Trang bigint, @CoTrang int
 AS
 BEGIN
@@ -28,7 +28,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_HocKy_LayTheoMa
+CREATE OR ALTER PROCEDURE dbo.sp_HocKy_LayTheoMa
     @MaND varchar(10), @MaHK varchar(10)
 AS
 BEGIN
@@ -48,7 +48,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_HocKy_Them
+CREATE OR ALTER PROCEDURE dbo.sp_HocKy_Them
     @MaND varchar(10), @MaHK varchar(10), @TenHK nvarchar(30), @NamHoc varchar(9), @BatDau date, @KetThuc date
 AS
 BEGIN
@@ -68,7 +68,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_HocKy_Sua
+CREATE OR ALTER PROCEDURE dbo.sp_HocKy_Sua
     @MaND varchar(10), @MaHK varchar(10), @TenHK nvarchar(30), @NamHoc varchar(9), @BatDau date, @KetThuc date,
     @TenCu nvarchar(30), @NamHocCu varchar(9), @BatDauCu date, @KetThucCu date
 AS
@@ -96,7 +96,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE dbo.sp_HocKy_Xoa
+CREATE OR ALTER PROCEDURE dbo.sp_HocKy_Xoa
     @MaND varchar(10), @MaHK varchar(10), @TenCu nvarchar(30), @NamHocCu varchar(9), @BatDauCu date, @KetThucCu date
 AS
 BEGIN

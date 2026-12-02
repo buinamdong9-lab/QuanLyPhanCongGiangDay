@@ -157,8 +157,10 @@ BEGIN TRY
                               WHERE l.MaLich <> @MaLich
                                 AND l.MaPhong = p.MaPhong
                                 AND l.NgayHoc = @CandDate
-                                AND l.TrangThai <> N'Nghỉ'
-                                AND l.TietBatDau <= @TietKT AND @TietBD <= l.TietKetThuc
+                                AND (
+                                    l.TietBatDau = @TietBD
+                                    OR (l.TrangThai <> N'Nghỉ' AND l.TietBatDau <= @TietKT AND @TietBD <= l.TietKetThuc)
+                                )
                           )
                         ORDER BY
                             CASE WHEN p.MaPhong = @MaPhongCu THEN 0 ELSE 1 END,
