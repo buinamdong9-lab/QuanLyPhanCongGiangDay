@@ -90,6 +90,9 @@ public sealed class BllAllModulesUnitTests
         var lcn2 = new LopChuyenNganh("LCN2", "Lớp 2", "K65", 35, "BM01", "");
         var hp = new LopHocPhan("LHP01", "CNPM.01", 60, "Đang mở", "MH01", "", "HK01", "", 0, 0);
         await Assert.ThrowsAsync<ArgumentException>(() => LopHocPhanBLL.Luu(Admin, null, hp, [lcn1, lcn1]));
+        var loiKhoa = await Assert.ThrowsAsync<ArgumentException>(() => LopHocPhanBLL.Luu(Admin, null, hp,
+            [lcn1, lcn2 with { KhoaHoc = "K66", SiSo = 10 }]));
+        Assert.Contains("khóa", loiKhoa.Message);
         await Assert.ThrowsAsync<ArgumentException>(() => LopHocPhanBLL.Luu(Admin, null, hp, [lcn1, lcn2]));
         await Assert.ThrowsAsync<ArgumentException>(() => LopHocPhanBLL.Luu(Admin, null, hp with { TrangThai = "Không hợp lệ" }, [lcn1]));
     }

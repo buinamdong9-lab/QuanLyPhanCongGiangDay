@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using System.Windows.Forms;
 using QuanLyPhanCongGiangDay.DTO;
 using QuanLyPhanCongGiangDay.GUI;
 using Xunit;

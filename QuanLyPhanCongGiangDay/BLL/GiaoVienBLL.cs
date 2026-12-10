@@ -15,8 +15,7 @@ internal static class GiaoVienBLL
     public static Task<TrangGiaoVien> LayTrang(Phien phien, string tim, string? locBoMon, string? trangThai, long trang, int co, string? locVaiTro = null)
     {
         KiemTraQuyen(phien);
-        if (tim.Length > 100 || trang < 1 || co is not (20 or 50 or 100))
-            throw new ArgumentException("Bộ lọc hoặc kích thước trang không hợp lệ.");
+        DaoTao.KiemTraPhanTrang(tim, trang, co);
         return GiaoVienDAL.LayTrang(phien, tim.Trim(), locBoMon, trangThai, trang, co, locVaiTro);
     }
 

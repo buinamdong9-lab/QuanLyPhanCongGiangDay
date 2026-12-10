@@ -6,18 +6,6 @@ namespace QuanLyPhanCongGiangDay.DAL;
 
 internal static class LichDAL
 {
-    private static SqlCommand Lenh(SqlConnection conn, string proc, Phien phien)
-    {
-        var cmd = new SqlCommand("dbo." + proc, conn) { CommandType = CommandType.StoredProcedure };
-        Chuoi(cmd, "@MaND", SqlDbType.VarChar, 10, phien.MaND);
-        return cmd;
-    }
-
-    private static void Chuoi(SqlCommand cmd, string ten, SqlDbType kieu, int dai, string? giaTri)
-    {
-        cmd.Parameters.Add(ten, kieu, dai).Value = (object?)giaTri ?? DBNull.Value;
-    }
-
     private static LichGiangDay DocLich(SqlDataReader doc) => new(
         doc.GetInt32(0), doc.GetString(1), doc.GetString(2), doc.GetString(3),
         doc.GetString(4), doc.GetString(5), doc.GetString(6), doc.GetString(7),
@@ -28,24 +16,24 @@ internal static class LichDAL
     public static async Task<DuLieuLich> ChonDuLieu(Phien phien)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_Lich_ChonDuLieu", phien);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_Lich_ChonDuLieu", phien);
         try
         {
-            await conn.OpenAsync();
-            using var doc = await cmd.ExecuteReaderAsync();
+            await conn.OpenAsync().ConfigureAwait(false);
+            using var doc = await cmd.ExecuteReaderAsync().ConfigureAwait(false);
             var hk = new List<LuaChonHocKyLich>();
-            while (await doc.ReadAsync()) hk.Add(new LuaChonHocKyLich(doc.GetString(0), doc.GetString(1), doc.GetDateTime(2), doc.GetDateTime(3)));
-            await doc.NextResultAsync();
+            while (await doc.ReadAsync().ConfigureAwait(false)) hk.Add(new LuaChonHocKyLich(doc.GetString(0), doc.GetString(1), doc.GetDateTime(2), doc.GetDateTime(3)));
+            await doc.NextResultAsync().ConfigureAwait(false);
             var lhp = new List<LuaChonLopLich>();
-            while (await doc.ReadAsync())
+            while (await doc.ReadAsync().ConfigureAwait(false))
                 lhp.Add(new LuaChonLopLich(doc.GetString(0), doc.GetString(1), doc.GetString(2), doc.GetString(3),
                     doc.GetString(4), doc.GetDateTime(5), doc.GetDateTime(6), doc.GetString(7), doc.GetInt32(8), doc.GetString(9)));
-            await doc.NextResultAsync();
+            await doc.NextResultAsync().ConfigureAwait(false);
             var phong = new List<LuaChonPhongLich>();
-            while (await doc.ReadAsync()) phong.Add(new LuaChonPhongLich(doc.GetString(0), doc.GetString(1), doc.GetInt32(2), doc.GetString(3)));
-            await doc.NextResultAsync();
+            while (await doc.ReadAsync().ConfigureAwait(false)) phong.Add(new LuaChonPhongLich(doc.GetString(0), doc.GetString(1), doc.GetInt32(2), doc.GetString(3)));
+            await doc.NextResultAsync().ConfigureAwait(false);
             var gv = new List<LuaChonGvLich>();
-            while (await doc.ReadAsync()) gv.Add(new LuaChonGvLich(doc.GetInt32(0), doc.GetString(1), doc.GetString(2), doc.GetString(3)));
+            while (await doc.ReadAsync().ConfigureAwait(false)) gv.Add(new LuaChonGvLich(doc.GetInt32(0), doc.GetString(1), doc.GetString(2), doc.GetString(3)));
             return new DuLieuLich(hk, lhp, phong, gv);
         }
         catch (SqlException ex) { throw LoiSql.ChuyenDoi(ex); }
@@ -56,11 +44,11 @@ internal static class LichDAL
         DateTime? tuNgay, DateTime? denNgay, long trang, int co)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_Lich_LayTrang", phien);
-        Chuoi(cmd, "@TuTim", SqlDbType.NVarChar, 100, tim);
-        Chuoi(cmd, "@LocHK", SqlDbType.VarChar, 10, locHk);
-        Chuoi(cmd, "@LocPhong", SqlDbType.VarChar, 10, locPhong);
-        Chuoi(cmd, "@LocTrangThai", SqlDbType.NVarChar, 50, locTrangThai);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_Lich_LayTrang", phien);
+        cmd.ThemChuoi("@TuTim", SqlDbType.NVarChar, 100, tim);
+        cmd.ThemChuoi("@LocHK", SqlDbType.VarChar, 10, locHk);
+        cmd.ThemChuoi("@LocPhong", SqlDbType.VarChar, 10, locPhong);
+        cmd.ThemChuoi("@LocTrangThai", SqlDbType.NVarChar, 50, locTrangThai);
         cmd.Parameters.Add("@TuNgay", SqlDbType.Date).Value = (object?)tuNgay?.Date ?? DBNull.Value;
         cmd.Parameters.Add("@DenNgay", SqlDbType.Date).Value = (object?)denNgay?.Date ?? DBNull.Value;
         cmd.Parameters.Add("@Trang", SqlDbType.BigInt).Value = trang;
@@ -81,7 +69,7 @@ internal static class LichDAL
     public static async Task<LichGiangDay?> LayTheoMa(Phien phien, int maLich)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_Lich_LayTheoMa", phien);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_Lich_LayTheoMa", phien);
         cmd.Parameters.Add("@MaLich", SqlDbType.Int).Value = maLich;
         try
         {
@@ -95,25 +83,25 @@ internal static class LichDAL
     private static void ThemDuLieuMoi(
         SqlCommand cmd, string maLhp, string maPhong, DateTime ngayHoc, byte tu, byte den, string trangThai, string? maGvKiemTra, int? maPc)
     {
-        Chuoi(cmd, "@MaLHP", SqlDbType.VarChar, 15, maLhp);
-        Chuoi(cmd, "@MaPhong", SqlDbType.VarChar, 10, maPhong);
+        cmd.ThemChuoi("@MaLHP", SqlDbType.VarChar, 15, maLhp);
+        cmd.ThemChuoi("@MaPhong", SqlDbType.VarChar, 10, maPhong);
         cmd.Parameters.Add("@NgayHoc", SqlDbType.Date).Value = ngayHoc.Date;
         cmd.Parameters.Add("@TietBatDau", SqlDbType.TinyInt).Value = tu;
         cmd.Parameters.Add("@TietKetThuc", SqlDbType.TinyInt).Value = den;
-        Chuoi(cmd, "@TrangThai", SqlDbType.NVarChar, 50, trangThai);
-        Chuoi(cmd, "@MaGVKiemTra", SqlDbType.VarChar, 10, maGvKiemTra);
+        cmd.ThemChuoi("@TrangThai", SqlDbType.NVarChar, 50, trangThai);
+        cmd.ThemChuoi("@MaGVKiemTra", SqlDbType.VarChar, 10, maGvKiemTra);
         cmd.Parameters.Add("@MaPC", SqlDbType.Int).Value = (object?)maPc ?? DBNull.Value;
     }
 
     private static void ThemDuLieuCu(SqlCommand cmd, LichGiangDay cu, bool gomMaPcCu = false)
     {
         cmd.Parameters.Add("@MaLich", SqlDbType.Int).Value = cu.MaLich;
-        Chuoi(cmd, "@MaLHPCu", SqlDbType.VarChar, 15, cu.MaLHP);
-        Chuoi(cmd, "@MaPhongCu", SqlDbType.VarChar, 10, cu.MaPhong);
+        cmd.ThemChuoi("@MaLHPCu", SqlDbType.VarChar, 15, cu.MaLHP);
+        cmd.ThemChuoi("@MaPhongCu", SqlDbType.VarChar, 10, cu.MaPhong);
         cmd.Parameters.Add("@NgayCu", SqlDbType.Date).Value = cu.NgayHoc.Date;
         cmd.Parameters.Add("@TietBatDauCu", SqlDbType.TinyInt).Value = cu.TietBatDau;
         cmd.Parameters.Add("@TietKetThucCu", SqlDbType.TinyInt).Value = cu.TietKetThuc;
-        Chuoi(cmd, "@TrangThaiCu", SqlDbType.NVarChar, 50, cu.TrangThai);
+        cmd.ThemChuoi("@TrangThaiCu", SqlDbType.NVarChar, 50, cu.TrangThai);
         if (gomMaPcCu) cmd.Parameters.Add("@MaPCCu", SqlDbType.Int).Value = (object?)cu.MaPC ?? DBNull.Value;
     }
 
@@ -145,7 +133,7 @@ internal static class LichDAL
         Phien phien, string maLhp, string maPhong, DateTime ngayHoc, byte tu, byte den, string trangThai, string? maGvKiemTra, int? maPc = null)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_ThemLichGiangDay", phien);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_ThemLichGiangDay", phien);
         ThemDuLieuMoi(cmd, maLhp, maPhong, ngayHoc, tu, den, trangThai, maGvKiemTra, maPc);
         return await ThucThiGhi(conn, cmd);
     }
@@ -154,7 +142,7 @@ internal static class LichDAL
         Phien phien, LichGiangDay cu, string maLhp, string maPhong, DateTime ngayHoc, byte tu, byte den, string trangThai, string? maGvKiemTra, int? maPc = null)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_Lich_Sua", phien);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_Lich_Sua", phien);
         ThemDuLieuMoi(cmd, maLhp, maPhong, ngayHoc, tu, den, trangThai, maGvKiemTra, maPc);
         ThemDuLieuCu(cmd, cu, gomMaPcCu: true);
         return await ThucThiGhi(conn, cmd);
@@ -163,7 +151,7 @@ internal static class LichDAL
     public static async Task<int> Huy(Phien phien, LichGiangDay cu)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_Lich_Huy", phien);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_Lich_Huy", phien);
         ThemDuLieuCu(cmd, cu);
         return await ThucThiGhi(conn, cmd);
     }
@@ -171,7 +159,7 @@ internal static class LichDAL
     private static async Task<List<LuaChonTkb>> DocLuaChonTkb(SqlDataReader doc, CancellationToken huy, bool coKhoaHoc = false)
     {
         var ds = new List<LuaChonTkb>();
-        while (await doc.ReadAsync(huy))
+        while (await doc.ReadAsync(huy).ConfigureAwait(false))
             ds.Add(new LuaChonTkb(doc.GetString(0), doc.GetString(1), coKhoaHoc ? doc.GetString(2) : null));
         return ds;
     }
@@ -179,26 +167,26 @@ internal static class LichDAL
     public static async Task<DuLieuThoiKhoaBieu> ChonDuLieuThoiKhoaBieu(Phien phien, CancellationToken huy)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_ThoiKhoaBieu_ChonDuLieu", phien);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_ThoiKhoaBieu_ChonDuLieu", phien);
         try
         {
-            await conn.OpenAsync(huy);
-            using var doc = await cmd.ExecuteReaderAsync(huy);
-            await doc.ReadAsync(huy);
+            await conn.OpenAsync(huy).ConfigureAwait(false);
+            using var doc = await cmd.ExecuteReaderAsync(huy).ConfigureAwait(false);
+            await doc.ReadAsync(huy).ConfigureAwait(false);
             string? maGv = doc.IsDBNull(0) ? null : doc.GetString(0);
-            await doc.NextResultAsync(huy);
+            await doc.NextResultAsync(huy).ConfigureAwait(false);
             var hk = new List<LuaChonHocKyLich>();
-            while (await doc.ReadAsync(huy)) hk.Add(new LuaChonHocKyLich(doc.GetString(0), doc.GetString(1), doc.GetDateTime(2), doc.GetDateTime(3)));
-            await doc.NextResultAsync(huy);
-            var gv = await DocLuaChonTkb(doc, huy);
-            await doc.NextResultAsync(huy);
-            var phong = await DocLuaChonTkb(doc, huy);
-            await doc.NextResultAsync(huy);
-            var lhp = await DocLuaChonTkb(doc, huy);
-            await doc.NextResultAsync(huy);
-            var lcn = await DocLuaChonTkb(doc, huy, coKhoaHoc: true);
-            await doc.NextResultAsync(huy);
-            var khoaHoc = await DocLuaChonTkb(doc, huy);
+            while (await doc.ReadAsync(huy).ConfigureAwait(false)) hk.Add(new LuaChonHocKyLich(doc.GetString(0), doc.GetString(1), doc.GetDateTime(2), doc.GetDateTime(3)));
+            await doc.NextResultAsync(huy).ConfigureAwait(false);
+            var gv = await DocLuaChonTkb(doc, huy).ConfigureAwait(false);
+            await doc.NextResultAsync(huy).ConfigureAwait(false);
+            var phong = await DocLuaChonTkb(doc, huy).ConfigureAwait(false);
+            await doc.NextResultAsync(huy).ConfigureAwait(false);
+            var lhp = await DocLuaChonTkb(doc, huy).ConfigureAwait(false);
+            await doc.NextResultAsync(huy).ConfigureAwait(false);
+            var lcn = await DocLuaChonTkb(doc, huy, coKhoaHoc: true).ConfigureAwait(false);
+            await doc.NextResultAsync(huy).ConfigureAwait(false);
+            var khoaHoc = await DocLuaChonTkb(doc, huy).ConfigureAwait(false);
             return new DuLieuThoiKhoaBieu(maGv, hk, gv, phong, lhp, lcn, khoaHoc);
         }
         catch (SqlException ex) { throw LoiSql.ChuyenDoi(ex); }
@@ -208,20 +196,20 @@ internal static class LichDAL
         Phien phien, DateTime dauTuan, string? locHk, string? locGv, string? locPhong, string? locLhp, string? locLcn, string? locKhoaHoc, CancellationToken huy)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_ThoiKhoaBieu_LayTuan", phien);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_ThoiKhoaBieu_LayTuan", phien);
         cmd.Parameters.Add("@DauTuan", SqlDbType.Date).Value = dauTuan.Date;
-        Chuoi(cmd, "@LocHK", SqlDbType.VarChar, 10, locHk);
-        Chuoi(cmd, "@LocGV", SqlDbType.VarChar, 10, locGv);
-        Chuoi(cmd, "@LocPhong", SqlDbType.VarChar, 10, locPhong);
-        Chuoi(cmd, "@LocLHP", SqlDbType.VarChar, 15, locLhp);
-        Chuoi(cmd, "@LocLCN", SqlDbType.VarChar, 15, locLcn);
-        Chuoi(cmd, "@LocKhoaHoc", SqlDbType.VarChar, 10, locKhoaHoc);
+        cmd.ThemChuoi("@LocHK", SqlDbType.VarChar, 10, locHk);
+        cmd.ThemChuoi("@LocGV", SqlDbType.VarChar, 10, locGv);
+        cmd.ThemChuoi("@LocPhong", SqlDbType.VarChar, 10, locPhong);
+        cmd.ThemChuoi("@LocLHP", SqlDbType.VarChar, 15, locLhp);
+        cmd.ThemChuoi("@LocLCN", SqlDbType.VarChar, 15, locLcn);
+        cmd.ThemChuoi("@LocKhoaHoc", SqlDbType.VarChar, 10, locKhoaHoc);
         try
         {
-            await conn.OpenAsync(huy);
-            using var doc = await cmd.ExecuteReaderAsync(huy);
+            await conn.OpenAsync(huy).ConfigureAwait(false);
+            using var doc = await cmd.ExecuteReaderAsync(huy).ConfigureAwait(false);
             var ds = new List<BuoiThoiKhoaBieu>();
-            while (await doc.ReadAsync(huy))
+            while (await doc.ReadAsync(huy).ConfigureAwait(false))
                 ds.Add(new BuoiThoiKhoaBieu(doc.GetInt32(0), doc.GetDateTime(1), doc.GetByte(2), doc.GetByte(3),
                     doc.GetInt32(4), doc.GetInt32(5), doc.GetString(6), doc.GetString(7), doc.GetString(8),
                     doc.GetString(9), doc.GetString(10), doc.GetString(11), doc.GetString(12), doc.GetString(13), doc.GetString(14)));

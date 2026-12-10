@@ -37,14 +37,15 @@ public partial class UcThoiKhoaBieu : UserControl
 
         if (!_daNapBoLoc || doiPhien)
         {
-            await MoLanDauSongSongAsync(phien);
+            _daNapBoLoc = false;
+            await TaiBoLocVaLichAsync(phien);
             return;
         }
 
         if (!_huy.IsCancellationRequested && !IsDisposed) await TaiLichAsync();
     }
 
-    private async Task MoLanDauSongSongAsync(Phien phien)
+    private async Task TaiBoLocVaLichAsync(Phien phien)
     {
         if (_dangTai) return;
         _dangTai = true;
@@ -53,15 +54,13 @@ public partial class UcThoiKhoaBieu : UserControl
         lblTrangThai.Text = "Đang tải lịch…";
         try
         {
-            var tBoLoc = LichBLL.ChonDuLieuThoiKhoaBieu(phien, _huy.Token);
-            var tLich = LichBLL.LayThoiKhoaBieuTuan(phien, dau, null, null, null, null, null, null, _huy.Token);
-            await Task.WhenAll(tBoLoc, tLich);
+            var boLoc = await LichBLL.ChonDuLieuThoiKhoaBieu(phien, _huy.Token);
             if (_huy.IsCancellationRequested || IsDisposed) return;
-
-            GanDuLieuBoLoc(phien, tBoLoc.Result);
+            GanDuLieuBoLoc(phien, boLoc);
             _daNapBoLoc = true;
 
-            _danhSach = tLich.Result;
+            _danhSach = await LichBLL.LayThoiKhoaBieuTuan(phien, dau, null, null, null, null, null, null, _huy.Token);
+            if (_huy.IsCancellationRequested || IsDisposed) return;
             CapNhatGiaoDienTuan(dau, maHk: null, locKhoa: null);
             TrangThaiKetNoi?.Invoke(this, "SQL Server · Đã tải dữ liệu");
         }
@@ -160,6 +159,11 @@ public partial class UcThoiKhoaBieu : UserControl
     private async Task TaiLichAsync()
     {
         if (_phien == null || _dangTai) return;
+        if (!_daNapBoLoc)
+        {
+            await TaiBoLocVaLichAsync(_phien);
+            return;
+        }
         _dangTai = true;
         UseWaitCursor = true;
         DateTime dau = DaoTao.DauTuan(dtpNgay.Value);
@@ -299,6 +303,11 @@ public partial class UcThoiKhoaBieu : UserControl
 
     private async void XoaLoc_Click(object? sender, EventArgs e)
     {
+        if (!_daNapBoLoc)
+        {
+            await TaiLichAsync();
+            return;
+        }
         _dangNapLoc = true;
         cboLocHocKy.SelectedIndex = 0;
         cboLocKhoaHoc.SelectedIndex = 0;

@@ -52,8 +52,8 @@ partial class Form1
 
         // boCuc
         boCuc.ColumnCount = 2;
-        boCuc.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 45F));
-        boCuc.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 55F));
+        boCuc.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 46F));
+        boCuc.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 54F));
         boCuc.Controls.Add(pnlHocVien, 0, 0);
         boCuc.Controls.Add(nhap, 1, 0);
         boCuc.Dock = DockStyle.Fill;
@@ -66,68 +66,72 @@ partial class Form1
         pnlHocVien.BackColor = Color.FromArgb(35, 61, 36);
         pnlHocVien.ColumnCount = 1;
         pnlHocVien.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        pnlHocVien.Controls.Add(picMta, 0, 0);
-        pnlHocVien.Controls.Add(lblBo, 0, 2);
-        pnlHocVien.Controls.Add(lblHocVien, 0, 3);
+        pnlHocVien.Controls.Add(picMta, 0, 1);
+        pnlHocVien.Controls.Add(lblHocVien, 0, 2);
+        pnlHocVien.Controls.Add(lblBo, 0, 3);
         pnlHocVien.Controls.Add(pnlVach, 0, 4);
-        pnlHocVien.Controls.Add(lblHeThong, 0, 6);
+        pnlHocVien.Controls.Add(lblHeThong, 0, 5);
         pnlHocVien.Dock = DockStyle.Fill;
         pnlHocVien.Margin = new Padding(0);
         pnlHocVien.Name = "pnlHocVien";
-        pnlHocVien.Padding = new Padding(32, 28, 32, 28);
+        pnlHocVien.Padding = new Padding(28, 24, 28, 24);
         pnlHocVien.RowCount = 7;
-        pnlHocVien.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         pnlHocVien.RowStyles.Add(new RowStyle(SizeType.Percent, 45F));
         pnlHocVien.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         pnlHocVien.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         pnlHocVien.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlHocVien.RowStyles.Add(new RowStyle(SizeType.Percent, 55F));
         pnlHocVien.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        pnlHocVien.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        pnlHocVien.RowStyles.Add(new RowStyle(SizeType.Percent, 55F));
 
         // picMta
-        picMta.Anchor = AnchorStyles.Left;
+        picMta.Anchor = AnchorStyles.None;
         picMta.AccessibleName = "Logo Học viện Kỹ thuật Quân sự";
         picMta.Image = (Image)resources.GetObject("picMta.Image");
-        picMta.Margin = new Padding(0);
-        picMta.MinimumSize = new Size(64, 64);
+        picMta.Margin = new Padding(0, 0, 0, 18);
+        picMta.MinimumSize = new Size(76, 76);
         picMta.Name = "picMta";
-        picMta.Size = new Size(76, 68);
+        picMta.Size = new Size(88, 88);
         picMta.SizeMode = PictureBoxSizeMode.Zoom;
         picMta.TabStop = false;
 
         // lblBo
-        lblBo.Anchor = AnchorStyles.Left;
+        lblBo.Anchor = AnchorStyles.None;
         lblBo.AutoSize = true;
-        lblBo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        lblBo.ForeColor = Color.FromArgb(197, 163, 83);
-        lblBo.Margin = new Padding(0, 0, 0, 8);
+        lblBo.Font = new Font("Segoe UI", 12.5F, FontStyle.Bold);
+        lblBo.ForeColor = Color.FromArgb(212, 181, 106);
+        lblBo.Margin = new Padding(0, 0, 0, 16);
         lblBo.Name = "lblBo";
-        lblBo.Text = "BỘ QUỐC PHÒNG";
+        lblBo.Text = "Viện Công nghệ thông tin\r\nvà Truyền thông";
+        lblBo.TextAlign = ContentAlignment.MiddleCenter;
 
         // lblHocVien
-        lblHocVien.Anchor = AnchorStyles.Left;
+        lblHocVien.Anchor = AnchorStyles.None;
         lblHocVien.AutoSize = true;
-        lblHocVien.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
+        lblHocVien.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
         lblHocVien.ForeColor = Color.White;
-        lblHocVien.Margin = new Padding(0);
+        lblHocVien.Margin = new Padding(0, 0, 0, 8);
         lblHocVien.Name = "lblHocVien";
         lblHocVien.Text = "Học viện Kỹ thuật\r\nQuân sự";
+        lblHocVien.TextAlign = ContentAlignment.MiddleCenter;
 
         // pnlVach
+        pnlVach.Anchor = AnchorStyles.None;
         pnlVach.BackColor = Color.FromArgb(197, 163, 83);
-        pnlVach.Margin = new Padding(0, 18, 0, 0);
-        pnlVach.MinimumSize = new Size(64, 3);
+        pnlVach.Margin = new Padding(0, 0, 0, 16);
+        pnlVach.MinimumSize = new Size(72, 3);
         pnlVach.Name = "pnlVach";
-        pnlVach.Size = new Size(64, 3);
+        pnlVach.Size = new Size(72, 3);
 
         // lblHeThong
-        lblHeThong.Anchor = AnchorStyles.Left;
+        lblHeThong.Anchor = AnchorStyles.None;
         lblHeThong.AutoSize = true;
-        lblHeThong.Font = new Font("Segoe UI", 11.5F);
-        lblHeThong.ForeColor = Color.White;
+        lblHeThong.Font = new Font("Segoe UI", 10.5F);
+        lblHeThong.ForeColor = Color.FromArgb(228, 234, 224);
         lblHeThong.Margin = new Padding(0);
         lblHeThong.Name = "lblHeThong";
         lblHeThong.Text = "Hệ thống quản lý phân công giảng dạy";
+        lblHeThong.TextAlign = ContentAlignment.MiddleCenter;
 
         // nhap
         nhap.BackColor = Color.FromArgb(243, 245, 239);
@@ -144,7 +148,7 @@ partial class Form1
         nhap.Dock = DockStyle.Fill;
         nhap.Margin = new Padding(0);
         nhap.Name = "nhap";
-        nhap.Padding = new Padding(38, 16, 38, 16);
+        nhap.Padding = new Padding(44, 24, 44, 24);
         nhap.RowCount = 10;
         nhap.RowStyles.Add(new RowStyle(SizeType.Percent, 45F));
         nhap.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -272,10 +276,10 @@ partial class Form1
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         CancelButton = btnThoat;
-        ClientSize = new Size(920, 540);
+        ClientSize = new Size(940, 540);
         Controls.Add(boCuc);
         Font = new Font("Segoe UI", 10.5F);
-        MinimumSize = new Size(760, 480);
+        MinimumSize = new Size(800, 480);
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "MTA · Đăng nhập";

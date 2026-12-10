@@ -63,3 +63,32 @@ BEGIN
         THROW 51004, N'Có buổi học nằm ngoài khoảng ngày mới của học kỳ.', 1;
 END;
 GO
+
+CREATE OR ALTER TRIGGER dbo.trg_LHP_LCN_CungKhoa
+ON dbo.LHP_LCN AFTER INSERT, UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (
+        SELECT g.MaLHP FROM dbo.LHP_LCN g WITH (UPDLOCK, HOLDLOCK)
+        JOIN dbo.LOPCHUYENNGANH l WITH (HOLDLOCK) ON l.MaLCN = g.MaLCN
+        WHERE g.MaLHP IN (SELECT MaLHP FROM inserted)
+        GROUP BY g.MaLHP HAVING MIN(l.KhoaHoc) <> MAX(l.KhoaHoc)
+    ) THROW 51005, N'Chỉ được ghép các lớp chuyên ngành cùng khóa tuyển sinh.', 1;
+END;
+GO
+CREATE OR ALTER TRIGGER dbo.trg_LCN_DoiKhoaKhiDaGhep
+ON dbo.LOPCHUYENNGANH AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF NOT UPDATE(KhoaHoc) RETURN;
+    IF EXISTS (
+        SELECT 1 FROM inserted i JOIN deleted d ON d.MaLCN = i.MaLCN
+        JOIN dbo.LHP_LCN g WITH (UPDLOCK, HOLDLOCK) ON g.MaLCN = i.MaLCN
+        JOIN dbo.LHP_LCN khac WITH (HOLDLOCK) ON khac.MaLHP = g.MaLHP
+        JOIN dbo.LOPCHUYENNGANH l WITH (HOLDLOCK) ON l.MaLCN = khac.MaLCN
+        WHERE i.KhoaHoc <> d.KhoaHoc AND i.KhoaHoc <> l.KhoaHoc
+    ) THROW 51005, N'Đổi khóa sẽ làm lớp học phần đang ghép có nhiều khóa tuyển sinh.', 1;
+END;
+GO

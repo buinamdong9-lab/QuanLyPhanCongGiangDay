@@ -45,7 +45,6 @@ public partial class UcPhanCongGiangDay : UserControl
 
     private LopPhanCong? LopChon => dgvLop.CurrentRow?.DataBoundItem as LopPhanCong;
     private PhanCong? PhanCongChon => dgvPhanCong.CurrentRow?.DataBoundItem as PhanCong;
-    private static string? TuyChon(string s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
     private bool CoTheSuaDong(PhanCong? pc) => pc != null && _phien != null && PhanCongBLL.CoQuyenDeXuat(_phien)
         && (pc.TrangThai == "Chờ duyệt" || (pc.TrangThai == "Đã duyệt" && _phien.VaiTro is "Admin" or "Trưởng khoa"));
 
@@ -406,7 +405,7 @@ public partial class UcPhanCongGiangDay : UserControl
         _dangNapLoc = true;
         try
         {
-            _locKhoa = TuyChon(cboLocKhoa.SelectedValue as string ?? "");
+            _locKhoa = UxDesktopHelper.ChuoiTuyChon(cboLocKhoa.SelectedValue as string ?? "");
             _locBm = null;
             NapLocBoMon(_locKhoa);
         }
@@ -424,9 +423,9 @@ public partial class UcPhanCongGiangDay : UserControl
     private async Task ApDungLocAsync()
     {
         _timLop = txtTim.Text.Trim();
-        _locHk = TuyChon(cboLocHocKy.SelectedValue as string ?? "");
-        _locKhoa = TuyChon(cboLocKhoa.SelectedValue as string ?? "");
-        _locBm = TuyChon(cboLocBoMon.SelectedValue as string ?? "");
+        _locHk = UxDesktopHelper.ChuoiTuyChon(cboLocHocKy.SelectedValue as string ?? "");
+        _locKhoa = UxDesktopHelper.ChuoiTuyChon(cboLocKhoa.SelectedValue as string ?? "");
+        _locBm = UxDesktopHelper.ChuoiTuyChon(cboLocBoMon.SelectedValue as string ?? "");
         _locTrangThai = cboLocTrangThai.SelectedIndex > 0 ? cboLocTrangThai.Text : null;
         lblBao.Text = "";
         await ThucHien(() => TaiLop(1));

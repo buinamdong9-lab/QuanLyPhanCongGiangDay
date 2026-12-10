@@ -1,7 +1,5 @@
-using System.Drawing;
 using System.Reflection;
 using System.Text;
-using System.Windows.Forms;
 using Axe.Windows.Core.Bases;
 using Axe.Windows.Desktop.UIAutomation;
 using Axe.Windows.Rules;

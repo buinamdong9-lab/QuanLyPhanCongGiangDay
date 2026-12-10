@@ -7,17 +7,8 @@ namespace QuanLyPhanCongGiangDay.DAL;
 
 internal static class LopHocPhanDAL
 {
-    private static SqlCommand Lenh(SqlConnection conn, string ten, Phien phien)
-    {
-        var cmd = new SqlCommand("dbo.sp_LopHocPhan_" + ten, conn) { CommandType = CommandType.StoredProcedure };
-        Chuoi(cmd, "@MaND", SqlDbType.VarChar, 10, phien.MaND);
-        return cmd;
-    }
-
-    private static void Chuoi(SqlCommand cmd, string ten, SqlDbType kieu, int dai, string? giaTri)
-    {
-        cmd.Parameters.Add(ten, kieu, dai).Value = (object?)giaTri ?? DBNull.Value;
-    }
+    private static SqlCommand Lenh(SqlConnection conn, string ten, Phien phien) =>
+        DuLieu.TaoLenh(conn, "dbo.sp_LopHocPhan_" + ten, phien);
 
     private static LopHocPhan Doc(SqlDataReader doc) => new(doc.GetString(0), doc.GetString(1),
         doc.GetInt32(2), doc.GetString(3), doc.GetString(4), doc.GetString(5),
@@ -32,13 +23,13 @@ internal static class LopHocPhanDAL
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = Lenh(conn, "LayTrang", phien);
-        Chuoi(cmd, "@TuTim", SqlDbType.NVarChar, 100, tim);
-        Chuoi(cmd, "@LocHK", SqlDbType.VarChar, 10, locHk);
-        Chuoi(cmd, "@LocMH", SqlDbType.VarChar, 10, locMh);
-        Chuoi(cmd, "@LocTrangThai", SqlDbType.NVarChar, 40, locTrangThai);
+        cmd.ThemChuoi("@TuTim", SqlDbType.NVarChar, 100, tim);
+        cmd.ThemChuoi("@LocHK", SqlDbType.VarChar, 10, locHk);
+        cmd.ThemChuoi("@LocMH", SqlDbType.VarChar, 10, locMh);
+        cmd.ThemChuoi("@LocTrangThai", SqlDbType.NVarChar, 40, locTrangThai);
         cmd.Parameters.Add("@Trang", SqlDbType.BigInt).Value = trang;
         cmd.Parameters.Add("@CoTrang", SqlDbType.Int).Value = co;
-        Chuoi(cmd, "@LocBM", SqlDbType.VarChar, 20, locBm);
+        cmd.ThemChuoi("@LocBM", SqlDbType.VarChar, 20, locBm);
         try
         {
             await conn.OpenAsync();
@@ -56,7 +47,7 @@ internal static class LopHocPhanDAL
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = Lenh(conn, "LayTheoMa", phien);
-        Chuoi(cmd, "@MaLHP", SqlDbType.VarChar, 15, maLhp);
+        cmd.ThemChuoi("@MaLHP", SqlDbType.VarChar, 15, maLhp);
         try
         {
             await conn.OpenAsync();
@@ -101,11 +92,11 @@ internal static class LopHocPhanDAL
 
     private static void ThemThongTin(SqlCommand cmd, LopHocPhan hp, List<string> maLcn, string duoi)
     {
-        Chuoi(cmd, "@TenLop" + duoi, SqlDbType.NVarChar, 200, hp.TenLop);
+        cmd.ThemChuoi("@TenLop" + duoi, SqlDbType.NVarChar, 200, hp.TenLop);
         cmd.Parameters.Add("@SiSoToiDa" + duoi, SqlDbType.Int).Value = hp.SiSoToiDa;
-        Chuoi(cmd, "@TrangThai" + duoi, SqlDbType.NVarChar, 40, hp.TrangThai);
-        Chuoi(cmd, "@MaMH" + duoi, SqlDbType.VarChar, 10, hp.MaMH);
-        Chuoi(cmd, "@MaHK" + duoi, SqlDbType.VarChar, 10, hp.MaHK);
+        cmd.ThemChuoi("@TrangThai" + duoi, SqlDbType.NVarChar, 40, hp.TrangThai);
+        cmd.ThemChuoi("@MaMH" + duoi, SqlDbType.VarChar, 10, hp.MaMH);
+        cmd.ThemChuoi("@MaHK" + duoi, SqlDbType.VarChar, 10, hp.MaHK);
         cmd.Parameters.Add("@MaLcn" + duoi + "Json", SqlDbType.NVarChar, -1).Value = JsonSerializer.Serialize(maLcn);
     }
 
@@ -113,7 +104,7 @@ internal static class LopHocPhanDAL
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = Lenh(conn, cu == null ? "Them" : moi == null ? "Xoa" : "Sua", phien);
-        Chuoi(cmd, "@MaLHP", SqlDbType.VarChar, 15, (cu?.Lop ?? moi!).MaLHP);
+        cmd.ThemChuoi("@MaLHP", SqlDbType.VarChar, 15, (cu?.Lop ?? moi!).MaLHP);
         if (cu != null)
         {
             var maCu = new List<string>(cu.DaGhep.Count);

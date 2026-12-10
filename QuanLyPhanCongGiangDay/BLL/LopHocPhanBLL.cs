@@ -63,6 +63,8 @@ internal static class LopHocPhanBLL
                 throw new ArgumentException("Mã lớp chuyên ngành ghép không hợp lệ.");
             if (!daCo.Add(lcn.MaLCN))
                 throw new ArgumentException($"Không được ghép trùng lớp chuyên ngành {lcn.MaLCN}.");
+            if (!string.Equals(lcn.KhoaHoc.Trim(), daGhep[0].KhoaHoc.Trim(), StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("Các lớp chuyên ngành thuộc hai khóa khác nhau phải học ở hai lớp học phần riêng.");
             maLcn.Add(lcn.MaLCN);
             tong += lcn.SiSo;
         }

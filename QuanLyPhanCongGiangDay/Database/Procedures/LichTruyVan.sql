@@ -45,7 +45,7 @@ BEGIN
         LEFT JOIN Ghep AS g ON g.MaLHP = hp.MaLHP
         LEFT JOIN PcDuyet AS p ON p.MaLHP = hp.MaLHP
         WHERE @VaiTroND = N'Admin' OR bm.MaKhoa = @MaKhoaND
-        ORDER BY hk.NgayBatDau DESC, hp.MaLHP;
+        ORDER BY hk.NgayBatDau DESC, hp.MaLHP OPTION (RECOMPILE, MAXDOP 1, MAX_GRANT_PERCENT = 1);
         SELECT MaPhong, TenPhong, SucChua, ISNULL(Toa, N'') AS Toa
         FROM dbo.PHONGHOC ORDER BY MaPhong;
         SELECT pc.MaPC, pc.MaLHP, pc.MaGV, gv.HoTen + N' (' + pc.VaiTro + N' · ' + gv.TrangThai + N')' AS HienThi
@@ -56,7 +56,7 @@ BEGIN
         JOIN dbo.BOMON AS bm ON bm.MaBM = mh.MaBM
         WHERE pc.TrangThai = N'Đã duyệt'
           AND (@VaiTroND = N'Admin' OR bm.MaKhoa = @MaKhoaND)
-        ORDER BY pc.MaLHP, CASE WHEN pc.VaiTro = N'Giảng chính' THEN 0 ELSE 1 END, pc.MaGV;
+        ORDER BY pc.MaLHP, CASE WHEN pc.VaiTro = N'Giảng chính' THEN 0 ELSE 1 END, pc.MaGV OPTION (RECOMPILE, MAXDOP 1, MAX_GRANT_PERCENT = 1);
         COMMIT;
     END TRY
     BEGIN CATCH
@@ -102,7 +102,7 @@ BEGIN
           AND (@TuNgay IS NULL OR l.NgayHoc >= @TuNgay)
           AND (@DenNgay IS NULL OR l.NgayHoc <= @DenNgay)
           AND (@TuTim = N'' OR CHARINDEX(@TuTim, l.MaLHP) > 0 OR CHARINDEX(@TuTim, hp.TenLop) > 0
-               OR CHARINDEX(@TuTim, mh.TenMH) > 0 OR CHARINDEX(@TuTim, l.MaPhong) > 0 OR CHARINDEX(@TuTim, p.TenPhong) > 0);
+               OR CHARINDEX(@TuTim, mh.TenMH) > 0 OR CHARINDEX(@TuTim, l.MaPhong) > 0 OR CHARINDEX(@TuTim, p.TenPhong) > 0) OPTION (RECOMPILE, MAXDOP 1, MAX_GRANT_PERCENT = 1);
         SET @TrangCuoi = CASE WHEN @Tong = 0 THEN 1 ELSE (@Tong - 1) / @CoTrang + 1 END;
         IF @Trang > @TrangCuoi SET @Trang = @TrangCuoi;
         SELECT @Tong AS Tong, @Trang AS Trang;
@@ -150,7 +150,7 @@ BEGIN
             FROM dbo.LHP_LCN AS gl JOIN dbo.LOPCHUYENNGANH AS lcn ON lcn.MaLCN = gl.MaLCN
             WHERE gl.MaLHP = l.MaLHP
         ) AS g
-        ORDER BY tk.ThuTu;
+        ORDER BY tk.ThuTu OPTION (RECOMPILE, MAXDOP 1, MAX_GRANT_PERCENT = 1);
         COMMIT;
     END TRY
     BEGIN CATCH

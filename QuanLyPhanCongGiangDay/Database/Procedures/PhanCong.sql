@@ -168,6 +168,12 @@ BEGIN
             THROW 51001, N'Chủ nhiệm bộ môn chỉ được điều chỉnh phân công thuộc bộ môn mình.', 1;
         IF @TrangThaiLop <> N'Đang mở' THROW 51006, N'Chỉ điều chỉnh phân công cho lớp học phần đang mở.', 1;
 
+        -- Khóa GIAOVIEN trước PHANCONGGIANGDAY (đồng nhất thứ tự khóa LOPHOCPHAN -> GIAOVIEN -> PHANCONGGIANGDAY với sp_ThemLichGiangDay)
+        SELECT @TrangThaiGV = gv.TrangThai, @MaBMGV = gv.MaBM, @MaKhoaGV = bmGv.MaKhoa
+        FROM dbo.GIAOVIEN AS gv WITH (UPDLOCK, HOLDLOCK)
+        JOIN dbo.BOMON AS bmGv WITH (HOLDLOCK) ON bmGv.MaBM = gv.MaBM
+        WHERE gv.MaGV = @MaGV;
+
         IF NOT EXISTS (
             SELECT 1 FROM dbo.PHANCONGGIANGDAY WITH (UPDLOCK, HOLDLOCK)
             WHERE MaPC = @MaPC AND MaLHP = @MaLHP AND TrangThai IN (N'Chờ duyệt', N'Đã duyệt')
@@ -177,10 +183,6 @@ BEGIN
         IF @VaiTroND = N'Chủ nhiệm bộ môn' AND @TrangThaiCu <> N'Chờ duyệt'
             THROW 51001, N'Chủ nhiệm bộ môn chỉ được điều chỉnh đề xuất đang chờ duyệt.', 1;
 
-        SELECT @TrangThaiGV = gv.TrangThai, @MaBMGV = gv.MaBM, @MaKhoaGV = bmGv.MaKhoa
-        FROM dbo.GIAOVIEN AS gv WITH (UPDLOCK, HOLDLOCK)
-        JOIN dbo.BOMON AS bmGv WITH (HOLDLOCK) ON bmGv.MaBM = gv.MaBM
-        WHERE gv.MaGV = @MaGV;
         IF @TrangThaiGV IS NULL THROW 51006, N'Giáo viên không tồn tại.', 1;
         IF @VaiTroND = N'Trưởng khoa' AND (@MaKhoaND IS NULL OR @MaKhoaGV <> @MaKhoaND)
             THROW 51001, N'Trưởng khoa chỉ được phân công giáo viên thuộc khoa mình.', 1;

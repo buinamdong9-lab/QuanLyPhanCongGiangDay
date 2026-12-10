@@ -106,11 +106,10 @@ public partial class UcKhoa : UserControl
         CapNhatNut();
     }
 
-    private static string? TuyChon(string s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
     private async void Luu_Click(object? sender, EventArgs e)
     {
-        var khoa = new Khoa(txtMa.Text.Trim(), txtTen.Text.Trim(), TuyChon(txtDienThoai.Text), TuyChon(txtEmail.Text));
+        var khoa = new Khoa(txtMa.Text.Trim(), txtTen.Text.Trim(), UxDesktopHelper.ChuoiTuyChon(txtDienThoai.Text), UxDesktopHelper.ChuoiTuyChon(txtEmail.Text));
         bool laThem = _banGoc == null;
         await ThucHien(async () =>
         {

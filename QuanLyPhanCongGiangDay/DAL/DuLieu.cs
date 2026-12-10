@@ -1,5 +1,7 @@
+using System.Data;
 using System.Text.Json;
 using Microsoft.Data.SqlClient;
+using QuanLyPhanCongGiangDay.DTO;
 
 namespace QuanLyPhanCongGiangDay.DAL;
 
@@ -52,6 +54,18 @@ internal static class DuLieu
     }
 
     internal static SqlConnection TaoKetNoi() => new SqlConnection(LayChuoiKetNoi());
+
+    internal static SqlCommand TaoLenh(SqlConnection conn, string tenThuTuc, Phien phien)
+    {
+        var cmd = new SqlCommand(tenThuTuc, conn) { CommandType = CommandType.StoredProcedure };
+        cmd.ThemChuoi("@MaND", SqlDbType.VarChar, 10, phien.MaND);
+        return cmd;
+    }
+
+    internal static void ThemChuoi(this SqlCommand cmd, string ten, SqlDbType kieu, int dai, string? giaTri)
+    {
+        cmd.Parameters.Add(ten, kieu, dai).Value = (object?)giaTri ?? DBNull.Value;
+    }
 
     internal static void LamAmKetNoiNgam()
     {

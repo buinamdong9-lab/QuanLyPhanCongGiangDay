@@ -34,17 +34,17 @@ BEGIN
         IF @TrangThaiLop <> N'Đang mở'
             THROW 51006, N'Chỉ duyệt phân công cho lớp học phần đang mở.', 1;
 
+        DECLARE @TrangThaiGV nvarchar(20);
+        SELECT @TrangThaiGV = TrangThai FROM dbo.GIAOVIEN WITH (UPDLOCK, HOLDLOCK) WHERE MaGV = @MaGVCu;
+        IF @TrangThaiGV IS NULL OR @TrangThaiGV <> N'Đang giảng dạy'
+            THROW 51005, N'Giáo viên được đề xuất hiện không còn ở trạng thái Đang giảng dạy.', 1;
+
         IF NOT EXISTS (
             SELECT 1 FROM dbo.PHANCONGGIANGDAY WITH (UPDLOCK, HOLDLOCK)
             WHERE MaPC = @MaPC AND MaLHP = @MaLHP AND TrangThai = N'Chờ duyệt'
               AND NOT EXISTS (SELECT MaGV, VaiTro, SoTietPhanCong, NgayPhanCong, TrangThai
                               EXCEPT SELECT @MaGVCu, @VaiTroCu, @SoTietCu, @NgayCu, @TrangThaiCu))
             THROW 51003, N'Phân công đã được xử lý hoặc thay đổi ở phiên khác. Hãy tải lại.', 1;
-
-        DECLARE @TrangThaiGV nvarchar(20);
-        SELECT @TrangThaiGV = TrangThai FROM dbo.GIAOVIEN WITH (UPDLOCK, HOLDLOCK) WHERE MaGV = @MaGVCu;
-        IF @TrangThaiGV IS NULL OR @TrangThaiGV <> N'Đang giảng dạy'
-            THROW 51005, N'Giáo viên được đề xuất hiện không còn ở trạng thái Đang giảng dạy.', 1;
 
         IF EXISTS (SELECT 1 FROM dbo.PHANCONGGIANGDAY WITH (HOLDLOCK) WHERE MaLHP = @MaLHP AND MaGV = @MaGVCu AND TrangThai = N'Đã duyệt' AND MaPC <> @MaPC)
             THROW 51004, N'Giáo viên này đã có phân công đang duyệt khác trong lớp học phần.', 1;

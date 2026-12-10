@@ -15,8 +15,13 @@ public partial class UcThongKe : UserControl
     private long _trang = 1, _cuoi = 1;
     private bool _dangNapBoLoc, _daNapBoLoc;
 
-    public UcThongKe()
+    private readonly Func<Phien, string?, CancellationToken, Task<List<TongHopHocKy>>> _layTongHop;
+
+    public UcThongKe() : this(ThongKeBLL.LayTongHopHocKy) { }
+
+    internal UcThongKe(Func<Phien, string?, CancellationToken, Task<List<TongHopHocKy>>> layTongHop)
     {
+        _layTongHop = layTongHop;
         InitializeComponent();
         dgvBaoCao.AutoGenerateColumns = false;
         ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
@@ -58,7 +63,7 @@ public partial class UcThongKe : UserControl
         };
     }
 
-    private async Task DoiBaoCaoAsync(string loai)
+    internal async Task DoiBaoCaoAsync(string loai)
     {
         if (_loaiBaoCao == loai && dgvBaoCao.DataSource != null) return;
         bool canTaiLaiBieuDo = _loaiBaoCao is "TongHopHocKy" or "DoiChieuDinhMuc";
@@ -75,7 +80,7 @@ public partial class UcThongKe : UserControl
         await TaiTatCaAsync(false, canTaiLaiBieuDo);
     }
 
-    private async Task TaiTatCaAsync(bool napBoLoc, bool taiTongKe)
+    internal async Task TaiTatCaAsync(bool napBoLoc, bool taiTongKe)
     {
         if (_phien == null) return;
         _huy?.Cancel();
@@ -91,56 +96,64 @@ public partial class UcThongKe : UserControl
             string? bm = canBoLoc ? null : LayMa(cboLocBoMon);
             string? gv = canBoLoc ? null : LayMa(cboLocGiaoVien);
 
-            if (_loaiBaoCao == "TongHopHocKy")
+            switch (_loaiBaoCao)
             {
-                Task<DuLieuLocThongKe>? tLocTh = canBoLoc ? ThongKeBLL.ChonDuLieu(_phien, cts.Token) : null;
-                var tDs = ThongKeBLL.LayTongHopHocKy(_phien, hk, cts.Token);
-                if (tLocTh != null) await Task.WhenAll(tLocTh, tDs);
-                else await tDs;
-                if (IsDisposed || cts.IsCancellationRequested) return;
-                if (tLocTh != null) { NapBoLoc(tLocTh.Result); _daNapBoLoc = true; }
-                var ds = tDs.Result;
-                dgvBaoCao.DataSource = ds;
-                lblBao.Text = ds.Count == 0 ? "Không có học kỳ phù hợp." : "";
-                return;
-            }
-            if (_loaiBaoCao == "DoiChieuDinhMuc")
-            {
-                if (canBoLoc)
-                {
-                    var boLoc = await ThongKeBLL.ChonDuLieu(_phien, cts.Token);
-                    if (IsDisposed || cts.IsCancellationRequested) return;
-                    NapBoLoc(boLoc);
-                    _daNapBoLoc = true;
-                }
-                await NapDinhMucAsync(_phien, gv, hk, cts.Token);
-                return;
-            }
-
-            // Chạy đồng thời tất cả truy vấn độc lập (ChonDuLieu + ThongKeGioDay + BangBaoCao) trong 1 vòng mạng
-            Task<DuLieuLocThongKe>? tBoLoc = canBoLoc ? ThongKeBLL.ChonDuLieu(_phien, cts.Token) : null;
-            Task<ThongKeGioDayKq>? tTk = taiTongKe ? ThongKeBLL.LayThongKeGioDay(_phien, hk, khoa, bm, gv, cts.Token) : null;
-            Task tBang = NapBangBaoCaoAsync(hk, khoa, bm, gv, cts.Token);
-
-            var danhSachTask = new List<Task>(3) { tBang };
-            if (tBoLoc != null) danhSachTask.Add(tBoLoc);
-            if (tTk != null) danhSachTask.Add(tTk);
-            await Task.WhenAll(danhSachTask);
-
-            if (IsDisposed || cts.IsCancellationRequested) return;
-            if (tBoLoc != null)
-            {
-                NapBoLoc(tBoLoc.Result);
-                _daNapBoLoc = true;
-            }
-            if (tTk != null)
-            {
-                HienKpiVaBieuDo(tTk.Result);
+                case "TongHopHocKy":
+                    await TaiTongHopHocKyAsync(_phien, hk, canBoLoc, cts.Token);
+                    break;
+                case "DoiChieuDinhMuc":
+                    await TaiDoiChieuAsync(_phien, gv, hk, canBoLoc, cts.Token);
+                    break;
+                default:
+                    await TaiChiTietAsync(_phien, hk, khoa, bm, gv, canBoLoc, taiTongKe, cts.Token);
+                    break;
             }
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (ex is UnauthorizedAccessException or ArgumentException or InvalidOperationException) { if (!IsDisposed && !cts.IsCancellationRequested) lblBao.Text = ex.Message; }
         catch (Exception) { if (!IsDisposed && !cts.IsCancellationRequested) lblBao.Text = "Không thể kết nối hoặc tải báo cáo từ SQL Server. Hãy kiểm tra kết nối và thử lại."; }
+    }
+
+    private async Task TaiTongHopHocKyAsync(Phien phien, string? hk, bool canBoLoc, CancellationToken token)
+    {
+        var boLoc = NapBoLocNeuCanAsync(phien, canBoLoc, token);
+        var tongHop = _layTongHop(phien, hk, token);
+        await Task.WhenAll(boLoc, tongHop);
+        if (IsDisposed || token.IsCancellationRequested) return;
+        var danhSach = await tongHop;
+        dgvBaoCao.DataSource = danhSach;
+        lblBao.Text = danhSach.Count == 0 ? "Không có học kỳ phù hợp." : "";
+    }
+
+    private async Task TaiDoiChieuAsync(Phien phien, string? gv, string? hk, bool canBoLoc, CancellationToken token)
+    {
+        await NapBoLocNeuCanAsync(phien, canBoLoc, token);
+        if (IsDisposed || token.IsCancellationRequested) return;
+        await NapDinhMucAsync(phien, gv, hk, token);
+    }
+
+    private async Task NapBoLocNeuCanAsync(Phien phien, bool canBoLoc, CancellationToken token)
+    {
+        if (!canBoLoc) return;
+        var boLoc = await ThongKeBLL.ChonDuLieu(phien, token);
+        if (IsDisposed || token.IsCancellationRequested) return;
+        NapBoLoc(boLoc);
+        _daNapBoLoc = true;
+    }
+
+    private async Task TaiChiTietAsync(Phien phien, string? hk, string? khoa, string? bm, string? gv,
+        bool canBoLoc, bool taiTongKe, CancellationToken token)
+    {
+        var boLoc = NapBoLocNeuCanAsync(phien, canBoLoc, token);
+        var bang = NapBangBaoCaoAsync(hk, khoa, bm, gv, token);
+        if (!taiTongKe)
+        {
+            await Task.WhenAll(boLoc, bang);
+            return;
+        }
+        var tongKe = ThongKeBLL.LayThongKeGioDay(phien, hk, khoa, bm, gv, token);
+        await Task.WhenAll(boLoc, bang, tongKe);
+        if (!IsDisposed && !token.IsCancellationRequested) HienKpiVaBieuDo(await tongKe);
     }
 
     private async Task XuatHoacInAsync(bool xuatExcel)
@@ -176,26 +189,35 @@ public partial class UcThongKe : UserControl
     private async Task NapBangBaoCaoAsync(string? hk, string? khoa, string? bm, string? gv, CancellationToken token)
     {
         int co = int.Parse(cboCo.Text);
-        long tong = 0, trang = 1;
-        object ds = _loaiBaoCao switch
+        switch (_loaiBaoCao)
         {
-            "LopThieuTiet" => await DocTrang(ThongKeBLL.LayBaoCaoLopThieuTiet(_phien!, hk, khoa, bm, gv, _trang, co, token), t => { tong = t.Tong; trang = t.Trang; return t.DanhSach; }),
-            "SuDungPhong" => await DocTrang(ThongKeBLL.LayBaoCaoSuDungPhong(_phien!, hk, khoa, bm, gv, _trang, co, token), t => { tong = t.Tong; trang = t.Trang; return t.DanhSach; }),
-            "GiaoVienTheoMon" => await DocTrang(ThongKeBLL.LayBaoCaoGvTheoMon(_phien!, hk, khoa, bm, gv, _trang, co, token), t => { tong = t.Tong; trang = t.Trang; return t.DanhSach; }),
-            _ => await DocTrang(ThongKeBLL.LayBaoCaoKhoiLuongGv(_phien!, hk, khoa, bm, gv, _trang, co, token), t => { tong = t.Tong; trang = t.Trang; return t.DanhSach; })
-        };
+            case "LopThieuTiet":
+                HienTrang(await ThongKeBLL.LayBaoCaoLopThieuTiet(_phien!, hk, khoa, bm, gv, _trang, co, token), co, token);
+                break;
+            case "SuDungPhong":
+                HienTrang(await ThongKeBLL.LayBaoCaoSuDungPhong(_phien!, hk, khoa, bm, gv, _trang, co, token), co, token);
+                break;
+            case "GiaoVienTheoMon":
+                HienTrang(await ThongKeBLL.LayBaoCaoGvTheoMon(_phien!, hk, khoa, bm, gv, _trang, co, token), co, token);
+                break;
+            default:
+                HienTrang(await ThongKeBLL.LayBaoCaoKhoiLuongGv(_phien!, hk, khoa, bm, gv, _trang, co, token), co, token);
+                break;
+        }
+    }
+
+    private void HienTrang<T>(TrangBaoCao<T> ketQua, int co, CancellationToken token)
+    {
         if (IsDisposed || token.IsCancellationRequested) return;
-        _trang = trang;
+        long tong = ketQua.Tong;
+        _trang = ketQua.Trang;
         _cuoi = tong == 0 ? 1 : (tong - 1) / co + 1;
-        dgvBaoCao.DataSource = ds;
+        dgvBaoCao.DataSource = ketQua.DanhSach;
         lblTrang.Text = $"Trang {_trang}/{_cuoi} · {tong} bản ghi";
         CapNhatNutTrang();
         lblBao.ForeColor = tong == 0 ? MilitaryTheme.Secondary : MilitaryTheme.Primary;
         lblBao.Text = tong == 0 ? "Không có dữ liệu phù hợp với bộ lọc hiện tại." : "";
     }
-
-    private static async Task<object> DocTrang<T>(Task<TrangBaoCao<T>> task, Func<TrangBaoCao<T>, List<T>> lay)
-        => lay(await task);
 
     private void NapBoLoc(DuLieuLocThongKe dl)
     {

@@ -147,12 +147,11 @@ public partial class UcPhongHoc : UserControl
         CapNhatNut();
     }
 
-    private static string? TuyChon(string s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
     private async void Luu_Click(object? sender, EventArgs e)
     {
         var phong = new PhongHoc(txtMa.Text.Trim(), txtTen.Text.Trim(), (int)nudSucChua.Value,
-            TuyChon(txtToa.Text), TuyChon(cboLoaiPhong.Text));
+            UxDesktopHelper.ChuoiTuyChon(txtToa.Text), UxDesktopHelper.ChuoiTuyChon(cboLoaiPhong.Text));
         bool laThem = _banGoc == null;
         await ThucHien(async () =>
         {

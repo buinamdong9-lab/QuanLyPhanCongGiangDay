@@ -6,17 +6,8 @@ namespace QuanLyPhanCongGiangDay.DAL;
 
 internal static class MonHocDAL
 {
-    private static SqlCommand Lenh(SqlConnection conn, string ten, Phien phien)
-    {
-        var cmd = new SqlCommand("dbo.sp_MonHoc_" + ten, conn) { CommandType = CommandType.StoredProcedure };
-        Chuoi(cmd, "@MaND", SqlDbType.VarChar, 10, phien.MaND);
-        return cmd;
-    }
-
-    private static void Chuoi(SqlCommand cmd, string ten, SqlDbType kieu, int dai, string? giaTri)
-    {
-        cmd.Parameters.Add(ten, kieu, dai).Value = (object?)giaTri ?? DBNull.Value;
-    }
+    private static SqlCommand Lenh(SqlConnection conn, string ten, Phien phien) =>
+        DuLieu.TaoLenh(conn, "dbo.sp_MonHoc_" + ten, phien);
 
     private static MonHoc Doc(SqlDataReader doc) => new(doc.GetString(0), doc.GetString(1),
         doc.GetByte(2), doc.GetInt32(3), doc.GetInt32(4), doc.GetString(5), doc.GetString(6), doc.GetInt32(7));
@@ -25,8 +16,8 @@ internal static class MonHocDAL
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = Lenh(conn, "LayTrang", phien);
-        Chuoi(cmd, "@TuTim", SqlDbType.NVarChar, 100, tim);
-        Chuoi(cmd, "@LocBoMon", SqlDbType.VarChar, 20, locBoMon);
+        cmd.ThemChuoi("@TuTim", SqlDbType.NVarChar, 100, tim);
+        cmd.ThemChuoi("@LocBoMon", SqlDbType.VarChar, 20, locBoMon);
         cmd.Parameters.Add("@Trang", SqlDbType.BigInt).Value = trang;
         cmd.Parameters.Add("@CoTrang", SqlDbType.Int).Value = co;
         try
@@ -61,19 +52,19 @@ internal static class MonHocDAL
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = Lenh(conn, cu == null ? "Them" : moi == null ? "Xoa" : "Sua", phien);
-        Chuoi(cmd, "@MaMH", SqlDbType.VarChar, 10, (cu ?? moi!).MaMH);
+        cmd.ThemChuoi("@MaMH", SqlDbType.VarChar, 10, (cu ?? moi!).MaMH);
         if (cu != null)
         {
-            Chuoi(cmd, "@BoMonCu", SqlDbType.VarChar, 20, cu.MaBM);
-            Chuoi(cmd, "@TenCu", SqlDbType.NVarChar, 150, cu.TenMH);
+            cmd.ThemChuoi("@BoMonCu", SqlDbType.VarChar, 20, cu.MaBM);
+            cmd.ThemChuoi("@TenCu", SqlDbType.NVarChar, 150, cu.TenMH);
             cmd.Parameters.Add("@TinChiCu", SqlDbType.TinyInt).Value = cu.SoTinChi;
             cmd.Parameters.Add("@LTCu", SqlDbType.Int).Value = cu.SoTietLT;
             cmd.Parameters.Add("@THCu", SqlDbType.Int).Value = cu.SoTietTH;
         }
         if (moi != null)
         {
-            Chuoi(cmd, "@MaBM", SqlDbType.VarChar, 20, moi.MaBM);
-            Chuoi(cmd, "@TenMH", SqlDbType.NVarChar, 150, moi.TenMH);
+            cmd.ThemChuoi("@MaBM", SqlDbType.VarChar, 20, moi.MaBM);
+            cmd.ThemChuoi("@TenMH", SqlDbType.NVarChar, 150, moi.TenMH);
             cmd.Parameters.Add("@SoTinChi", SqlDbType.TinyInt).Value = moi.SoTinChi;
             cmd.Parameters.Add("@SoTietLT", SqlDbType.Int).Value = moi.SoTietLT;
             cmd.Parameters.Add("@SoTietTH", SqlDbType.Int).Value = moi.SoTietTH;

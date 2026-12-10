@@ -206,7 +206,6 @@ internal static class XuatMauTkbHocVien
     public static void HienLuoiTuan(
         DataGridView dgvTuan, Dictionary<(int, int), List<BuoiThoiKhoaBieu>> oTuan, DateTime dau, List<BuoiThoiKhoaBieu> ds)
     {
-        var oDulieu = new List<BuoiThoiKhoaBieu>?[12, 7];
         var laThiO = new bool[12, 7];
 
         foreach (var buoi in ds)
@@ -225,8 +224,6 @@ internal static class XuatMauTkbHocVien
                 if (!oTuan.TryGetValue(khoa, out var muc)) oTuan[khoa] = muc = [];
                 muc.Add(buoi);
 
-                oDulieu[r, c] ??= [];
-                oDulieu[r, c]!.Add(buoi);
                 if (laThi) laThiO[r, c] = true;
             }
         }
@@ -246,7 +243,7 @@ internal static class XuatMauTkbHocVien
             {
                 dong[0] = $"Tiết {r + 1}";
                 for (int c = 0; c < 7; c++)
-                    dong[c + 1] = TaoNhanO(oDulieu[r, c]);
+                    dong[c + 1] = TaoNhanO(oTuan.GetValueOrDefault((r, c + 1)));
 
                 int rowIdx = dgvTuan.Rows.Add(dong);
                 var row = dgvTuan.Rows[rowIdx];
@@ -254,8 +251,7 @@ internal static class XuatMauTkbHocVien
                 row.Cells[0].Style.ForeColor = Color.FromArgb(35, 61, 36);
                 for (int c = 0; c < 7; c++)
                 {
-                    var muc = oDulieu[r, c];
-                    if (muc == null || muc.Count == 0) continue;
+                    if (!oTuan.TryGetValue((r, c + 1), out var muc)) continue;
 
                     var cell = row.Cells[c + 1];
                     cell.ToolTipText = TaoChuThichO(muc);

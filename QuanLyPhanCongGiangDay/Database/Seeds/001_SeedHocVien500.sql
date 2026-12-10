@@ -501,7 +501,7 @@ BEGIN TRY
     FROM RawLhp AS r
     JOIN #AllMH AS mh ON mh.MhIdx = ((r.Seq - 1) % @TongMH) + 1
     CROSS APPLY (
-        SELECT TOP (1) l.MaLCN, l.SiSo
+        SELECT TOP (1) l.MaLCN, l.SiSo, l.KhoaHoc
         FROM dbo.LOPCHUYENNGANH AS l
         WHERE l.MaBM = mh.MaBM
         ORDER BY CASE WHEN r.Seq % 2 = 0 THEN l.MaLCN END ASC,
@@ -510,7 +510,7 @@ BEGIN TRY
     OUTER APPLY (
         SELECT TOP (1) l2.MaLCN, l2.SiSo
         FROM dbo.LOPCHUYENNGANH AS l2
-        WHERE l2.MaBM = mh.MaBM AND l2.MaLCN <> lcn1.MaLCN
+        WHERE l2.MaBM = mh.MaBM AND l2.KhoaHoc = lcn1.KhoaHoc AND l2.MaLCN <> lcn1.MaLCN
         ORDER BY l2.MaLCN
     ) AS lcn2;
 

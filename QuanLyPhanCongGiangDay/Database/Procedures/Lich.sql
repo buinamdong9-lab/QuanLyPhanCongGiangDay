@@ -35,10 +35,20 @@ BEGIN
         JOIN dbo.LOPCHUYENNGANH AS lcn WITH (UPDLOCK, HOLDLOCK) ON lcn.MaLCN = gl.MaLCN WHERE gl.MaLHP = @MaLHP;
         SET @SiSoApDung = CASE WHEN @SoLop > 0 THEN @TongGhep ELSE @SiSoToiDa END;
 
+        -- Đọc danh sách GV của lớp trước (không giữ RangeS-S trên PHANCONGGIANGDAY) rồi khóa GIAOVIEN (UPDLOCK, HOLDLOCK) trước khi kiểm tra PHANCONGGIANGDAY để triệt tiêu deadlock với sp_PhanCong_Duyet
+        DECLARE @DsGvLock TABLE (MaGV varchar(10) PRIMARY KEY);
+        INSERT INTO @DsGvLock (MaGV)
+        SELECT DISTINCT MaGV FROM dbo.PHANCONGGIANGDAY WHERE MaLHP = @MaLHP AND TrangThai = N'Đã duyệt';
+
+        DECLARE @KhoaGvCheck nvarchar(20);
+        SELECT @KhoaGvCheck = MAX(gv.TrangThai)
+        FROM dbo.GIAOVIEN AS gv WITH (UPDLOCK, HOLDLOCK)
+        JOIN @DsGvLock AS d ON d.MaGV = gv.MaGV;
+
         DECLARE @SoPC int = 0, @MaGVBuoi varchar(10) = NULL;
-        SELECT @SoPC = COUNT(*) FROM dbo.PHANCONGGIANGDAY AS pc WITH (HOLDLOCK)
-        JOIN dbo.GIAOVIEN AS gv WITH (UPDLOCK, HOLDLOCK) ON gv.MaGV = pc.MaGV
-        WHERE pc.MaLHP = @MaLHP AND pc.TrangThai = N'Đã duyệt';
+        SELECT @SoPC = COUNT(*)
+        FROM dbo.PHANCONGGIANGDAY WITH (HOLDLOCK)
+        WHERE MaLHP = @MaLHP AND TrangThai = N'Đã duyệt';
         IF @SoPC = 0 THROW 51006, N'Lớp học phần chưa có phân công giảng dạy đã duyệt nên chưa thể lập lịch.', 1;
         IF @MaPC IS NOT NULL
         BEGIN
@@ -150,13 +160,19 @@ BEGIN
         IF @Khoa2 <> @Khoa1
             EXEC sys.sp_getapplock @Resource = @Khoa2, @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 10000;
 
-        DECLARE @LockDummy int;
-        SELECT @LockDummy = COUNT(*) FROM dbo.LOPHOCPHAN WITH (UPDLOCK, HOLDLOCK) WHERE MaLHP IN (@MaLHP, @MaLHPCu);
-        SELECT @LockDummy = COUNT(*) FROM dbo.LOPCHUYENNGANH WITH (UPDLOCK, HOLDLOCK)
+        DECLARE @LockDummy int, @LockGvCheck nvarchar(20);
+        SELECT @LockDummy = COUNT(TrangThai) FROM dbo.LOPHOCPHAN WITH (UPDLOCK, HOLDLOCK) WHERE MaLHP IN (@MaLHP, @MaLHPCu);
+        SELECT @LockDummy = COUNT(SiSo) FROM dbo.LOPCHUYENNGANH WITH (UPDLOCK, HOLDLOCK)
         WHERE MaLCN IN (SELECT MaLCN FROM dbo.LHP_LCN WITH (HOLDLOCK) WHERE MaLHP IN (@MaLHP, @MaLHPCu));
-        SELECT @LockDummy = COUNT(*) FROM dbo.GIAOVIEN WITH (UPDLOCK, HOLDLOCK)
-        WHERE MaGV IN (SELECT MaGV FROM dbo.PHANCONGGIANGDAY WITH (HOLDLOCK) WHERE MaLHP IN (@MaLHP, @MaLHPCu) AND TrangThai = N'Đã duyệt');
-        SELECT @LockDummy = COUNT(*) FROM dbo.PHONGHOC WITH (UPDLOCK, HOLDLOCK) WHERE MaPhong IN (@MaPhong, @MaPhongCu);
+
+        DECLARE @DsGvSuaLock TABLE (MaGV varchar(10) PRIMARY KEY);
+        INSERT INTO @DsGvSuaLock (MaGV)
+        SELECT DISTINCT MaGV FROM dbo.PHANCONGGIANGDAY WHERE MaLHP IN (@MaLHP, @MaLHPCu) AND TrangThai = N'Đã duyệt';
+        SELECT @LockGvCheck = MAX(gv.TrangThai)
+        FROM dbo.GIAOVIEN AS gv WITH (UPDLOCK, HOLDLOCK)
+        JOIN @DsGvSuaLock AS d ON d.MaGV = gv.MaGV;
+
+        SELECT @LockDummy = COUNT(SucChua) FROM dbo.PHONGHOC WITH (UPDLOCK, HOLDLOCK) WHERE MaPhong IN (@MaPhong, @MaPhongCu);
 
         IF @VaiTroND = N'Trưởng khoa' AND (@MaKhoaND IS NULL
             OR NOT EXISTS (SELECT 1 FROM dbo.LOPHOCPHAN hp JOIN dbo.MONHOC mh ON mh.MaMH = hp.MaMH JOIN dbo.BOMON bm ON bm.MaBM = mh.MaBM WHERE hp.MaLHP = @MaLHPCu AND bm.MaKhoa = @MaKhoaND)

@@ -6,19 +6,16 @@ namespace QuanLyPhanCongGiangDay.DAL;
 
 internal static class NhatKyDAL
 {
-    private static void Chuoi(SqlCommand cmd, string ten, SqlDbType kieu, int dai, string? val) =>
-        cmd.Parameters.Add(ten, kieu, dai).Value = (object?)val ?? DBNull.Value;
-
     public static async Task GhiAsync(
         Phien phien, string hanhDong, string doiTuong, string? maDoiTuong, string? chiTiet)
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = new SqlCommand("dbo.sp_NhatKy_Ghi", conn) { CommandType = CommandType.StoredProcedure };
-        Chuoi(cmd, "@MaND", SqlDbType.VarChar, 10, phien.MaND);
-        Chuoi(cmd, "@HanhDong", SqlDbType.NVarChar, 60, hanhDong);
-        Chuoi(cmd, "@DoiTuong", SqlDbType.NVarChar, 60, doiTuong);
-        Chuoi(cmd, "@MaDoiTuong", SqlDbType.NVarChar, 40, maDoiTuong);
-        Chuoi(cmd, "@ChiTiet", SqlDbType.NVarChar, 400, chiTiet);
+        cmd.ThemChuoi("@MaND", SqlDbType.VarChar, 10, phien.MaND);
+        cmd.ThemChuoi("@HanhDong", SqlDbType.NVarChar, 60, hanhDong);
+        cmd.ThemChuoi("@DoiTuong", SqlDbType.NVarChar, 60, doiTuong);
+        cmd.ThemChuoi("@MaDoiTuong", SqlDbType.NVarChar, 40, maDoiTuong);
+        cmd.ThemChuoi("@ChiTiet", SqlDbType.NVarChar, 400, chiTiet);
         try
         {
             await conn.OpenAsync();
@@ -32,9 +29,9 @@ internal static class NhatKyDAL
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = new SqlCommand("dbo.sp_NhatKy_LayTrang", conn) { CommandType = CommandType.StoredProcedure };
-        Chuoi(cmd, "@MaND", SqlDbType.VarChar, 10, phien.MaND);
-        Chuoi(cmd, "@TuTim", SqlDbType.NVarChar, 100, tim);
-        Chuoi(cmd, "@LocDoiTuong", SqlDbType.NVarChar, 60, locDoiTuong);
+        cmd.ThemChuoi("@MaND", SqlDbType.VarChar, 10, phien.MaND);
+        cmd.ThemChuoi("@TuTim", SqlDbType.NVarChar, 100, tim);
+        cmd.ThemChuoi("@LocDoiTuong", SqlDbType.NVarChar, 60, locDoiTuong);
         cmd.Parameters.Add("@TuNgay", SqlDbType.Date).Value = (object?)tuNgay?.Date ?? DBNull.Value;
         cmd.Parameters.Add("@DenNgay", SqlDbType.Date).Value = (object?)denNgay?.Date ?? DBNull.Value;
         cmd.Parameters.Add("@Trang", SqlDbType.BigInt).Value = trang;

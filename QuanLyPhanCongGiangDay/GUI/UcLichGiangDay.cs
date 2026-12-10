@@ -35,7 +35,6 @@ public partial class UcLichGiangDay : UserControl
     }
 
     private LichGiangDay? BuoiChon => dgvDanhSach.CurrentRow?.DataBoundItem as LichGiangDay;
-    private static string? TuyChon(string s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
     private static void GanLoc<T>(ComboBox cbo, List<T> ds, ref string? giaTri)
     {
@@ -244,8 +243,8 @@ public partial class UcLichGiangDay : UserControl
     private async void Tim_Click(object? sender, EventArgs e)
     {
         _tim = txtTim.Text.Trim();
-        _locHk = TuyChon(cboLocHocKy.SelectedValue as string ?? "");
-        _locPhong = TuyChon(cboLocPhong.SelectedValue as string ?? "");
+        _locHk = UxDesktopHelper.ChuoiTuyChon(cboLocHocKy.SelectedValue as string ?? "");
+        _locPhong = UxDesktopHelper.ChuoiTuyChon(cboLocPhong.SelectedValue as string ?? "");
         _locTrangThai = cboLocTrangThai.SelectedIndex > 0 ? cboLocTrangThai.Text : null;
         await ThucHien(() => Tai(1));
     }

@@ -11,7 +11,7 @@ using Xunit;
 namespace QuanLyPhanCongGiangDay.Tests;
 
 [Collection("PerformanceSerial")]
-public sealed class ActionFeedbackAndWorkflowTests
+public sealed partial class ActionFeedbackAndWorkflowTests
 {
     private static readonly string[] ManHinhThaoTac =
     [
@@ -143,10 +143,30 @@ public sealed class ActionFeedbackAndWorkflowTests
     }
 
     [Fact]
+    public void LayPhienAdminBatBuoc_KhiChuoiKetNoiSqlLoi_PhaiNemLoiVaKhongDatAo()
+    {
+        string? chuoiCu = Environment.GetEnvironmentVariable("MTA_TMS_CONNECTION_STRING");
+        try
+        {
+            Environment.SetEnvironmentVariable(
+                "MTA_TMS_CONNECTION_STRING",
+                @"Server=.\KHONG_TON_TAI_SQL_TEST;Database=PhanCongGiangDay;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Connect Timeout=1;Pooling=False");
+
+            var ex = Assert.Throws<InvalidOperationException>(() => LayPhienAdminBatBuoc());
+            Assert.Contains("Không thể kết nối SQL Server", ex.Message, StringComparison.Ordinal);
+            Assert.NotNull(ex.InnerException);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("MTA_TMS_CONNECTION_STRING", chuoiCu);
+        }
+    }
+
+    [Fact]
+    [Trait("Category", "Integration")]
     public async Task PhanCongGiangDay_KhiLocChuaPhanCong_SauGiaoVanHienKetQuaOBuoc2VaThongBaoRoRang()
     {
-        Phien? admin = LayPhienAdminNeuCoSql();
-        if (admin == null) return;
+        Phien admin = LayPhienAdminBatBuoc();
 
         var (maMh, maHk, maGv, soTietYc) = LayNguonThaoTacChoTest();
         string maLhp = "T" + Guid.NewGuid().ToString("N")[..10].ToUpperInvariant();
@@ -235,10 +255,10 @@ public sealed class ActionFeedbackAndWorkflowTests
     }
 
     [Fact]
+    [Trait("Category", "Integration")]
     public async Task QuyTrinhPhanCong3Cap_CnbmDeXuat_TruongKhoaDuyetTuChoiDieuChinhHuy_ChinhXac()
     {
-        Phien? admin = LayPhienAdminNeuCoSql();
-        if (admin == null) return;
+        Phien admin = LayPhienAdminBatBuoc();
 
         var env = await TaoMoiTruong3CapCoLapAsync(admin);
         string maLhp = "T3" + env.Tag + "A";
@@ -302,10 +322,10 @@ public sealed class ActionFeedbackAndWorkflowTests
     }
 
     [Fact]
+    [Trait("Category", "Integration")]
     public async Task PhanCong_TrungGioKhiDuyetHoacGiaoVaoLopDaCoLichChung_PhaiBiChan()
     {
-        Phien? admin = LayPhienAdminNeuCoSql();
-        if (admin == null) return;
+        Phien admin = LayPhienAdminBatBuoc();
 
         var env = await TaoMoiTruong3CapCoLapAsync(admin);
         string maLhpA = "TC" + env.Tag + "A";
@@ -370,10 +390,149 @@ public sealed class ActionFeedbackAndWorkflowTests
     }
 
     [Fact]
+    [Trait("Category", "Integration")]
+    public async Task PhanCongVaLich_HaiPhienDongThoiDuyetVaXepLich_ChiMotPhienThanhCongVaKhongTrungGio()
+    {
+        Phien admin = LayPhienAdminBatBuoc();
+        var env = await TaoMoiTruong3CapCoLapAsync(admin);
+
+        try
+        {
+            // Kịch bản A (5 vòng đồng bộ trên cùng lớp):
+            // Phiên 1 (Trưởng khoa) duyệt GV2 vào LhpA ĐỒNG THỜI Phiên 2 (Admin) xếp lịch chung (MaPC=NULL, tiết 4-6) cho LhpA,
+            // trong khi GV2 đã dạy LhpB (tiết 5-7) cùng ngày. Cả hai tranh khóa LOPHOCPHAN -> GIAOVIEN: chỉ đúng 1 phiên được thành công.
+            for (int i = 0; i < 5; i++)
+            {
+                DateTime ngay = new DateTime(2029, 10, 1).AddDays(i);
+                string lhpA = $"CA{env.Tag}{i}A";
+                string lhpB = $"CA{env.Tag}{i}B";
+
+                await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(lhpA, $"Lớp đồng thời A{i}", 45, "Đang mở", env.MaMh, "", env.MaHk, "", 0, 0), []);
+                await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(lhpB, $"Lớp đồng thời B{i}", 45, "Đang mở", env.MaMh, "", env.MaHk, "", 0, 0), []);
+
+                await PhanCongBLL.Giao(admin, lhpA, env.MaGv1, "Giảng chính", 15, DateTime.Today);
+                var pcB = await PhanCongBLL.Giao(admin, lhpB, env.MaGv2, "Giảng chính", 15, DateTime.Today);
+                await LichBLL.Them(admin, lhpB, env.MaPhongB, ngay, 5, 7, "Bình thường", env.MaGv2, pcB.MaPC);
+
+                var kqDeXuat = await PhanCongBLL.Giao(env.Cnbm, lhpA, env.MaGv2, "Trợ giảng", 15, DateTime.Today);
+                var pcDeXuat = Assert.Single((await PhanCongBLL.LayTheoLop(env.TruongKhoa, lhpA))!.DanhSach, p => p.MaPC == kqDeXuat.MaPC);
+
+                var (loiDuyet, loiLich) = await ChayHaiPhienDongThoiAsync(
+                    () => PhanCongBLL.Duyet(env.TruongKhoa, pcDeXuat),
+                    async () => _ = await LichBLL.Them(admin, lhpA, env.MaPhongA, ngay, 4, 6, "Bình thường", null, null));
+
+                KiemTraKetQuaDongThoi($"Kịch bản A vòng {i + 1}", loiDuyet, loiLich);
+            }
+
+            // Kịch bản B (3 vòng đồng bộ khác lớp, cùng giáo viên GV2):
+            // LhpC đã có lịch chung tiết 4-6; LhpD đã duyệt GV2 nhưng chưa có lịch.
+            // Phiên 1 duyệt GV2 vào LhpC ĐỒNG THỜI Phiên 2 xếp lịch tiết 5-7 cho GV2 ở LhpD.
+            // Cả hai cùng khóa GIAOVIEN(GV2) bằng (UPDLOCK, HOLDLOCK): không deadlock và chỉ đúng 1 phiên thành công.
+            for (int i = 0; i < 3; i++)
+            {
+                DateTime ngay = new DateTime(2029, 11, 1).AddDays(i);
+                string lhpC = $"CB{env.Tag}{i}C";
+                string lhpD = $"CB{env.Tag}{i}D";
+
+                await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(lhpC, $"Lớp đồng thời C{i}", 45, "Đang mở", env.MaMh, "", env.MaHk, "", 0, 0), []);
+                await LopHocPhanBLL.Luu(admin, null, new LopHocPhan(lhpD, $"Lớp đồng thời D{i}", 45, "Đang mở", env.MaMh, "", env.MaHk, "", 0, 0), []);
+
+                await PhanCongBLL.Giao(admin, lhpC, env.MaGv1, "Giảng chính", 15, DateTime.Today);
+                await LichBLL.Them(admin, lhpC, env.MaPhongA, ngay, 4, 6, "Bình thường", null, null);
+                var pcD = await PhanCongBLL.Giao(admin, lhpD, env.MaGv2, "Giảng chính", 15, DateTime.Today);
+
+                var kqDeXuatC = await PhanCongBLL.Giao(env.Cnbm, lhpC, env.MaGv2, "Trợ giảng", 15, DateTime.Today);
+                var pcDeXuatC = Assert.Single((await PhanCongBLL.LayTheoLop(env.TruongKhoa, lhpC))!.DanhSach, p => p.MaPC == kqDeXuatC.MaPC);
+
+                var (loiDuyet, loiLich) = await ChayHaiPhienDongThoiAsync(
+                    () => PhanCongBLL.Duyet(env.TruongKhoa, pcDeXuatC),
+                    async () => _ = await LichBLL.Them(admin, lhpD, env.MaPhongB, ngay, 5, 7, "Bình thường", env.MaGv2, pcD.MaPC));
+
+                KiemTraKetQuaDongThoi($"Kịch bản B vòng {i + 1}", loiDuyet, loiLich);
+            }
+
+            // Kiểm chứng hậu điều kiện ngay trên dữ liệu đã commit trong SQL Server: 0 cặp buổi trùng giờ của GV2
+            using var conn = DuLieu.TaoKetNoi();
+            await conn.OpenAsync();
+            using var cmdCheck = new SqlCommand("""
+                SELECT COUNT(*)
+                FROM dbo.LICHGIANGDAY AS l1
+                JOIN dbo.LOPHOCPHAN AS hp1 ON hp1.MaLHP = l1.MaLHP
+                JOIN dbo.LICHGIANGDAY AS l2
+                  ON l2.MaLich > l1.MaLich
+                 AND l2.MaLHP <> l1.MaLHP
+                 AND l2.NgayHoc = l1.NgayHoc
+                 AND l2.TrangThai <> N'Nghỉ'
+                 AND l1.TietBatDau <= l2.TietKetThuc
+                 AND l2.TietBatDau <= l1.TietKetThuc
+                WHERE hp1.MaHK = @hk
+                  AND l1.TrangThai <> N'Nghỉ'
+                  AND EXISTS (
+                      SELECT 1 FROM dbo.PHANCONGGIANGDAY AS pc1
+                      WHERE pc1.MaGV = @gv AND pc1.TrangThai = N'Đã duyệt'
+                        AND ((l1.MaPC IS NOT NULL AND pc1.MaPC = l1.MaPC) OR (l1.MaPC IS NULL AND pc1.MaLHP = l1.MaLHP)))
+                  AND EXISTS (
+                      SELECT 1 FROM dbo.PHANCONGGIANGDAY AS pc2
+                      WHERE pc2.MaGV = @gv AND pc2.TrangThai = N'Đã duyệt'
+                        AND ((l2.MaPC IS NOT NULL AND pc2.MaPC = l2.MaPC) OR (l2.MaPC IS NULL AND pc2.MaLHP = l2.MaLHP)));
+                """, conn);
+            cmdCheck.Parameters.AddWithValue("@hk", env.MaHk);
+            cmdCheck.Parameters.AddWithValue("@gv", env.MaGv2);
+            int soCapTrung = Convert.ToInt32(await cmdCheck.ExecuteScalarAsync());
+            Assert.Equal(0, soCapTrung);
+        }
+        finally
+        {
+            DonDepMoiTruong3Cap(env);
+        }
+    }
+
+    private static async Task<(Exception? Loi1, Exception? Loi2)> ChayHaiPhienDongThoiAsync(
+        Func<Task> tacVu1, Func<Task> tacVu2)
+    {
+        using var sanSang = new CountdownEvent(2);
+        using var batDau = new ManualResetEventSlim(false);
+
+        Task<Exception?> t1 = Task.Run(async () =>
+        {
+            sanSang.Signal();
+            batDau.Wait();
+            try { await tacVu1(); return null; }
+            catch (Exception ex) { return ex; }
+        });
+
+        Task<Exception?> t2 = Task.Run(async () =>
+        {
+            sanSang.Signal();
+            batDau.Wait();
+            try { await tacVu2(); return null; }
+            catch (Exception ex) { return ex; }
+        });
+
+        Assert.True(sanSang.Wait(TimeSpan.FromSeconds(5)), "Hai luồng kiểm thử đồng thời không sẵn sàng kịp thời.");
+        batDau.Set();
+        Exception?[] kq = await Task.WhenAll(t1, t2);
+        return (kq[0], kq[1]);
+    }
+
+    private static void KiemTraKetQuaDongThoi(string nhan, Exception? loiDuyet, Exception? loiLich)
+    {
+        int soThanhCong = (loiDuyet == null ? 1 : 0) + (loiLich == null ? 1 : 0);
+        Assert.True(
+            soThanhCong == 1,
+            $"{nhan}: kỳ vọng đúng 1 phiên thành công và 1 phiên bị chặn trùng giờ, thực tế thành công={soThanhCong}. " +
+            $"LoiDuyet={loiDuyet?.GetType().Name}: {loiDuyet?.Message} | LoiLich={loiLich?.GetType().Name}: {loiLich?.Message}");
+
+        Exception loiChan = loiDuyet ?? loiLich!;
+        Assert.IsType<InvalidOperationException>(loiChan);
+        Assert.Contains("trùng", loiChan.Message, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    [Trait("Category", "Integration")]
     public async Task ThaoTacDanhMuc_KhoaBoMonMonHocGiaoVienLopHocPhanPhongHocKyLcn_ThemSuaXoaVaLocBoMon_ChinhXac()
     {
-        Phien? admin = LayPhienAdminNeuCoSql();
-        if (admin == null) return;
+        Phien admin = LayPhienAdminBatBuoc();
 
         string tag = Guid.NewGuid().ToString("N")[..5].ToUpperInvariant();
         string maKhoa = "TK" + tag;
@@ -466,10 +625,10 @@ public sealed class ActionFeedbackAndWorkflowTests
     }
 
     [Fact]
+    [Trait("Category", "Integration")]
     public async Task ThaoTacLichGiangDay_ThemSuaHuyVaChongTrungPhong_ChinhXac()
     {
-        Phien? admin = LayPhienAdminNeuCoSql();
-        if (admin == null) return;
+        Phien admin = LayPhienAdminBatBuoc();
 
         var env = await TaoMoiTruong3CapCoLapAsync(admin);
         DateTime ngayTrongHk = new(2029, 10, 20);
@@ -511,6 +670,59 @@ public sealed class ActionFeedbackAndWorkflowTests
         {
             DonDepMoiTruong3Cap(env);
         }
+    }
+
+    [Fact]
+    public void ThoiKhoaBieu_TaiLaiSauLoiKetNoi_NapDuBayBoLocVaLocDungPhong()
+    {
+        var admin = LayPhienAdminBatBuoc();
+        GuiTestPaths.RunOnStaThread(() =>
+        {
+            using var form = new Form();
+            using var uc = new UcThoiKhoaBieu();
+            form.Controls.Add(uc);
+            form.Show();
+            var ngay = (DateTimePicker)uc.Controls.Find("dtpNgay", true).Single();
+            ngay.Value = new DateTime(2026, 12, 3);
+            var cu = Environment.GetEnvironmentVariable("MTA_TMS_CONNECTION_STRING");
+            try
+            {
+                Environment.SetEnvironmentVariable("MTA_TMS_CONNECTION_STRING", "InvalidKeyword=1");
+                ChayTask(uc.MoAsync(admin));
+            }
+            finally { Environment.SetEnvironmentVariable("MTA_TMS_CONNECTION_STRING", cu); }
+            var phong = (ComboBox)uc.Controls.Find("cboLocPhong", true).Single();
+            Assert.Empty(phong.Items.Cast<object>());
+            var apDung = (Button)uc.Controls.Find("btnApDung", true).Single();
+            apDung.PerformClick();
+            ChoTaiLich(uc);
+            foreach (var ten in new[] { "cboLocHocKy", "cboLocKhoaHoc", "cboLocGiaoVien", "cboLocPhong",
+                "cboLocLhp", "cboLocLcn", "cboCaMau" })
+            {
+                var cbo = (ComboBox)uc.Controls.Find(ten, true).Single();
+                Assert.True(cbo.Items.Count > 0 && cbo.Text.Length > 0, ten);
+            }
+            phong.SelectedValue = "C301";
+            Assert.Equal("C301", phong.SelectedValue);
+            apDung.PerformClick();
+            ChoTaiLich(uc);
+            uc.XemDanhSach(true);
+            var bang = (DataGridView)uc.Controls.Find("dgvLich", true).Single();
+            var lich = Assert.IsType<List<BuoiThoiKhoaBieu>>(bang.DataSource);
+            Assert.NotEmpty(lich);
+            Assert.All(lich, b => Assert.Equal("C301", b.MaPhong));
+        });
+    }
+
+    private static void ChoTaiLich(UcThoiKhoaBieu uc)
+    {
+        var gio = System.Diagnostics.Stopwatch.StartNew();
+        while (uc.UseWaitCursor && gio.Elapsed < TimeSpan.FromSeconds(40))
+        {
+            Application.DoEvents();
+            Thread.Sleep(1);
+        }
+        Assert.False(uc.UseWaitCursor);
     }
 
     private static void ChayTask(Task task)
@@ -556,18 +768,19 @@ public sealed class ActionFeedbackAndWorkflowTests
         Phien TruongKhoa,
         Phien Cnbm);
 
-    private static Phien? LayPhienAdminNeuCoSql()
+    private static Phien LayPhienAdminBatBuoc()
     {
-        SqlConnection? conn = null;
+        SqlConnection conn = DuLieu.TaoKetNoi();
         try
         {
-            conn = DuLieu.TaoKetNoi();
             conn.Open();
         }
-        catch
+        catch (Exception ex)
         {
-            conn?.Dispose();
-            return null;
+            conn.Dispose();
+            throw new InvalidOperationException(
+                $"Không thể kết nối SQL Server để chạy kiểm thử tích hợp ({ex.Message}). Hãy bảo đảm SQL Server đang chạy và chuỗi kết nối hợp lệ.",
+                ex);
         }
 
         using (conn)

@@ -40,7 +40,7 @@ Luôn truyền `-E -C -f 65001 -b` để giữ mã hóa UTF-8 tiếng Việt và
   ```powershell
   dotnet run --project QuanLyPhanCongGiangDay\QuanLyPhanCongGiangDay.csproj -c Release
   ```
-- **Chạy toàn bộ bộ kiểm thử tự động (103 test):**
+- **Chạy toàn bộ bộ kiểm thử tự động (105 test):**
   ```powershell
   dotnet build QuanLyPhanCongGiangDay.Tests\QuanLyPhanCongGiangDay.Tests.csproj -c Release
   dotnet vstest QuanLyPhanCongGiangDay.Tests\bin\Release\net10.0-windows\QuanLyPhanCongGiangDay.Tests.dll

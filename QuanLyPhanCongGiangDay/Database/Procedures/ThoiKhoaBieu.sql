@@ -21,7 +21,7 @@ BEGIN
 
         SELECT @MaGV AS MaGvNguoiDung;
         SELECT MaHK, TenHK + N' (' + NamHoc + N')' AS TenHienThi, NgayBatDau, NgayKetThuc
-        FROM dbo.HOCKY ORDER BY NgayBatDau DESC, MaHK;
+        FROM dbo.HOCKY ORDER BY NgayBatDau DESC, MaHK OPTION (MAXDOP 1, MAX_GRANT_PERCENT = 1, RECOMPILE);
 
         SELECT gv.MaGV, gv.HoTen + N' (' + gv.MaGV + N')' AS HienThi
         FROM dbo.GIAOVIEN AS gv
@@ -30,10 +30,10 @@ BEGIN
            OR (@VaiTro = N'Trưởng khoa' AND @MaKhoa IS NOT NULL AND bm.MaKhoa = @MaKhoa)
            OR (@VaiTro = N'Chủ nhiệm bộ môn' AND @MaBM IS NOT NULL AND gv.MaBM = @MaBM)
            OR (@VaiTro = N'Giảng viên' AND @MaGV IS NOT NULL AND gv.MaGV = @MaGV)
-        ORDER BY gv.HoTen, gv.MaGV;
+        ORDER BY gv.HoTen, gv.MaGV OPTION (MAXDOP 1, MAX_GRANT_PERCENT = 1, RECOMPILE);
 
         SELECT MaPhong, MaPhong + N' · ' + TenPhong AS HienThi
-        FROM dbo.PHONGHOC ORDER BY MaPhong;
+        FROM dbo.PHONGHOC ORDER BY MaPhong OPTION (MAXDOP 1, MAX_GRANT_PERCENT = 1, RECOMPILE);
 
         SELECT hp.MaLHP, hp.MaLHP + N' · ' + hp.TenLop AS HienThi
         FROM dbo.LOPHOCPHAN AS hp
@@ -46,7 +46,7 @@ BEGIN
            OR (@VaiTro = N'Giảng viên' AND @MaGV IS NOT NULL AND EXISTS (
                SELECT 1 FROM dbo.PHANCONGGIANGDAY AS pc
                WHERE pc.MaLHP = hp.MaLHP AND pc.MaGV = @MaGV AND pc.TrangThai = N'Đã duyệt'))
-        ORDER BY hk.NgayBatDau DESC, hp.MaLHP;
+        ORDER BY hk.NgayBatDau DESC, hp.MaLHP OPTION (MAXDOP 1, MAX_GRANT_PERCENT = 1, RECOMPILE);
 
         SELECT lcn.MaLCN, lcn.MaLCN + N' · ' + lcn.TenLCN AS HienThi, lcn.KhoaHoc
         FROM dbo.LOPCHUYENNGANH AS lcn
@@ -58,7 +58,7 @@ BEGIN
                SELECT 1 FROM dbo.LHP_LCN AS gl
                JOIN dbo.PHANCONGGIANGDAY AS pc ON pc.MaLHP = gl.MaLHP
                WHERE gl.MaLCN = lcn.MaLCN AND pc.MaGV = @MaGV AND pc.TrangThai = N'Đã duyệt'))
-        ORDER BY lcn.KhoaHoc, lcn.MaLCN;
+        ORDER BY lcn.KhoaHoc, lcn.MaLCN OPTION (MAXDOP 1, MAX_GRANT_PERCENT = 1, RECOMPILE);
 
         SELECT DISTINCT lcn.KhoaHoc, N'Khóa ' + lcn.KhoaHoc AS HienThi
         FROM dbo.LOPCHUYENNGANH AS lcn
@@ -70,7 +70,7 @@ BEGIN
                SELECT 1 FROM dbo.LHP_LCN AS gl
                JOIN dbo.PHANCONGGIANGDAY AS pc ON pc.MaLHP = gl.MaLHP
                WHERE gl.MaLCN = lcn.MaLCN AND pc.MaGV = @MaGV AND pc.TrangThai = N'Đã duyệt'))
-        ORDER BY lcn.KhoaHoc;
+        ORDER BY lcn.KhoaHoc OPTION (MAXDOP 1, MAX_GRANT_PERCENT = 1, RECOMPILE);
         COMMIT;
     END TRY
     BEGIN CATCH
@@ -153,7 +153,8 @@ BEGIN
           AND (@LocKhoaHoc IS NULL OR EXISTS (
               SELECT 1 FROM dbo.LHP_LCN AS glk
               JOIN dbo.LOPCHUYENNGANH AS lcnk ON lcnk.MaLCN = glk.MaLCN
-              WHERE glk.MaLHP = l.MaLHP AND lcnk.KhoaHoc = @LocKhoaHoc));
+              WHERE glk.MaLHP = l.MaLHP AND lcnk.KhoaHoc = @LocKhoaHoc))
+        OPTION (MAXDOP 1, MAX_GRANT_PERCENT = 1, RECOMPILE);
 
         ;WITH LopTrongTuan AS (
             SELECT DISTINCT MaLHP FROM #BuoiTuan
@@ -178,7 +179,7 @@ BEGIN
         FROM #BuoiTuan AS b
         LEFT JOIN GvTheoLop AS gvl ON gvl.MaLHP = b.MaLHP
         LEFT JOIN LcnTheoLop AS lcn ON lcn.MaLHP = b.MaLHP
-        ORDER BY b.NgayHoc, b.TietBatDau, b.MaLich;
+        ORDER BY b.NgayHoc, b.TietBatDau, b.MaLich OPTION (MAXDOP 1, MAX_GRANT_PERCENT = 1, RECOMPILE);
         COMMIT;
     END TRY
     BEGIN CATCH

@@ -6,6 +6,8 @@ namespace QuanLyPhanCongGiangDay.GUI;
 
 internal static class UxDesktopHelper
 {
+    internal static string? ChuoiTuyChon(string s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
+
     private sealed class TrangThaiSapXep
     {
         public string? Cot;

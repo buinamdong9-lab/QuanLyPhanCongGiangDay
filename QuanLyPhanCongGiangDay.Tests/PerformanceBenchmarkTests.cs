@@ -23,6 +23,7 @@ public sealed class PerformanceBenchmarkTests
     public PerformanceBenchmarkTests(ITestOutputHelper output) => _output = output;
 
     [Fact]
+    [Trait("Category", "Integration")]
     public void MaHoaUtf8_TapTinSqlMaNguonVaStoredProcedure_KhongCoLoiFontMojibake()
     {
         var utf8Strict = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
@@ -46,11 +47,7 @@ public sealed class PerformanceBenchmarkTests
             Assert.True(content.IndexOfAny(KyTuMojibake) < 0, $"Tệp C# chứa ký tự lỗi font Mojibake: {Path.GetFileName(csPath)}");
         }
 
-        if (LayPhienAdminNeuCoSql() == null)
-        {
-            _output.WriteLine("SQL Server chưa sẵn sàng; bỏ qua bước quét sys.sql_modules.");
-            return;
-        }
+        _ = LayPhienAdminBatBuoc();
 
         using var conn = DuLieu.TaoKetNoi();
         conn.Open();
@@ -135,14 +132,10 @@ public sealed class PerformanceBenchmarkTests
     }
 
     [Fact]
+    [Trait("Category", "Integration")]
     public void TaiDuLieuThucTe_TatCaManHinhChinh_NhanhDuoiNguongChoPhep()
     {
-        Phien? admin = LayPhienAdminNeuCoSql();
-        if (admin == null)
-        {
-            _output.WriteLine("SQL Server chưa sẵn sàng; bỏ qua bài đo tốc độ dữ liệu trực tiếp.");
-            return;
-        }
+        Phien admin = LayPhienAdminBatBuoc();
 
         GuiTestPaths.RunOnStaThread(() =>
         {
@@ -244,28 +237,26 @@ public sealed class PerformanceBenchmarkTests
     }
 
     [Fact]
+    [Trait("Category", "Integration")]
     public async Task ChuNhiemBoMon_CoLopMoVaKhongDuocPhanCongTruongKhoa()
     {
-        Phien? admin = LayPhienAdminNeuCoSql();
-        if (admin == null) return;
+        Phien admin = LayPhienAdminBatBuoc();
+        Phien cnbm = LayPhienTheoTenDangNhapBatBuoc("cnbm.bmmh");
 
-        Phien? cnbm = LayPhienTheoTenDangNhapNeuCoSql("cnbm.bmmh");
-        Assert.NotNull(cnbm);
-
-        var trangLop = await PhanCongBLL.LayTrang(cnbm!, "", null, null, null, null, 1, 50);
+        var trangLop = await PhanCongBLL.LayTrang(cnbm, "", null, null, null, null, 1, 50);
         Assert.True(trangLop.Tong >= 4, $"Chủ nhiệm bộ môn cnbm.bmmh phải có ít nhất 4 lớp học phần đang mở, thực tế: {trangLop.Tong}.");
         var lopDau = trangLop.DanhSach[0];
 
-        var trangGv = await PhanCongBLL.LayGiaoVien(cnbm!, "", null, null, lopDau.MaHK, lopDau.MaBM, false, 1, 50);
+        var trangGv = await PhanCongBLL.LayGiaoVien(cnbm, "", null, null, lopDau.MaHK, lopDau.MaBM, false, 1, 50);
         Assert.True(trangGv.DanhSach.Count > 0, "Chủ nhiệm bộ môn phải thấy danh sách giảng viên thuộc phạm vi phân công.");
         Assert.DoesNotContain(trangGv.DanhSach, g => g.ChucVu is "Trưởng khoa" or "Admin");
         Assert.DoesNotContain(trangGv.DanhSach, g => string.Equals(g.MaGV, "GV206", StringComparison.OrdinalIgnoreCase));
 
-        var goiY = await GoiYDaoTaoBLL.LayGoiYGiaoVien(cnbm!, lopDau.MaLHP);
+        var goiY = await GoiYDaoTaoBLL.LayGoiYGiaoVien(cnbm, lopDau.MaLHP);
         Assert.DoesNotContain(goiY, g => string.Equals(g.MaGV, "GV206", StringComparison.OrdinalIgnoreCase));
 
         var ex = await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
-            PhanCongBLL.Giao(cnbm!, lopDau.MaLHP, "GV206", "Giảng chính", 15, DateTime.Today));
+            PhanCongBLL.Giao(cnbm, lopDau.MaLHP, "GV206", "Giảng chính", 15, DateTime.Today));
         Assert.Contains("Trưởng khoa", ex.Message, StringComparison.OrdinalIgnoreCase);
 
         var trangAdmin = await PhanCongBLL.LayTrang(admin, "", null, null, null, null, 1, 50);
@@ -279,15 +270,13 @@ public sealed class PerformanceBenchmarkTests
     }
 
     [Fact]
+    [Trait("Category", "Integration")]
     public async Task TruongKhoa_CoQuyenMoRongTrongPhamViKhoa_VaBiChanKhoaKhac()
     {
-        Phien? admin = LayPhienAdminNeuCoSql();
-        if (admin == null) return;
+        _ = LayPhienAdminBatBuoc();
+        Phien tk = LayPhienTheoVaiTroBatBuoc("Trưởng khoa");
 
-        Phien? tk = LayPhienTheoVaiTroNeuCoSql("Trưởng khoa");
-        Assert.NotNull(tk);
-
-        var dsKhoaTk = await BoMonBLL.ChonKhoa(tk!);
+        var dsKhoaTk = await BoMonBLL.ChonKhoa(tk);
         Assert.Single(dsKhoaTk);
         string maKhoaTk = dsKhoaTk[0].MaKhoa;
 
@@ -359,64 +348,59 @@ public sealed class PerformanceBenchmarkTests
         }
     }
 
-    private static Phien? LayPhienAdminNeuCoSql()
+    private static Phien LayPhienAdminBatBuoc()
     {
+        SqlConnection conn1 = DuLieu.TaoKetNoi();
+        SqlConnection conn2 = DuLieu.TaoKetNoi();
         try
         {
             // Mô phỏng đúng luồng thực tế Program.Main() làm ấm sẵn 2 kết nối trong pool khi mở màn hình Đăng nhập
-            using var conn1 = DuLieu.TaoKetNoi();
-            using var conn2 = DuLieu.TaoKetNoi();
             conn1.Open();
             conn2.Open();
-            using var cmd = new SqlCommand(
-                "SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE VaiTro = N'Admin' AND TrangThai = N'Hoạt động';", conn1);
-            using var r = cmd.ExecuteReader();
-            if (!r.Read()) return null;
-            return new Phien(r.GetString(0), r.GetString(1), r.GetString(2));
         }
-        catch
+        catch (Exception ex)
         {
-            return null;
+            conn1.Dispose();
+            conn2.Dispose();
+            throw new InvalidOperationException(
+                $"Không thể kết nối SQL Server để chạy kiểm thử tích hợp/hiệu năng ({ex.Message}). Hãy bảo đảm SQL Server đang chạy và chuỗi kết nối hợp lệ.",
+                ex);
+        }
+
+        using (conn1)
+        using (conn2)
+        using (var cmd = new SqlCommand(
+            "SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE VaiTro = N'Admin' AND TrangThai = N'Hoạt động';", conn1))
+        using (var r = cmd.ExecuteReader())
+        {
+            Assert.True(r.Read(), "SQL Server đang kết nối nhưng không có tài khoản Admin hoạt động trong dbo.NGUOIDUNG.");
+            return new Phien(r.GetString(0), r.GetString(1), r.GetString(2));
         }
     }
 
-    private static Phien? LayPhienTheoTenDangNhapNeuCoSql(string tenDangNhap)
+    private static Phien LayPhienTheoTenDangNhapBatBuoc(string tenDangNhap)
     {
-        try
-        {
-            using var conn = DuLieu.TaoKetNoi();
-            conn.Open();
-            using var cmd = new SqlCommand(
-                "SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE TenDangNhap = @u AND TrangThai = N'Hoạt động';",
-                conn);
-            cmd.Parameters.AddWithValue("@u", tenDangNhap);
-            using var r = cmd.ExecuteReader();
-            if (!r.Read()) return null;
-            return new Phien(r.GetString(0), r.GetString(1), r.GetString(2));
-        }
-        catch
-        {
-            return null;
-        }
+        using var conn = DuLieu.TaoKetNoi();
+        conn.Open();
+        using var cmd = new SqlCommand(
+            "SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE TenDangNhap = @u AND TrangThai = N'Hoạt động';",
+            conn);
+        cmd.Parameters.AddWithValue("@u", tenDangNhap);
+        using var r = cmd.ExecuteReader();
+        Assert.True(r.Read(), $"Không tìm thấy tài khoản hoạt động '{tenDangNhap}' trong dbo.NGUOIDUNG.");
+        return new Phien(r.GetString(0), r.GetString(1), r.GetString(2));
     }
 
-    private static Phien? LayPhienTheoVaiTroNeuCoSql(string vaiTro)
+    private static Phien LayPhienTheoVaiTroBatBuoc(string vaiTro)
     {
-        try
-        {
-            using var conn = DuLieu.TaoKetNoi();
-            conn.Open();
-            using var cmd = new SqlCommand(
-                "SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE VaiTro = @vt AND TrangThai = N'Hoạt động' AND MaGV IS NOT NULL ORDER BY MaND;",
-                conn);
-            cmd.Parameters.AddWithValue("@vt", vaiTro);
-            using var r = cmd.ExecuteReader();
-            if (!r.Read()) return null;
-            return new Phien(r.GetString(0), r.GetString(1), r.GetString(2));
-        }
-        catch
-        {
-            return null;
-        }
+        using var conn = DuLieu.TaoKetNoi();
+        conn.Open();
+        using var cmd = new SqlCommand(
+            "SELECT TOP 1 MaND, TenDangNhap, VaiTro FROM dbo.NGUOIDUNG WHERE VaiTro = @vt AND TrangThai = N'Hoạt động' AND MaGV IS NOT NULL ORDER BY MaND;",
+            conn);
+        cmd.Parameters.AddWithValue("@vt", vaiTro);
+        using var r = cmd.ExecuteReader();
+        Assert.True(r.Read(), $"Không tìm thấy tài khoản vai trò '{vaiTro}' đang hoạt động có gắn MaGV trong dbo.NGUOIDUNG.");
+        return new Phien(r.GetString(0), r.GetString(1), r.GetString(2));
     }
 }

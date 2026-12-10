@@ -131,7 +131,6 @@ public partial class UcLopChuyenNganh : UserControl
         CapNhatNut();
     }
 
-    private static string? TuyChon(string s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
     private async void Luu_Click(object? sender, EventArgs e)
     {
@@ -170,7 +169,7 @@ public partial class UcLopChuyenNganh : UserControl
     private async void Tim_Click(object? sender, EventArgs e)
     {
         _loc = txtTim.Text.Trim();
-        _locBoMon = TuyChon(cboLocBoMon.SelectedValue as string ?? "");
+        _locBoMon = UxDesktopHelper.ChuoiTuyChon(cboLocBoMon.SelectedValue as string ?? "");
         await ThucHien(() => Tai(1));
     }
 

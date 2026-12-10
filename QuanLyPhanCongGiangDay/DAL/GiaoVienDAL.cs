@@ -6,17 +6,8 @@ namespace QuanLyPhanCongGiangDay.DAL;
 
 internal static class GiaoVienDAL
 {
-    private static SqlCommand Lenh(SqlConnection conn, string ten, Phien phien)
-    {
-        var cmd = new SqlCommand("dbo.sp_GiaoVien_" + ten, conn) { CommandType = CommandType.StoredProcedure };
-        Chuoi(cmd, "@MaND", SqlDbType.VarChar, 10, phien.MaND);
-        return cmd;
-    }
-
-    private static void Chuoi(SqlCommand cmd, string ten, SqlDbType kieu, int dai, string? giaTri)
-    {
-        cmd.Parameters.Add(ten, kieu, dai).Value = (object?)giaTri ?? DBNull.Value;
-    }
+    private static SqlCommand Lenh(SqlConnection conn, string ten, Phien phien) =>
+        DuLieu.TaoLenh(conn, "dbo.sp_GiaoVien_" + ten, phien);
 
     private static GiaoVien Doc(SqlDataReader doc) => new(doc.GetString(0), doc.GetString(1),
         doc.GetDateTime(2), doc.IsDBNull(3) ? null : doc.GetString(3), doc.IsDBNull(4) ? null : doc.GetString(4),
@@ -27,12 +18,12 @@ internal static class GiaoVienDAL
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = Lenh(conn, "LayTrang", phien);
-        Chuoi(cmd, "@TuTim", SqlDbType.NVarChar, 100, tim);
-        Chuoi(cmd, "@LocBoMon", SqlDbType.VarChar, 20, locBoMon);
-        Chuoi(cmd, "@LocTrangThai", SqlDbType.NVarChar, 20, trangThai);
+        cmd.ThemChuoi("@TuTim", SqlDbType.NVarChar, 100, tim);
+        cmd.ThemChuoi("@LocBoMon", SqlDbType.VarChar, 20, locBoMon);
+        cmd.ThemChuoi("@LocTrangThai", SqlDbType.NVarChar, 20, trangThai);
         cmd.Parameters.Add("@Trang", SqlDbType.BigInt).Value = trang;
         cmd.Parameters.Add("@CoTrang", SqlDbType.Int).Value = co;
-        Chuoi(cmd, "@LocVaiTro", SqlDbType.NVarChar, 30, locVaiTro);
+        cmd.ThemChuoi("@LocVaiTro", SqlDbType.NVarChar, 30, locVaiTro);
         try
         {
             await conn.OpenAsync();
@@ -48,22 +39,22 @@ internal static class GiaoVienDAL
 
     private static void ThemThongTin(SqlCommand cmd, GiaoVien gv, string duoi)
     {
-        Chuoi(cmd, "@HoTen" + duoi, SqlDbType.NVarChar, 100, gv.HoTen);
+        cmd.ThemChuoi("@HoTen" + duoi, SqlDbType.NVarChar, 100, gv.HoTen);
         cmd.Parameters.Add("@NgaySinh" + duoi, SqlDbType.Date).Value = gv.NgaySinh;
-        Chuoi(cmd, "@GioiTinh" + duoi, SqlDbType.NVarChar, 3, gv.GioiTinh);
-        Chuoi(cmd, "@HocVi" + duoi, SqlDbType.NVarChar, 30, gv.HocVi);
-        Chuoi(cmd, "@Email" + duoi, SqlDbType.VarChar, 100, gv.Email);
-        Chuoi(cmd, "@SDT" + duoi, SqlDbType.VarChar, 15, gv.SDT);
-        Chuoi(cmd, "@TrangThai" + duoi, SqlDbType.NVarChar, 20, gv.TrangThai);
+        cmd.ThemChuoi("@GioiTinh" + duoi, SqlDbType.NVarChar, 3, gv.GioiTinh);
+        cmd.ThemChuoi("@HocVi" + duoi, SqlDbType.NVarChar, 30, gv.HocVi);
+        cmd.ThemChuoi("@Email" + duoi, SqlDbType.VarChar, 100, gv.Email);
+        cmd.ThemChuoi("@SDT" + duoi, SqlDbType.VarChar, 15, gv.SDT);
+        cmd.ThemChuoi("@TrangThai" + duoi, SqlDbType.NVarChar, 20, gv.TrangThai);
         cmd.Parameters.Add("@DinhMucTiet" + duoi, SqlDbType.Int).Value = gv.DinhMucTiet;
-        Chuoi(cmd, "@MaBM" + duoi, SqlDbType.VarChar, 20, gv.MaBM);
+        cmd.ThemChuoi("@MaBM" + duoi, SqlDbType.VarChar, 20, gv.MaBM);
     }
 
     public static async Task Ghi(Phien phien, GiaoVien? cu, GiaoVien? moi)
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = Lenh(conn, cu == null ? "Them" : moi == null ? "Xoa" : "Sua", phien);
-        Chuoi(cmd, "@MaGV", SqlDbType.VarChar, 10, (cu ?? moi!).MaGV);
+        cmd.ThemChuoi("@MaGV", SqlDbType.VarChar, 10, (cu ?? moi!).MaGV);
         if (cu != null) ThemThongTin(cmd, cu, "Cu");
         if (moi != null) ThemThongTin(cmd, moi, "");
         try

@@ -145,7 +145,6 @@ public partial class UcGiaoVien : UserControl
         CapNhatNut();
     }
 
-    private static string? TuyChon(string s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
     private async void Luu_Click(object? sender, EventArgs e)
     {
@@ -157,7 +156,7 @@ public partial class UcGiaoVien : UserControl
             return;
         }
         var giaoVien = new GiaoVien(txtMa.Text.Trim(), txtTen.Text.Trim(), ngaySinh,
-            TuyChon(cboGioiTinh.Text), TuyChon(txtHocVi.Text), txtEmail.Text.Trim(), TuyChon(txtSDT.Text),
+            UxDesktopHelper.ChuoiTuyChon(cboGioiTinh.Text), UxDesktopHelper.ChuoiTuyChon(txtHocVi.Text), txtEmail.Text.Trim(), UxDesktopHelper.ChuoiTuyChon(txtSDT.Text),
             cboTrangThai.Text, (int)nudDinhMuc.Value, cboBoMon.SelectedValue as string ?? "", cboBoMon.Text);
         bool laThem = _banGoc == null;
         await ThucHien(async () =>
@@ -196,7 +195,7 @@ public partial class UcGiaoVien : UserControl
         _loc = txtTim.Text.Trim();
         _locVaiTro = cboLocVaiTro.SelectedIndex > 0 ? cboLocVaiTro.Text : null;
         _locTrangThai = cboLocTrangThai.SelectedIndex > 0 ? cboLocTrangThai.Text : null;
-        _locBoMon = TuyChon(cboLocBoMon.SelectedValue as string ?? "");
+        _locBoMon = UxDesktopHelper.ChuoiTuyChon(cboLocBoMon.SelectedValue as string ?? "");
         await ThucHien(() => Tai(1));
     }
 
@@ -205,7 +204,7 @@ public partial class UcGiaoVien : UserControl
         _loc = txtTim.Text.Trim();
         _locVaiTro = cboLocVaiTro.SelectedIndex > 0 ? cboLocVaiTro.Text : null;
         _locTrangThai = cboLocTrangThai.SelectedIndex > 0 ? cboLocTrangThai.Text : null;
-        _locBoMon = TuyChon(cboLocBoMon.SelectedValue as string ?? "");
+        _locBoMon = UxDesktopHelper.ChuoiTuyChon(cboLocBoMon.SelectedValue as string ?? "");
         await ThucHien(() => Tai(1));
     }
 

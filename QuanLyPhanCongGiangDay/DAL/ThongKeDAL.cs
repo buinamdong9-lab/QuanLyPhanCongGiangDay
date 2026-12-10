@@ -21,9 +21,9 @@ internal static class ThongKeDAL
     internal static async Task<DoiChieuDinhMuc?> LayDoiChieuDinhMuc(Phien phien, string gv, string hk, CancellationToken huy)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_ThongKe_DoiChieuDinhMucGV", phien);
-        Chuoi(cmd, "@MaGV", SqlDbType.VarChar, 10, gv);
-        Chuoi(cmd, "@MaHK", SqlDbType.VarChar, 10, hk);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_ThongKe_DoiChieuDinhMucGV", phien);
+        cmd.ThemChuoi("@MaGV", SqlDbType.VarChar, 10, gv);
+        cmd.ThemChuoi("@MaHK", SqlDbType.VarChar, 10, hk);
         return await DocSqlAsync(conn, cmd, async (r, ct) => !await r.ReadAsync(ct) ? null
             : new DoiChieuDinhMuc(r.GetString(0), r.GetString(1), r.GetString(2), r.GetInt32(3),
                 r.GetInt32(4), r.GetInt32(5), r.GetInt32(6), r.GetInt32(7), r.GetInt32(8)), huy);
@@ -32,8 +32,8 @@ internal static class ThongKeDAL
     internal static async Task<List<TongHopHocKy>> LayTongHopHocKy(Phien phien, string? maHK, CancellationToken huy)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_BaoCao_TongHopHocKy", phien);
-        Chuoi(cmd, "@MaHK", SqlDbType.VarChar, 10, maHK);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_BaoCao_TongHopHocKy", phien);
+        cmd.ThemChuoi("@MaHK", SqlDbType.VarChar, 10, maHK);
         return await DocSqlAsync(conn, cmd, async (doc, ct) =>
         {
             var danhSach = new List<TongHopHocKy>();
@@ -44,32 +44,20 @@ internal static class ThongKeDAL
         }, huy);
     }
 
-    private static SqlCommand Lenh(SqlConnection conn, string proc, Phien phien)
-    {
-        var cmd = new SqlCommand("dbo." + proc, conn) { CommandType = CommandType.StoredProcedure };
-        Chuoi(cmd, "@MaND", SqlDbType.VarChar, 10, phien.MaND);
-        return cmd;
-    }
-
-    private static void Chuoi(SqlCommand cmd, string ten, SqlDbType kieu, int dai, string? giaTri)
-    {
-        cmd.Parameters.Add(ten, kieu, dai).Value = (object?)giaTri ?? DBNull.Value;
-    }
-
     private static void ThemBoLoc(SqlCommand cmd, string? locHk, string? locKhoa, string? locBm, string? locGv)
     {
-        Chuoi(cmd, "@LocHK", SqlDbType.VarChar, 10, locHk);
-        Chuoi(cmd, "@LocKhoa", SqlDbType.VarChar, 10, locKhoa);
-        Chuoi(cmd, "@LocBM", SqlDbType.VarChar, 20, locBm);
-        Chuoi(cmd, "@LocGV", SqlDbType.VarChar, 10, locGv);
+        cmd.ThemChuoi("@LocHK", SqlDbType.VarChar, 10, locHk);
+        cmd.ThemChuoi("@LocKhoa", SqlDbType.VarChar, 10, locKhoa);
+        cmd.ThemChuoi("@LocBM", SqlDbType.VarChar, 20, locBm);
+        cmd.ThemChuoi("@LocGV", SqlDbType.VarChar, 10, locGv);
     }
 
     public static async Task<DuLieuDashboard> LayDashboard(
         Phien phien, string? locHk, CancellationToken huy = default)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_Dashboard_TongQuan", phien);
-        Chuoi(cmd, "@LocHK", SqlDbType.VarChar, 10, locHk);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_Dashboard_TongQuan", phien);
+        cmd.ThemChuoi("@LocHK", SqlDbType.VarChar, 10, locHk);
         return await DocSqlAsync(conn, cmd, async (doc, ct) =>
         {
             var kpi = await doc.ReadAsync(ct)
@@ -103,7 +91,7 @@ internal static class ThongKeDAL
         Phien phien, string? locHk, string? locKhoa, string? locBm, string? locGv, CancellationToken huy = default)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_ThongKeGioDay", phien);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_ThongKeGioDay", phien);
         ThemBoLoc(cmd, locHk, locKhoa, locBm, locGv);
         return await DocSqlAsync(conn, cmd, async (doc, ct) =>
         {
@@ -127,7 +115,7 @@ internal static class ThongKeDAL
     public static async Task<DuLieuLocThongKe> ChonDuLieu(Phien phien, CancellationToken huy = default)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_ThongKe_ChonDuLieu", phien);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_ThongKe_ChonDuLieu", phien);
         return await DocSqlAsync(conn, cmd, async (doc, ct) =>
         {
             var hk = new List<LuaChonHocKy>();
@@ -150,8 +138,8 @@ internal static class ThongKeDAL
         long trang, int co, Func<SqlDataReader, T> docDong, CancellationToken huy)
     {
         using var conn = DuLieu.TaoKetNoi();
-        using var cmd = Lenh(conn, "sp_ThongKe_LayTrang", phien);
-        Chuoi(cmd, "@LoaiBaoCao", SqlDbType.VarChar, 30, loaiBaoCao);
+        using var cmd = DuLieu.TaoLenh(conn, "dbo.sp_ThongKe_LayTrang", phien);
+        cmd.ThemChuoi("@LoaiBaoCao", SqlDbType.VarChar, 30, loaiBaoCao);
         ThemBoLoc(cmd, locHk, locKhoa, locBm, locGv);
         cmd.Parameters.Add("@Trang", SqlDbType.BigInt).Value = trang;
         cmd.Parameters.Add("@CoTrang", SqlDbType.Int).Value = co;

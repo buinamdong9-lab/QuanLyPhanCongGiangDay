@@ -140,11 +140,10 @@ public partial class UcBoMon : UserControl
         CapNhatNut();
     }
 
-    private static string? TuyChon(string s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
     private async void Luu_Click(object? sender, EventArgs e)
     {
-        var boMon = new BoMon(txtMa.Text.Trim(), txtTen.Text.Trim(), TuyChon(txtDienThoai.Text), TuyChon(txtEmail.Text),
+        var boMon = new BoMon(txtMa.Text.Trim(), txtTen.Text.Trim(), UxDesktopHelper.ChuoiTuyChon(txtDienThoai.Text), UxDesktopHelper.ChuoiTuyChon(txtEmail.Text),
             cboKhoa.SelectedValue as string ?? "", cboKhoa.Text);
         bool laThem = _banGoc == null;
         await ThucHien(async () =>
@@ -179,7 +178,7 @@ public partial class UcBoMon : UserControl
     private async void Tim_Click(object? sender, EventArgs e)
     {
         _loc = txtTim.Text.Trim();
-        _locKhoa = TuyChon(cboLocKhoa.SelectedValue as string ?? "");
+        _locKhoa = UxDesktopHelper.ChuoiTuyChon(cboLocKhoa.SelectedValue as string ?? "");
         await ThucHien(() => Tai(1));
     }
 

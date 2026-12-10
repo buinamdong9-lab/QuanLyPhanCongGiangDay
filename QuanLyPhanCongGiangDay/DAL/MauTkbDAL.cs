@@ -6,23 +6,18 @@ namespace QuanLyPhanCongGiangDay.DAL;
 
 internal static class MauTkbDAL
 {
-    private static void ThemChuoi(SqlCommand cmd, string ten, SqlDbType kieu, int dai, string? giaTri)
-    {
-        cmd.Parameters.Add(ten, kieu, dai).Value = (object?)giaTri ?? DBNull.Value;
-    }
-
     public static async Task<DuLieuMauTkbHocVien> LayDuLieuAsync(
         Phien phien, string maHk, string? locLcn, string? locGv, string? locPhong, string? locLhp, string? locKhoaHoc, CancellationToken huy)
     {
         using var conn = DuLieu.TaoKetNoi();
         using var cmd = new SqlCommand("dbo.sp_ThoiKhoaBieu_MauHocVien", conn) { CommandType = CommandType.StoredProcedure };
-        ThemChuoi(cmd, "@MaND", SqlDbType.VarChar, 10, phien.MaND);
-        ThemChuoi(cmd, "@MaHK", SqlDbType.VarChar, 10, maHk);
-        ThemChuoi(cmd, "@LocLCN", SqlDbType.VarChar, 15, locLcn);
-        ThemChuoi(cmd, "@LocGV", SqlDbType.VarChar, 10, locGv);
-        ThemChuoi(cmd, "@LocPhong", SqlDbType.VarChar, 10, locPhong);
-        ThemChuoi(cmd, "@LocLHP", SqlDbType.VarChar, 15, locLhp);
-        ThemChuoi(cmd, "@LocKhoaHoc", SqlDbType.VarChar, 10, locKhoaHoc);
+        cmd.ThemChuoi("@MaND", SqlDbType.VarChar, 10, phien.MaND);
+        cmd.ThemChuoi("@MaHK", SqlDbType.VarChar, 10, maHk);
+        cmd.ThemChuoi("@LocLCN", SqlDbType.VarChar, 15, locLcn);
+        cmd.ThemChuoi("@LocGV", SqlDbType.VarChar, 10, locGv);
+        cmd.ThemChuoi("@LocPhong", SqlDbType.VarChar, 10, locPhong);
+        cmd.ThemChuoi("@LocLHP", SqlDbType.VarChar, 15, locLhp);
+        cmd.ThemChuoi("@LocKhoaHoc", SqlDbType.VarChar, 10, locKhoaHoc);
 
         try
         {

@@ -1,5 +1,3 @@
-using System.Drawing;
-using System.Windows.Forms;
 using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;

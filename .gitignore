@@ -28,3 +28,5 @@ TestResults/
 # OS generated files
 Thumbs.db
 Desktop.ini
+~$*.doc
+~$*.docx

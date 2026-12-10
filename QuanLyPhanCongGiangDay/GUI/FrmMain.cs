@@ -186,4 +186,9 @@ public partial class FrmMain : Form
         DangXuat = true;
         Close();
     }
+
+    private void pnlNhanDien_Paint(object sender, PaintEventArgs e)
+    {
+
+    }
 }

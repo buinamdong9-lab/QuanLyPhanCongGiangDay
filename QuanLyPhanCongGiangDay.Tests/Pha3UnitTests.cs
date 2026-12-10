@@ -1,5 +1,4 @@
 using System.Text;
-using System.Windows.Forms;
 using QuanLyPhanCongGiangDay.BLL;
 using QuanLyPhanCongGiangDay.DTO;
 using QuanLyPhanCongGiangDay.GUI;

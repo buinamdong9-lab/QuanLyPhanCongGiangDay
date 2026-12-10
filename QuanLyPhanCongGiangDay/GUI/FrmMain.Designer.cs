@@ -7,7 +7,6 @@ partial class FrmMain
     private TableLayoutPanel dau = null!;
     private PictureBox picMta = null!;
     private TableLayoutPanel pnlNhanDien = null!;
-    private Label lblBo = null!;
     private Label lblHocVien = null!;
     private Label lblUngDung = null!;
     private Label lblTaiKhoan = null!;
@@ -66,7 +65,6 @@ partial class FrmMain
         dau = new TableLayoutPanel();
         picMta = new PictureBox();
         pnlNhanDien = new TableLayoutPanel();
-        lblBo = new Label();
         lblHocVien = new Label();
         lblUngDung = new Label();
         lblTaiKhoan = new Label();
@@ -74,14 +72,10 @@ partial class FrmMain
         pnlThan = new TableLayoutPanel();
         pnlSidebar = new TableLayoutPanel();
         pnlMenu = new TableLayoutPanel();
-        pnlMenuBottom = new TableLayoutPanel();
-        pnlVachMenu = new Panel();
         lblTraCuu = new Label();
-        lblDanhMuc = new Label();
-        lblDaoTao = new Label();
-        lblHeThong = new Label();
         btnLich = new RadioButton();
         btnDanhSach = new RadioButton();
+        lblDanhMuc = new Label();
         btnKhoa = new RadioButton();
         btnBoMon = new RadioButton();
         btnMonHoc = new RadioButton();
@@ -89,13 +83,17 @@ partial class FrmMain
         btnHocKy = new RadioButton();
         btnPhongHoc = new RadioButton();
         btnLopChuyenNganh = new RadioButton();
+        lblDaoTao = new Label();
         btnLopHocPhan = new RadioButton();
         btnPhanCong = new RadioButton();
         btnLapLich = new RadioButton();
         btnDashboard = new RadioButton();
         btnThongKe = new RadioButton();
+        lblHeThong = new Label();
         btnNguoiDung = new RadioButton();
         btnNhatKy = new RadioButton();
+        pnlMenuBottom = new TableLayoutPanel();
+        pnlVachMenu = new Panel();
         btnDoiMatKhau = new Button();
         thoat = new Button();
         pnlNoiDung = new Panel();
@@ -138,13 +136,16 @@ partial class FrmMain
         khung.Controls.Add(pnlThan, 0, 2);
         khung.Controls.Add(pnlChan, 0, 3);
         khung.Dock = DockStyle.Fill;
+        khung.Location = new Point(0, 0);
         khung.Margin = new Padding(0);
         khung.Name = "khung";
         khung.RowCount = 4;
-        khung.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        khung.RowStyles.Add(new RowStyle());
         khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 3F));
         khung.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
+        khung.Size = new Size(1440, 900);
+        khung.TabIndex = 0;
         // 
         // dau
         // 
@@ -152,61 +153,52 @@ partial class FrmMain
         dau.ColumnCount = 3;
         dau.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 68F));
         dau.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        dau.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        dau.ColumnStyles.Add(new ColumnStyle());
         dau.Controls.Add(picMta, 0, 0);
         dau.Controls.Add(pnlNhanDien, 1, 0);
         dau.Controls.Add(lblTaiKhoan, 2, 0);
         dau.Dock = DockStyle.Fill;
+        dau.Location = new Point(0, 0);
         dau.Margin = new Padding(0);
-        dau.MinimumSize = new Size(0, 72);
+        dau.MinimumSize = new Size(0, 74);
         dau.Name = "dau";
-        dau.Padding = new Padding(16, 8, 20, 8);
+        dau.Padding = new Padding(16, 10, 20, 10);
         dau.RowCount = 1;
-        dau.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        // 
-        // pnlKeVang
-        // 
-        pnlKeVang.BackColor = Color.FromArgb(197, 163, 83);
-        pnlKeVang.Dock = DockStyle.Fill;
-        pnlKeVang.Margin = new Padding(0);
-        pnlKeVang.Name = "pnlKeVang";
+        dau.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        dau.Size = new Size(1440, 74);
+        dau.TabIndex = 0;
         // 
         // picMta
         // 
         picMta.AccessibleName = "Logo Học viện Kỹ thuật Quân sự";
         picMta.Anchor = AnchorStyles.Left;
         picMta.Image = (Image)resources.GetObject("picMta.Image");
+        picMta.Location = new Point(16, 23);
         picMta.Margin = new Padding(0);
         picMta.Name = "picMta";
         picMta.Size = new Size(54, 54);
         picMta.SizeMode = PictureBoxSizeMode.Zoom;
+        picMta.TabIndex = 0;
         picMta.TabStop = false;
         // 
         // pnlNhanDien
         // 
+        pnlNhanDien.Anchor = AnchorStyles.Left;
         pnlNhanDien.AutoSize = true;
+        pnlNhanDien.AutoSizeMode = AutoSizeMode.GrowAndShrink;
         pnlNhanDien.ColumnCount = 1;
         pnlNhanDien.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        pnlNhanDien.Controls.Add(lblBo, 0, 0);
-        pnlNhanDien.Controls.Add(lblHocVien, 0, 1);
-        pnlNhanDien.Controls.Add(lblUngDung, 0, 2);
-        pnlNhanDien.Dock = DockStyle.Fill;
+        pnlNhanDien.Controls.Add(lblHocVien, 0, 0);
+        pnlNhanDien.Controls.Add(lblUngDung, 0, 1);
+        pnlNhanDien.Location = new Point(84, 11);
         pnlNhanDien.Margin = new Padding(0);
         pnlNhanDien.Name = "pnlNhanDien";
-        pnlNhanDien.RowCount = 3;
-        pnlNhanDien.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlNhanDien.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlNhanDien.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        // 
-        // lblBo
-        // 
-        lblBo.Anchor = AnchorStyles.Left;
-        lblBo.AutoSize = true;
-        lblBo.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-        lblBo.ForeColor = Color.FromArgb(197, 163, 83);
-        lblBo.Margin = new Padding(0);
-        lblBo.Name = "lblBo";
-        lblBo.Text = "BỘ QUỐC PHÒNG";
+        pnlNhanDien.RowCount = 2;
+        pnlNhanDien.RowStyles.Add(new RowStyle());
+        pnlNhanDien.RowStyles.Add(new RowStyle());
+        pnlNhanDien.Size = new Size(340, 52);
+        pnlNhanDien.TabIndex = 1;
+        pnlNhanDien.Paint += pnlNhanDien_Paint;
         // 
         // lblHocVien
         // 
@@ -214,8 +206,11 @@ partial class FrmMain
         lblHocVien.AutoSize = true;
         lblHocVien.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
         lblHocVien.ForeColor = Color.White;
-        lblHocVien.Margin = new Padding(0);
+        lblHocVien.Location = new Point(0, 0);
+        lblHocVien.Margin = new Padding(0, 0, 0, 2);
         lblHocVien.Name = "lblHocVien";
+        lblHocVien.Size = new Size(337, 30);
+        lblHocVien.TabIndex = 1;
         lblHocVien.Text = "HỌC VIỆN KỸ THUẬT QUÂN SỰ";
         // 
         // lblUngDung
@@ -224,8 +219,11 @@ partial class FrmMain
         lblUngDung.AutoSize = true;
         lblUngDung.Font = new Font("Segoe UI", 9.5F);
         lblUngDung.ForeColor = Color.FromArgb(228, 234, 224);
+        lblUngDung.Location = new Point(0, 30);
         lblUngDung.Margin = new Padding(0);
         lblUngDung.Name = "lblUngDung";
+        lblUngDung.Size = new Size(278, 21);
+        lblUngDung.TabIndex = 2;
         lblUngDung.Text = "Hệ thống quản lý phân công giảng dạy";
         // 
         // lblTaiKhoan
@@ -236,12 +234,25 @@ partial class FrmMain
         lblTaiKhoan.BackColor = Color.FromArgb(53, 78, 50);
         lblTaiKhoan.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         lblTaiKhoan.ForeColor = Color.White;
+        lblTaiKhoan.Location = new Point(1312, 33);
         lblTaiKhoan.Margin = new Padding(12, 0, 0, 0);
         lblTaiKhoan.MaximumSize = new Size(320, 48);
         lblTaiKhoan.Name = "lblTaiKhoan";
         lblTaiKhoan.Padding = new Padding(12, 6, 12, 6);
+        lblTaiKhoan.Size = new Size(108, 33);
+        lblTaiKhoan.TabIndex = 2;
         lblTaiKhoan.Text = "Tài khoản";
         lblTaiKhoan.TextAlign = ContentAlignment.MiddleCenter;
+        // 
+        // pnlKeVang
+        // 
+        pnlKeVang.BackColor = Color.FromArgb(197, 163, 83);
+        pnlKeVang.Dock = DockStyle.Fill;
+        pnlKeVang.Location = new Point(0, 100);
+        pnlKeVang.Margin = new Padding(0);
+        pnlKeVang.Name = "pnlKeVang";
+        pnlKeVang.Size = new Size(1440, 3);
+        pnlKeVang.TabIndex = 1;
         // 
         // pnlThan
         // 
@@ -251,10 +262,13 @@ partial class FrmMain
         pnlThan.Controls.Add(pnlSidebar, 0, 0);
         pnlThan.Controls.Add(pnlNoiDung, 1, 0);
         pnlThan.Dock = DockStyle.Fill;
+        pnlThan.Location = new Point(0, 103);
         pnlThan.Margin = new Padding(0);
         pnlThan.Name = "pnlThan";
         pnlThan.RowCount = 1;
         pnlThan.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        pnlThan.Size = new Size(1440, 769);
+        pnlThan.TabIndex = 2;
         // 
         // pnlSidebar
         // 
@@ -264,11 +278,14 @@ partial class FrmMain
         pnlSidebar.Controls.Add(pnlMenu, 0, 0);
         pnlSidebar.Controls.Add(pnlMenuBottom, 0, 1);
         pnlSidebar.Dock = DockStyle.Fill;
+        pnlSidebar.Location = new Point(0, 0);
         pnlSidebar.Margin = new Padding(0);
         pnlSidebar.Name = "pnlSidebar";
         pnlSidebar.RowCount = 2;
         pnlSidebar.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        pnlSidebar.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        pnlSidebar.RowStyles.Add(new RowStyle());
+        pnlSidebar.Size = new Size(228, 769);
+        pnlSidebar.TabIndex = 0;
         // 
         // pnlMenu
         // 
@@ -297,56 +314,33 @@ partial class FrmMain
         pnlMenu.Controls.Add(btnNguoiDung, 0, 18);
         pnlMenu.Controls.Add(btnNhatKy, 0, 19);
         pnlMenu.Dock = DockStyle.Fill;
+        pnlMenu.Location = new Point(0, 0);
         pnlMenu.Margin = new Padding(0);
         pnlMenu.Name = "pnlMenu";
         pnlMenu.Padding = new Padding(10, 6, 10, 4);
         pnlMenu.RowCount = 20;
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenu.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        // 
-        // pnlMenuBottom
-        // 
-        pnlMenuBottom.AutoSize = true;
-        pnlMenuBottom.BackColor = Color.FromArgb(41, 63, 39);
-        pnlMenuBottom.ColumnCount = 1;
-        pnlMenuBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        pnlMenuBottom.Controls.Add(pnlVachMenu, 0, 0);
-        pnlMenuBottom.Controls.Add(btnDoiMatKhau, 0, 1);
-        pnlMenuBottom.Controls.Add(thoat, 0, 2);
-        pnlMenuBottom.Dock = DockStyle.Fill;
-        pnlMenuBottom.Margin = new Padding(0);
-        pnlMenuBottom.Name = "pnlMenuBottom";
-        pnlMenuBottom.Padding = new Padding(10, 6, 10, 10);
-        pnlMenuBottom.RowCount = 3;
-        pnlMenuBottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenuBottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        pnlMenuBottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        // 
-        // pnlVachMenu
-        // 
-        pnlVachMenu.BackColor = Color.FromArgb(89, 107, 59);
-        pnlVachMenu.Dock = DockStyle.Top;
-        pnlVachMenu.Height = 1;
-        pnlVachMenu.Margin = new Padding(2, 0, 2, 8);
-        pnlVachMenu.Name = "pnlVachMenu";
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.Size = new Size(228, 666);
+        pnlMenu.TabIndex = 0;
         // 
         // lblTraCuu
         // 
@@ -354,39 +348,12 @@ partial class FrmMain
         lblTraCuu.AutoSize = true;
         lblTraCuu.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
         lblTraCuu.ForeColor = Color.FromArgb(197, 163, 83);
+        lblTraCuu.Location = new Point(20, 8);
         lblTraCuu.Margin = new Padding(10, 2, 0, 1);
         lblTraCuu.Name = "lblTraCuu";
+        lblTraCuu.Size = new Size(70, 19);
+        lblTraCuu.TabIndex = 0;
         lblTraCuu.Text = "TRA CỨU";
-        // 
-        // lblDanhMuc
-        // 
-        lblDanhMuc.Anchor = AnchorStyles.Left;
-        lblDanhMuc.AutoSize = true;
-        lblDanhMuc.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
-        lblDanhMuc.ForeColor = Color.FromArgb(197, 163, 83);
-        lblDanhMuc.Margin = new Padding(10, 5, 0, 1);
-        lblDanhMuc.Name = "lblDanhMuc";
-        lblDanhMuc.Text = "DANH MỤC";
-        // 
-        // lblDaoTao
-        // 
-        lblDaoTao.Anchor = AnchorStyles.Left;
-        lblDaoTao.AutoSize = true;
-        lblDaoTao.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
-        lblDaoTao.ForeColor = Color.FromArgb(197, 163, 83);
-        lblDaoTao.Margin = new Padding(10, 5, 0, 1);
-        lblDaoTao.Name = "lblDaoTao";
-        lblDaoTao.Text = "ĐÀO TẠO & BÁO CÁO";
-        // 
-        // lblHeThong
-        // 
-        lblHeThong.Anchor = AnchorStyles.Left;
-        lblHeThong.AutoSize = true;
-        lblHeThong.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
-        lblHeThong.ForeColor = Color.FromArgb(197, 163, 83);
-        lblHeThong.Margin = new Padding(10, 5, 0, 1);
-        lblHeThong.Name = "lblHeThong";
-        lblHeThong.Text = "HỆ THỐNG";
         // 
         // btnLich
         // 
@@ -402,12 +369,14 @@ partial class FrmMain
         btnLich.FlatStyle = FlatStyle.Flat;
         btnLich.Font = new Font("Segoe UI", 9.5F);
         btnLich.ForeColor = Color.White;
-        btnLich.Height = 28;
+        btnLich.Location = new Point(10, 29);
         btnLich.Margin = new Padding(0, 1, 0, 0);
         btnLich.Name = "btnLich";
         btnLich.Padding = new Padding(12, 0, 6, 0);
+        btnLich.Size = new Size(208, 28);
+        btnLich.TabIndex = 1;
+        btnLich.TabStop = true;
         btnLich.Text = "Thời khóa biểu";
-        btnLich.TextAlign = ContentAlignment.MiddleLeft;
         btnLich.UseVisualStyleBackColor = false;
         btnLich.Click += Lich_Click;
         // 
@@ -424,14 +393,28 @@ partial class FrmMain
         btnDanhSach.FlatStyle = FlatStyle.Flat;
         btnDanhSach.Font = new Font("Segoe UI", 9.5F);
         btnDanhSach.ForeColor = Color.White;
-        btnDanhSach.Height = 28;
+        btnDanhSach.Location = new Point(10, 58);
         btnDanhSach.Margin = new Padding(0, 1, 0, 0);
         btnDanhSach.Name = "btnDanhSach";
         btnDanhSach.Padding = new Padding(12, 0, 6, 0);
+        btnDanhSach.Size = new Size(208, 28);
+        btnDanhSach.TabIndex = 2;
         btnDanhSach.Text = "Danh sách buổi học";
-        btnDanhSach.TextAlign = ContentAlignment.MiddleLeft;
         btnDanhSach.UseVisualStyleBackColor = false;
         btnDanhSach.Click += DanhSach_Click;
+        // 
+        // lblDanhMuc
+        // 
+        lblDanhMuc.Anchor = AnchorStyles.Left;
+        lblDanhMuc.AutoSize = true;
+        lblDanhMuc.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
+        lblDanhMuc.ForeColor = Color.FromArgb(197, 163, 83);
+        lblDanhMuc.Location = new Point(20, 91);
+        lblDanhMuc.Margin = new Padding(10, 5, 0, 1);
+        lblDanhMuc.Name = "lblDanhMuc";
+        lblDanhMuc.Size = new Size(87, 19);
+        lblDanhMuc.TabIndex = 3;
+        lblDanhMuc.Text = "DANH MỤC";
         // 
         // btnKhoa
         // 
@@ -446,12 +429,13 @@ partial class FrmMain
         btnKhoa.FlatStyle = FlatStyle.Flat;
         btnKhoa.Font = new Font("Segoe UI", 9.5F);
         btnKhoa.ForeColor = Color.White;
-        btnKhoa.Height = 28;
+        btnKhoa.Location = new Point(10, 112);
         btnKhoa.Margin = new Padding(0, 1, 0, 0);
         btnKhoa.Name = "btnKhoa";
         btnKhoa.Padding = new Padding(12, 0, 6, 0);
+        btnKhoa.Size = new Size(208, 28);
+        btnKhoa.TabIndex = 4;
         btnKhoa.Text = "Khoa";
-        btnKhoa.TextAlign = ContentAlignment.MiddleLeft;
         btnKhoa.UseVisualStyleBackColor = false;
         btnKhoa.Click += Khoa_Click;
         // 
@@ -468,12 +452,13 @@ partial class FrmMain
         btnBoMon.FlatStyle = FlatStyle.Flat;
         btnBoMon.Font = new Font("Segoe UI", 9.5F);
         btnBoMon.ForeColor = Color.White;
-        btnBoMon.Height = 28;
+        btnBoMon.Location = new Point(10, 141);
         btnBoMon.Margin = new Padding(0, 1, 0, 0);
         btnBoMon.Name = "btnBoMon";
         btnBoMon.Padding = new Padding(12, 0, 6, 0);
+        btnBoMon.Size = new Size(208, 28);
+        btnBoMon.TabIndex = 5;
         btnBoMon.Text = "Bộ môn";
-        btnBoMon.TextAlign = ContentAlignment.MiddleLeft;
         btnBoMon.UseVisualStyleBackColor = false;
         btnBoMon.Click += BoMon_Click;
         // 
@@ -490,12 +475,13 @@ partial class FrmMain
         btnMonHoc.FlatStyle = FlatStyle.Flat;
         btnMonHoc.Font = new Font("Segoe UI", 9.5F);
         btnMonHoc.ForeColor = Color.White;
-        btnMonHoc.Height = 28;
+        btnMonHoc.Location = new Point(10, 170);
         btnMonHoc.Margin = new Padding(0, 1, 0, 0);
         btnMonHoc.Name = "btnMonHoc";
         btnMonHoc.Padding = new Padding(12, 0, 6, 0);
+        btnMonHoc.Size = new Size(208, 28);
+        btnMonHoc.TabIndex = 6;
         btnMonHoc.Text = "Môn học";
-        btnMonHoc.TextAlign = ContentAlignment.MiddleLeft;
         btnMonHoc.UseVisualStyleBackColor = false;
         btnMonHoc.Click += MonHoc_Click;
         // 
@@ -512,12 +498,13 @@ partial class FrmMain
         btnGiaoVien.FlatStyle = FlatStyle.Flat;
         btnGiaoVien.Font = new Font("Segoe UI", 9.5F);
         btnGiaoVien.ForeColor = Color.White;
-        btnGiaoVien.Height = 28;
+        btnGiaoVien.Location = new Point(10, 199);
         btnGiaoVien.Margin = new Padding(0, 1, 0, 0);
         btnGiaoVien.Name = "btnGiaoVien";
         btnGiaoVien.Padding = new Padding(12, 0, 6, 0);
+        btnGiaoVien.Size = new Size(208, 28);
+        btnGiaoVien.TabIndex = 7;
         btnGiaoVien.Text = "Giáo viên";
-        btnGiaoVien.TextAlign = ContentAlignment.MiddleLeft;
         btnGiaoVien.UseVisualStyleBackColor = false;
         btnGiaoVien.Click += GiaoVien_Click;
         // 
@@ -534,12 +521,13 @@ partial class FrmMain
         btnHocKy.FlatStyle = FlatStyle.Flat;
         btnHocKy.Font = new Font("Segoe UI", 9.5F);
         btnHocKy.ForeColor = Color.White;
-        btnHocKy.Height = 28;
+        btnHocKy.Location = new Point(10, 228);
         btnHocKy.Margin = new Padding(0, 1, 0, 0);
         btnHocKy.Name = "btnHocKy";
         btnHocKy.Padding = new Padding(12, 0, 6, 0);
+        btnHocKy.Size = new Size(208, 28);
+        btnHocKy.TabIndex = 8;
         btnHocKy.Text = "Học kỳ";
-        btnHocKy.TextAlign = ContentAlignment.MiddleLeft;
         btnHocKy.UseVisualStyleBackColor = false;
         btnHocKy.Click += HocKy_Click;
         // 
@@ -556,12 +544,13 @@ partial class FrmMain
         btnPhongHoc.FlatStyle = FlatStyle.Flat;
         btnPhongHoc.Font = new Font("Segoe UI", 9.5F);
         btnPhongHoc.ForeColor = Color.White;
-        btnPhongHoc.Height = 28;
+        btnPhongHoc.Location = new Point(10, 257);
         btnPhongHoc.Margin = new Padding(0, 1, 0, 0);
         btnPhongHoc.Name = "btnPhongHoc";
         btnPhongHoc.Padding = new Padding(12, 0, 6, 0);
+        btnPhongHoc.Size = new Size(208, 28);
+        btnPhongHoc.TabIndex = 9;
         btnPhongHoc.Text = "Phòng học";
-        btnPhongHoc.TextAlign = ContentAlignment.MiddleLeft;
         btnPhongHoc.UseVisualStyleBackColor = false;
         btnPhongHoc.Click += PhongHoc_Click;
         // 
@@ -578,14 +567,28 @@ partial class FrmMain
         btnLopChuyenNganh.FlatStyle = FlatStyle.Flat;
         btnLopChuyenNganh.Font = new Font("Segoe UI", 9.5F);
         btnLopChuyenNganh.ForeColor = Color.White;
-        btnLopChuyenNganh.Height = 28;
+        btnLopChuyenNganh.Location = new Point(10, 286);
         btnLopChuyenNganh.Margin = new Padding(0, 1, 0, 0);
         btnLopChuyenNganh.Name = "btnLopChuyenNganh";
         btnLopChuyenNganh.Padding = new Padding(12, 0, 6, 0);
+        btnLopChuyenNganh.Size = new Size(208, 28);
+        btnLopChuyenNganh.TabIndex = 10;
         btnLopChuyenNganh.Text = "Lớp chuyên ngành";
-        btnLopChuyenNganh.TextAlign = ContentAlignment.MiddleLeft;
         btnLopChuyenNganh.UseVisualStyleBackColor = false;
         btnLopChuyenNganh.Click += LopChuyenNganh_Click;
+        // 
+        // lblDaoTao
+        // 
+        lblDaoTao.Anchor = AnchorStyles.Left;
+        lblDaoTao.AutoSize = true;
+        lblDaoTao.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
+        lblDaoTao.ForeColor = Color.FromArgb(197, 163, 83);
+        lblDaoTao.Location = new Point(20, 319);
+        lblDaoTao.Margin = new Padding(10, 5, 0, 1);
+        lblDaoTao.Name = "lblDaoTao";
+        lblDaoTao.Size = new Size(145, 19);
+        lblDaoTao.TabIndex = 11;
+        lblDaoTao.Text = "ĐÀO TẠO & BÁO CÁO";
         // 
         // btnLopHocPhan
         // 
@@ -600,12 +603,13 @@ partial class FrmMain
         btnLopHocPhan.FlatStyle = FlatStyle.Flat;
         btnLopHocPhan.Font = new Font("Segoe UI", 9.5F);
         btnLopHocPhan.ForeColor = Color.White;
-        btnLopHocPhan.Height = 28;
+        btnLopHocPhan.Location = new Point(10, 340);
         btnLopHocPhan.Margin = new Padding(0, 1, 0, 0);
         btnLopHocPhan.Name = "btnLopHocPhan";
         btnLopHocPhan.Padding = new Padding(12, 0, 6, 0);
+        btnLopHocPhan.Size = new Size(208, 28);
+        btnLopHocPhan.TabIndex = 12;
         btnLopHocPhan.Text = "Lớp học phần";
-        btnLopHocPhan.TextAlign = ContentAlignment.MiddleLeft;
         btnLopHocPhan.UseVisualStyleBackColor = false;
         btnLopHocPhan.Click += LopHocPhan_Click;
         // 
@@ -622,12 +626,13 @@ partial class FrmMain
         btnPhanCong.FlatStyle = FlatStyle.Flat;
         btnPhanCong.Font = new Font("Segoe UI", 9.5F);
         btnPhanCong.ForeColor = Color.White;
-        btnPhanCong.Height = 28;
+        btnPhanCong.Location = new Point(10, 369);
         btnPhanCong.Margin = new Padding(0, 1, 0, 0);
         btnPhanCong.Name = "btnPhanCong";
         btnPhanCong.Padding = new Padding(12, 0, 6, 0);
+        btnPhanCong.Size = new Size(208, 28);
+        btnPhanCong.TabIndex = 13;
         btnPhanCong.Text = "Phân công giảng dạy";
-        btnPhanCong.TextAlign = ContentAlignment.MiddleLeft;
         btnPhanCong.UseVisualStyleBackColor = false;
         btnPhanCong.Click += PhanCong_Click;
         // 
@@ -644,12 +649,13 @@ partial class FrmMain
         btnLapLich.FlatStyle = FlatStyle.Flat;
         btnLapLich.Font = new Font("Segoe UI", 9.5F);
         btnLapLich.ForeColor = Color.White;
-        btnLapLich.Height = 28;
+        btnLapLich.Location = new Point(10, 398);
         btnLapLich.Margin = new Padding(0, 1, 0, 0);
         btnLapLich.Name = "btnLapLich";
         btnLapLich.Padding = new Padding(12, 0, 6, 0);
+        btnLapLich.Size = new Size(208, 28);
+        btnLapLich.TabIndex = 14;
         btnLapLich.Text = "Lập lịch giảng dạy";
-        btnLapLich.TextAlign = ContentAlignment.MiddleLeft;
         btnLapLich.UseVisualStyleBackColor = false;
         btnLapLich.Click += LapLich_Click;
         // 
@@ -666,12 +672,13 @@ partial class FrmMain
         btnDashboard.FlatStyle = FlatStyle.Flat;
         btnDashboard.Font = new Font("Segoe UI", 9.5F);
         btnDashboard.ForeColor = Color.White;
-        btnDashboard.Height = 28;
+        btnDashboard.Location = new Point(10, 427);
         btnDashboard.Margin = new Padding(0, 1, 0, 0);
         btnDashboard.Name = "btnDashboard";
         btnDashboard.Padding = new Padding(12, 0, 6, 0);
+        btnDashboard.Size = new Size(208, 28);
+        btnDashboard.TabIndex = 15;
         btnDashboard.Text = "Tổng quan đào tạo";
-        btnDashboard.TextAlign = ContentAlignment.MiddleLeft;
         btnDashboard.UseVisualStyleBackColor = false;
         btnDashboard.Click += Dashboard_Click;
         // 
@@ -688,14 +695,28 @@ partial class FrmMain
         btnThongKe.FlatStyle = FlatStyle.Flat;
         btnThongKe.Font = new Font("Segoe UI", 9.5F);
         btnThongKe.ForeColor = Color.White;
-        btnThongKe.Height = 28;
+        btnThongKe.Location = new Point(10, 456);
         btnThongKe.Margin = new Padding(0, 1, 0, 0);
         btnThongKe.Name = "btnThongKe";
         btnThongKe.Padding = new Padding(12, 0, 6, 0);
+        btnThongKe.Size = new Size(208, 28);
+        btnThongKe.TabIndex = 16;
         btnThongKe.Text = "Thống kê, báo cáo";
-        btnThongKe.TextAlign = ContentAlignment.MiddleLeft;
         btnThongKe.UseVisualStyleBackColor = false;
         btnThongKe.Click += ThongKe_Click;
+        // 
+        // lblHeThong
+        // 
+        lblHeThong.Anchor = AnchorStyles.Left;
+        lblHeThong.AutoSize = true;
+        lblHeThong.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
+        lblHeThong.ForeColor = Color.FromArgb(197, 163, 83);
+        lblHeThong.Location = new Point(20, 489);
+        lblHeThong.Margin = new Padding(10, 5, 0, 1);
+        lblHeThong.Name = "lblHeThong";
+        lblHeThong.Size = new Size(82, 19);
+        lblHeThong.TabIndex = 17;
+        lblHeThong.Text = "HỆ THỐNG";
         // 
         // btnNguoiDung
         // 
@@ -710,12 +731,13 @@ partial class FrmMain
         btnNguoiDung.FlatStyle = FlatStyle.Flat;
         btnNguoiDung.Font = new Font("Segoe UI", 9.5F);
         btnNguoiDung.ForeColor = Color.White;
-        btnNguoiDung.Height = 28;
+        btnNguoiDung.Location = new Point(10, 510);
         btnNguoiDung.Margin = new Padding(0, 1, 0, 0);
         btnNguoiDung.Name = "btnNguoiDung";
         btnNguoiDung.Padding = new Padding(12, 0, 6, 0);
+        btnNguoiDung.Size = new Size(208, 28);
+        btnNguoiDung.TabIndex = 18;
         btnNguoiDung.Text = "Quản lý tài khoản";
-        btnNguoiDung.TextAlign = ContentAlignment.MiddleLeft;
         btnNguoiDung.UseVisualStyleBackColor = false;
         btnNguoiDung.Click += NguoiDung_Click;
         // 
@@ -732,14 +754,46 @@ partial class FrmMain
         btnNhatKy.FlatStyle = FlatStyle.Flat;
         btnNhatKy.Font = new Font("Segoe UI", 9.5F);
         btnNhatKy.ForeColor = Color.White;
-        btnNhatKy.Height = 28;
+        btnNhatKy.Location = new Point(10, 539);
         btnNhatKy.Margin = new Padding(0, 1, 0, 0);
         btnNhatKy.Name = "btnNhatKy";
         btnNhatKy.Padding = new Padding(12, 0, 6, 0);
+        btnNhatKy.Size = new Size(208, 28);
+        btnNhatKy.TabIndex = 19;
         btnNhatKy.Text = "Nhật ký · Nhập liệu";
-        btnNhatKy.TextAlign = ContentAlignment.MiddleLeft;
         btnNhatKy.UseVisualStyleBackColor = false;
         btnNhatKy.Click += NhatKy_Click;
+        // 
+        // pnlMenuBottom
+        // 
+        pnlMenuBottom.AutoSize = true;
+        pnlMenuBottom.BackColor = Color.FromArgb(41, 63, 39);
+        pnlMenuBottom.ColumnCount = 1;
+        pnlMenuBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        pnlMenuBottom.Controls.Add(pnlVachMenu, 0, 0);
+        pnlMenuBottom.Controls.Add(btnDoiMatKhau, 0, 1);
+        pnlMenuBottom.Controls.Add(thoat, 0, 2);
+        pnlMenuBottom.Dock = DockStyle.Fill;
+        pnlMenuBottom.Location = new Point(0, 666);
+        pnlMenuBottom.Margin = new Padding(0);
+        pnlMenuBottom.Name = "pnlMenuBottom";
+        pnlMenuBottom.Padding = new Padding(10, 6, 10, 10);
+        pnlMenuBottom.RowCount = 3;
+        pnlMenuBottom.RowStyles.Add(new RowStyle());
+        pnlMenuBottom.RowStyles.Add(new RowStyle());
+        pnlMenuBottom.RowStyles.Add(new RowStyle());
+        pnlMenuBottom.Size = new Size(228, 103);
+        pnlMenuBottom.TabIndex = 1;
+        // 
+        // pnlVachMenu
+        // 
+        pnlVachMenu.BackColor = Color.FromArgb(89, 107, 59);
+        pnlVachMenu.Dock = DockStyle.Top;
+        pnlVachMenu.Location = new Point(12, 6);
+        pnlVachMenu.Margin = new Padding(2, 0, 2, 8);
+        pnlVachMenu.Name = "pnlVachMenu";
+        pnlVachMenu.Size = new Size(204, 1);
+        pnlVachMenu.TabIndex = 0;
         // 
         // btnDoiMatKhau
         // 
@@ -752,10 +806,12 @@ partial class FrmMain
         btnDoiMatKhau.FlatStyle = FlatStyle.Flat;
         btnDoiMatKhau.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         btnDoiMatKhau.ForeColor = Color.White;
-        btnDoiMatKhau.Height = 36;
+        btnDoiMatKhau.Location = new Point(10, 15);
         btnDoiMatKhau.Margin = new Padding(0, 0, 0, 6);
         btnDoiMatKhau.Name = "btnDoiMatKhau";
         btnDoiMatKhau.Padding = new Padding(38, 0, 8, 0);
+        btnDoiMatKhau.Size = new Size(208, 36);
+        btnDoiMatKhau.TabIndex = 1;
         btnDoiMatKhau.Text = "Đổi mật khẩu";
         btnDoiMatKhau.TextAlign = ContentAlignment.MiddleLeft;
         btnDoiMatKhau.UseVisualStyleBackColor = false;
@@ -772,10 +828,12 @@ partial class FrmMain
         thoat.FlatStyle = FlatStyle.Flat;
         thoat.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         thoat.ForeColor = Color.White;
-        thoat.Height = 36;
+        thoat.Location = new Point(10, 57);
         thoat.Margin = new Padding(0);
         thoat.Name = "thoat";
         thoat.Padding = new Padding(38, 0, 8, 0);
+        thoat.Size = new Size(208, 36);
+        thoat.TabIndex = 2;
         thoat.Text = "Đăng xuất";
         thoat.TextAlign = ContentAlignment.MiddleLeft;
         thoat.UseVisualStyleBackColor = false;
@@ -799,72 +857,181 @@ partial class FrmMain
         pnlNoiDung.Controls.Add(ucKhoa);
         pnlNoiDung.Controls.Add(pnlContent);
         pnlNoiDung.Dock = DockStyle.Fill;
+        pnlNoiDung.Location = new Point(228, 0);
         pnlNoiDung.Margin = new Padding(0);
         pnlNoiDung.Name = "pnlNoiDung";
+        pnlNoiDung.Size = new Size(1212, 769);
+        pnlNoiDung.TabIndex = 1;
         // 
-        // pnlContent & UserControls
+        // ucNhatKyHeThong
+        // 
+        ucNhatKyHeThong.Dock = DockStyle.Fill;
+        ucNhatKyHeThong.Font = new Font("Segoe UI", 10F);
+        ucNhatKyHeThong.Location = new Point(0, 0);
+        ucNhatKyHeThong.Name = "ucNhatKyHeThong";
+        ucNhatKyHeThong.Size = new Size(1212, 769);
+        ucNhatKyHeThong.TabIndex = 0;
+        ucNhatKyHeThong.Visible = false;
+        // 
+        // ucNguoiDung
+        // 
+        ucNguoiDung.Dock = DockStyle.Fill;
+        ucNguoiDung.Font = new Font("Segoe UI", 10.5F);
+        ucNguoiDung.Location = new Point(0, 0);
+        ucNguoiDung.Name = "ucNguoiDung";
+        ucNguoiDung.Size = new Size(1212, 769);
+        ucNguoiDung.TabIndex = 1;
+        ucNguoiDung.Visible = false;
+        // 
+        // ucDashboard
+        // 
+        ucDashboard.Dock = DockStyle.Fill;
+        ucDashboard.Font = new Font("Segoe UI", 10.5F);
+        ucDashboard.Location = new Point(0, 0);
+        ucDashboard.Margin = new Padding(4, 4, 4, 4);
+        ucDashboard.Name = "ucDashboard";
+        ucDashboard.Size = new Size(1212, 769);
+        ucDashboard.TabIndex = 2;
+        ucDashboard.Visible = false;
+        // 
+        // ucThongKe
+        // 
+        ucThongKe.Dock = DockStyle.Fill;
+        ucThongKe.Font = new Font("Segoe UI", 10F);
+        ucThongKe.Location = new Point(0, 0);
+        ucThongKe.Name = "ucThongKe";
+        ucThongKe.Size = new Size(1212, 769);
+        ucThongKe.TabIndex = 3;
+        ucThongKe.Visible = false;
+        // 
+        // ucLichGiangDay
+        // 
+        ucLichGiangDay.Dock = DockStyle.Fill;
+        ucLichGiangDay.Font = new Font("Segoe UI", 11F);
+        ucLichGiangDay.Location = new Point(0, 0);
+        ucLichGiangDay.Name = "ucLichGiangDay";
+        ucLichGiangDay.Size = new Size(1212, 769);
+        ucLichGiangDay.TabIndex = 4;
+        ucLichGiangDay.Visible = false;
+        // 
+        // ucPhanCongGiangDay
+        // 
+        ucPhanCongGiangDay.Dock = DockStyle.Fill;
+        ucPhanCongGiangDay.Font = new Font("Segoe UI", 11F);
+        ucPhanCongGiangDay.Location = new Point(0, 0);
+        ucPhanCongGiangDay.Name = "ucPhanCongGiangDay";
+        ucPhanCongGiangDay.Size = new Size(1212, 769);
+        ucPhanCongGiangDay.TabIndex = 5;
+        ucPhanCongGiangDay.Visible = false;
+        // 
+        // ucLopHocPhan
+        // 
+        ucLopHocPhan.Dock = DockStyle.Fill;
+        ucLopHocPhan.Font = new Font("Segoe UI", 11F);
+        ucLopHocPhan.Location = new Point(0, 0);
+        ucLopHocPhan.Name = "ucLopHocPhan";
+        ucLopHocPhan.Size = new Size(1212, 769);
+        ucLopHocPhan.TabIndex = 6;
+        ucLopHocPhan.Visible = false;
+        // 
+        // ucLopChuyenNganh
+        // 
+        ucLopChuyenNganh.Dock = DockStyle.Fill;
+        ucLopChuyenNganh.Font = new Font("Segoe UI", 11F);
+        ucLopChuyenNganh.Location = new Point(0, 0);
+        ucLopChuyenNganh.Name = "ucLopChuyenNganh";
+        ucLopChuyenNganh.Size = new Size(1212, 769);
+        ucLopChuyenNganh.TabIndex = 7;
+        ucLopChuyenNganh.Visible = false;
+        // 
+        // ucPhongHoc
+        // 
+        ucPhongHoc.Dock = DockStyle.Fill;
+        ucPhongHoc.Font = new Font("Segoe UI", 11F);
+        ucPhongHoc.Location = new Point(0, 0);
+        ucPhongHoc.Name = "ucPhongHoc";
+        ucPhongHoc.Size = new Size(1212, 769);
+        ucPhongHoc.TabIndex = 8;
+        ucPhongHoc.Visible = false;
+        // 
+        // ucHocKy
+        // 
+        ucHocKy.Dock = DockStyle.Fill;
+        ucHocKy.Font = new Font("Segoe UI", 11F);
+        ucHocKy.Location = new Point(0, 0);
+        ucHocKy.Name = "ucHocKy";
+        ucHocKy.Size = new Size(1212, 769);
+        ucHocKy.TabIndex = 9;
+        ucHocKy.Visible = false;
+        // 
+        // ucGiaoVien
+        // 
+        ucGiaoVien.Dock = DockStyle.Fill;
+        ucGiaoVien.Font = new Font("Segoe UI", 11F);
+        ucGiaoVien.Location = new Point(0, 0);
+        ucGiaoVien.Name = "ucGiaoVien";
+        ucGiaoVien.Size = new Size(1212, 769);
+        ucGiaoVien.TabIndex = 10;
+        ucGiaoVien.Visible = false;
+        // 
+        // ucMonHoc
+        // 
+        ucMonHoc.Dock = DockStyle.Fill;
+        ucMonHoc.Font = new Font("Segoe UI", 11F);
+        ucMonHoc.Location = new Point(0, 0);
+        ucMonHoc.Name = "ucMonHoc";
+        ucMonHoc.Size = new Size(1212, 769);
+        ucMonHoc.TabIndex = 11;
+        ucMonHoc.Visible = false;
+        // 
+        // ucBoMon
+        // 
+        ucBoMon.Dock = DockStyle.Fill;
+        ucBoMon.Font = new Font("Segoe UI", 11F);
+        ucBoMon.Location = new Point(0, 0);
+        ucBoMon.Name = "ucBoMon";
+        ucBoMon.Size = new Size(1212, 769);
+        ucBoMon.TabIndex = 12;
+        ucBoMon.Visible = false;
+        // 
+        // ucKhoa
+        // 
+        ucKhoa.Dock = DockStyle.Fill;
+        ucKhoa.Font = new Font("Segoe UI", 11F);
+        ucKhoa.Location = new Point(0, 0);
+        ucKhoa.Name = "ucKhoa";
+        ucKhoa.Size = new Size(1212, 769);
+        ucKhoa.TabIndex = 13;
+        ucKhoa.Visible = false;
+        // 
+        // pnlContent
         // 
         pnlContent.Dock = DockStyle.Fill;
+        pnlContent.Font = new Font("Segoe UI", 11F);
+        pnlContent.Location = new Point(0, 0);
         pnlContent.Margin = new Padding(0);
         pnlContent.Name = "pnlContent";
-        ucNhatKyHeThong.Dock = DockStyle.Fill;
-        ucNhatKyHeThong.Name = "ucNhatKyHeThong";
-        ucNhatKyHeThong.Visible = false;
-        ucNguoiDung.Dock = DockStyle.Fill;
-        ucNguoiDung.Name = "ucNguoiDung";
-        ucNguoiDung.Visible = false;
-        ucDashboard.Dock = DockStyle.Fill;
-        ucDashboard.Name = "ucDashboard";
-        ucDashboard.Visible = false;
-        ucThongKe.Dock = DockStyle.Fill;
-        ucThongKe.Name = "ucThongKe";
-        ucThongKe.Visible = false;
-        ucLichGiangDay.Dock = DockStyle.Fill;
-        ucLichGiangDay.Name = "ucLichGiangDay";
-        ucLichGiangDay.Visible = false;
-        ucPhanCongGiangDay.Dock = DockStyle.Fill;
-        ucPhanCongGiangDay.Name = "ucPhanCongGiangDay";
-        ucPhanCongGiangDay.Visible = false;
-        ucLopHocPhan.Dock = DockStyle.Fill;
-        ucLopHocPhan.Name = "ucLopHocPhan";
-        ucLopHocPhan.Visible = false;
-        ucLopChuyenNganh.Dock = DockStyle.Fill;
-        ucLopChuyenNganh.Name = "ucLopChuyenNganh";
-        ucLopChuyenNganh.Visible = false;
-        ucPhongHoc.Dock = DockStyle.Fill;
-        ucPhongHoc.Name = "ucPhongHoc";
-        ucPhongHoc.Visible = false;
-        ucHocKy.Dock = DockStyle.Fill;
-        ucHocKy.Name = "ucHocKy";
-        ucHocKy.Visible = false;
-        ucGiaoVien.Dock = DockStyle.Fill;
-        ucGiaoVien.Name = "ucGiaoVien";
-        ucGiaoVien.Visible = false;
-        ucMonHoc.Dock = DockStyle.Fill;
-        ucMonHoc.Name = "ucMonHoc";
-        ucMonHoc.Visible = false;
-        ucBoMon.Dock = DockStyle.Fill;
-        ucBoMon.Name = "ucBoMon";
-        ucBoMon.Visible = false;
-        ucKhoa.Dock = DockStyle.Fill;
-        ucKhoa.Name = "ucKhoa";
-        ucKhoa.Visible = false;
+        pnlContent.Size = new Size(1212, 769);
+        pnlContent.TabIndex = 14;
         // 
         // pnlChan
         // 
         pnlChan.BackColor = Color.White;
         pnlChan.ColumnCount = 2;
         pnlChan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        pnlChan.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        pnlChan.ColumnStyles.Add(new ColumnStyle());
         pnlChan.Controls.Add(lblKetNoi, 0, 0);
         pnlChan.Controls.Add(lblPhienBan, 1, 0);
         pnlChan.Dock = DockStyle.Fill;
+        pnlChan.Location = new Point(0, 872);
         pnlChan.Margin = new Padding(0);
         pnlChan.MinimumSize = new Size(0, 28);
         pnlChan.Name = "pnlChan";
         pnlChan.Padding = new Padding(16, 4, 16, 4);
         pnlChan.RowCount = 1;
-        pnlChan.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        pnlChan.RowStyles.Add(new RowStyle());
+        pnlChan.Size = new Size(1440, 28);
+        pnlChan.TabIndex = 3;
         // 
         // lblKetNoi
         // 
@@ -872,9 +1039,12 @@ partial class FrmMain
         lblKetNoi.AutoSize = true;
         lblKetNoi.Font = new Font("Segoe UI", 9F);
         lblKetNoi.ForeColor = Color.FromArgb(53, 78, 50);
+        lblKetNoi.Location = new Point(16, 4);
         lblKetNoi.Margin = new Padding(0);
         lblKetNoi.Name = "lblKetNoi";
         lblKetNoi.Padding = new Padding(0, 0, 6, 0);
+        lblKetNoi.Size = new Size(156, 20);
+        lblKetNoi.TabIndex = 0;
         lblKetNoi.Text = "SQL Server · Sẵn sàng";
         // 
         // lblPhienBan
@@ -883,13 +1053,16 @@ partial class FrmMain
         lblPhienBan.AutoSize = true;
         lblPhienBan.Font = new Font("Segoe UI", 9F);
         lblPhienBan.ForeColor = Color.FromArgb(132, 142, 128);
+        lblPhienBan.Location = new Point(1350, 4);
         lblPhienBan.Margin = new Padding(0);
         lblPhienBan.Name = "lblPhienBan";
+        lblPhienBan.Size = new Size(74, 20);
+        lblPhienBan.TabIndex = 1;
         lblPhienBan.Text = "Phiên bản";
         // 
         // FrmMain
         // 
-        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleDimensions = new SizeF(120F, 120F);
         AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(1440, 900);
         Controls.Add(khung);
@@ -899,24 +1072,23 @@ partial class FrmMain
         StartPosition = FormStartPosition.CenterScreen;
         Text = "MTA · Quản lý phân công giảng dạy";
         WindowState = FormWindowState.Maximized;
-        Shown += FrmMain_Shown;
         FormClosed += FrmMain_FormClosed;
-        pnlChan.ResumeLayout(false);
-        pnlChan.PerformLayout();
-        pnlNoiDung.ResumeLayout(false);
-        pnlMenuBottom.ResumeLayout(false);
-        pnlMenuBottom.PerformLayout();
-        pnlMenu.ResumeLayout(false);
-        pnlMenu.PerformLayout();
-        pnlSidebar.ResumeLayout(false);
-        pnlThan.ResumeLayout(false);
-        pnlNhanDien.ResumeLayout(false);
-        pnlNhanDien.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)picMta).EndInit();
+        Shown += FrmMain_Shown;
+        khung.ResumeLayout(false);
         dau.ResumeLayout(false);
         dau.PerformLayout();
-        khung.ResumeLayout(false);
-        khung.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)picMta).EndInit();
+        pnlNhanDien.ResumeLayout(false);
+        pnlNhanDien.PerformLayout();
+        pnlThan.ResumeLayout(false);
+        pnlSidebar.ResumeLayout(false);
+        pnlSidebar.PerformLayout();
+        pnlMenu.ResumeLayout(false);
+        pnlMenu.PerformLayout();
+        pnlMenuBottom.ResumeLayout(false);
+        pnlNoiDung.ResumeLayout(false);
+        pnlChan.ResumeLayout(false);
+        pnlChan.PerformLayout();
         ResumeLayout(false);
     }
 }

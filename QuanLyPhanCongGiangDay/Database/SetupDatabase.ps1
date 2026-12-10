@@ -80,18 +80,16 @@ $orderedProcedures = @(
     'ToanVenDaoTao.sql'
 )
 
-$applied = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 foreach ($name in $orderedProcedures) {
     $path = Join-Path $proceduresDir $name
     if (Test-Path -LiteralPath $path) {
         Invoke-SqlFile -FilePath $path -TargetDatabase $Database
-        [void]$applied.Add($name)
     }
 }
 
 # Bảo đảm không bỏ sót procedure mới bổ sung ngoài danh sách ưu tiên
 Get-ChildItem -LiteralPath $proceduresDir -Filter '*.sql' | Sort-Object Name | ForEach-Object {
-    if (-not $applied.Contains($_.Name)) {
+    if ($_.Name -notin $orderedProcedures) {
         Invoke-SqlFile -FilePath $_.FullName -TargetDatabase $Database
     }
 }

@@ -7,7 +7,7 @@ public partial class UcLopHocPhan : UserControl
 {
     private sealed record MucLopGhep(LopChuyenNganh Lop)
     {
-        public override string ToString() => $"{Lop.MaLCN} · {Lop.TenLCN} ({Lop.SiSo})";
+        public override string ToString() => $"{Lop.MaLCN} · {Lop.TenLCN} · {Lop.KhoaHoc} ({Lop.SiSo})";
     }
 
     private Phien? _phien;
@@ -299,6 +299,13 @@ public partial class UcLopHocPhan : UserControl
     private void GhepThem_Click(object? sender, EventArgs e)
     {
         if (!_sua || lstCoTheGhep.SelectedItems.Count == 0) return;
+        var cacKhoa = lstDaGhep.Items.Cast<MucLopGhep>().Concat(lstCoTheGhep.SelectedItems.Cast<MucLopGhep>())
+            .Select(muc => muc.Lop.KhoaHoc.Trim()).Distinct(StringComparer.OrdinalIgnoreCase);
+        if (cacKhoa.Skip(1).Any())
+        {
+            lblBao.Text = "Chỉ được ghép các lớp chuyên ngành cùng khóa tuyển sinh.";
+            return;
+        }
         ChuyenMuc(lstCoTheGhep, lstDaGhep);
         CapNhatTongSiSo();
     }
@@ -351,7 +358,6 @@ public partial class UcLopHocPhan : UserControl
         });
     }
 
-    private static string? TuyChon(string s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
     private async void LocBoMon_Changed(object? sender, EventArgs e)
     {
@@ -359,13 +365,13 @@ public partial class UcLopHocPhan : UserControl
         _dangNapLoc = true;
         try
         {
-            _locBm = TuyChon(cboLocBoMon.SelectedValue as string ?? "");
+            _locBm = UxDesktopHelper.ChuoiTuyChon(cboLocBoMon.SelectedValue as string ?? "");
             _locMh = null;
             NapLocMonHoc(_locBm);
         }
         finally { _dangNapLoc = false; }
         _loc = txtTim.Text.Trim();
-        _locHk = TuyChon(cboLocHocKy.SelectedValue as string ?? "");
+        _locHk = UxDesktopHelper.ChuoiTuyChon(cboLocHocKy.SelectedValue as string ?? "");
         _locTrangThai = cboLocTrangThai.SelectedIndex > 0 ? cboLocTrangThai.Text : null;
         await ThucHien(() => Tai(1));
     }
@@ -373,9 +379,9 @@ public partial class UcLopHocPhan : UserControl
     private async void Tim_Click(object? sender, EventArgs e)
     {
         _loc = txtTim.Text.Trim();
-        _locHk = TuyChon(cboLocHocKy.SelectedValue as string ?? "");
-        _locBm = TuyChon(cboLocBoMon.SelectedValue as string ?? "");
-        _locMh = TuyChon(cboLocMonHoc.SelectedValue as string ?? "");
+        _locHk = UxDesktopHelper.ChuoiTuyChon(cboLocHocKy.SelectedValue as string ?? "");
+        _locBm = UxDesktopHelper.ChuoiTuyChon(cboLocBoMon.SelectedValue as string ?? "");
+        _locMh = UxDesktopHelper.ChuoiTuyChon(cboLocMonHoc.SelectedValue as string ?? "");
         _locTrangThai = cboLocTrangThai.SelectedIndex > 0 ? cboLocTrangThai.Text : null;
         await ThucHien(() => Tai(1));
     }

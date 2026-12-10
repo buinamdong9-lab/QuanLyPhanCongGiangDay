@@ -15,8 +15,7 @@ internal static class MonHocBLL
     public static Task<TrangMonHoc> LayTrang(Phien phien, string tim, string? locBoMon, long trang, int co)
     {
         KiemTraQuyen(phien);
-        if (tim.Length > 100 || trang < 1 || co is not (20 or 50 or 100))
-            throw new ArgumentException("Bộ lọc hoặc kích thước trang không hợp lệ.");
+        DaoTao.KiemTraPhanTrang(tim, trang, co);
         return MonHocDAL.LayTrang(phien, tim.Trim(), locBoMon, trang, co);
     }
 
