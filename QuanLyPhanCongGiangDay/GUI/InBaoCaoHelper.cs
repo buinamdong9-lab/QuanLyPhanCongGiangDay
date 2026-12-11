@@ -6,7 +6,8 @@ namespace QuanLyPhanCongGiangDay.GUI;
 internal static class InBaoCaoHelper
 {
     public static PrintDocument TaoTaiLieuIn(
-        string tieuDe, string phuDe, IReadOnlyList<string> cot, IReadOnlyList<IReadOnlyList<object?>> dong, bool ngang = true)
+        string tieuDe, string phuDe, IReadOnlyList<string> cot, IReadOnlyList<IReadOnlyList<object?>> dong,
+        bool ngang = true, IReadOnlyList<string>? chuKy = null)
     {
         if (cot.Count == 0) throw new ArgumentException("Bảng in phải có ít nhất một cột.");
         var doc = new PrintDocument { DocumentName = tieuDe };
@@ -88,6 +89,26 @@ internal static class InBaoCaoHelper
                 chiSoDong++;
             }
 
+            if (chuKy != null && chuKy.Count > 0)
+            {
+                float canChieuCao = 72F;
+                if (y + canChieuCao > chanTrang)
+                {
+                    g.DrawString($"Trang {soTrang}", fPhuDe, Brushes.DimGray, v.Right - 70, v.Bottom - 16);
+                    e.HasMorePages = true;
+                    return;
+                }
+                y += 18F;
+                float cotRong = v.Width / (float)chuKy.Count;
+                for (int i = 0; i < chuKy.Count; i++)
+                {
+                    var rKy = new RectangleF(v.Left + i * cotRong, y, cotRong, 20F);
+                    g.DrawString(chuKy[i], fHeader, bText, rKy, sfCenter);
+                    var rGhiChu = new RectangleF(v.Left + i * cotRong, y + 18F, cotRong, 16F);
+                    g.DrawString("(Ký, ghi rõ họ tên)", fPhuDe, Brushes.DimGray, rGhiChu, sfCenter);
+                }
+            }
+
             g.DrawString($"Trang {soTrang}", fPhuDe, Brushes.DimGray, v.Right - 70, v.Bottom - 16);
             e.HasMorePages = false;
         };
@@ -96,9 +117,10 @@ internal static class InBaoCaoHelper
 
     public static void XemTruocVaIn(
         IWin32Window? owner, string tieuDe, string phuDe,
-        IReadOnlyList<string> cot, IReadOnlyList<IReadOnlyList<object?>> dong, bool ngang = true)
+        IReadOnlyList<string> cot, IReadOnlyList<IReadOnlyList<object?>> dong,
+        bool ngang = true, IReadOnlyList<string>? chuKy = null)
     {
-        using var doc = TaoTaiLieuIn(tieuDe, phuDe, cot, dong, ngang);
+        using var doc = TaoTaiLieuIn(tieuDe, phuDe, cot, dong, ngang, chuKy);
         using var dlg = new PrintPreviewDialog { Document = doc, Width = 1040, Height = 740, StartPosition = FormStartPosition.CenterParent };
         dlg.ShowDialog(owner);
     }

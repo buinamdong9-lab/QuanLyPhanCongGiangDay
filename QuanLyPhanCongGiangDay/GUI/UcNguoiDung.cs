@@ -144,7 +144,7 @@ public partial class UcNguoiDung : UserControl
         {
             lblMatKhau.Text = "Mật khẩu mới:";
             lblBao.ForeColor = MilitaryTheme.Primary;
-            lblBao.Text = $"Đặt lại mật khẩu mới cho {nd!.TenDangNhap} (băm BCrypt).";
+            lblBao.Text = $"Đặt lại mật khẩu mới cho {nd!.TenDangNhap}.";
         }
         CapNhatNut();
         (cheDo == 1 ? (Control)txtMa : cheDo == 2 ? cboVaiTro : txtMatKhau).Focus();

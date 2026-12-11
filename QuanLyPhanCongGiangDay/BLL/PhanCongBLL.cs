@@ -5,9 +5,9 @@ namespace QuanLyPhanCongGiangDay.BLL;
 
 internal static class PhanCongBLL
 {
-    public static bool CoQuyen(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa" or "Chủ nhiệm bộ môn";
-    public static bool CoQuyenDeXuat(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa" or "Chủ nhiệm bộ môn";
-    public static bool CoQuyenDuyet(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa";
+    public static bool CoQuyen(Phien phien) => phien.VaiTro == "Admin";
+    public static bool CoQuyenDeXuat(Phien phien) => phien.VaiTro == "Admin";
+    public static bool CoQuyenDuyet(Phien phien) => phien.VaiTro == "Admin";
 
     private static void KiemTraQuyen(Phien phien)
     {

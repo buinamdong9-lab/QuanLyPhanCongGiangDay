@@ -32,6 +32,7 @@ partial class FrmMain
     private RadioButton btnLopChuyenNganh = null!;
     private RadioButton btnLopHocPhan = null!;
     private RadioButton btnPhanCong = null!;
+    private RadioButton btnPhieuPhanCong = null!;
     private RadioButton btnLapLich = null!;
     private RadioButton btnDashboard = null!;
     private RadioButton btnThongKe = null!;
@@ -45,6 +46,7 @@ partial class FrmMain
     private UcThongKe ucThongKe = null!;
     private UcLichGiangDay ucLichGiangDay = null!;
     private UcPhanCongGiangDay ucPhanCongGiangDay = null!;
+    private UcPhieuPhanCong ucPhieuPhanCong = null!;
     private UcLopHocPhan ucLopHocPhan = null!;
     private UcLopChuyenNganh ucLopChuyenNganh = null!;
     private UcPhongHoc ucPhongHoc = null!;
@@ -86,6 +88,7 @@ partial class FrmMain
         lblDaoTao = new Label();
         btnLopHocPhan = new RadioButton();
         btnPhanCong = new RadioButton();
+        btnPhieuPhanCong = new RadioButton();
         btnLapLich = new RadioButton();
         btnDashboard = new RadioButton();
         btnThongKe = new RadioButton();
@@ -103,6 +106,7 @@ partial class FrmMain
         ucThongKe = new UcThongKe();
         ucLichGiangDay = new UcLichGiangDay();
         ucPhanCongGiangDay = new UcPhanCongGiangDay();
+        ucPhieuPhanCong = new UcPhieuPhanCong();
         ucLopHocPhan = new UcLopHocPhan();
         ucLopChuyenNganh = new UcLopChuyenNganh();
         ucPhongHoc = new UcPhongHoc();
@@ -305,20 +309,22 @@ partial class FrmMain
         pnlMenu.Controls.Add(btnPhongHoc, 0, 9);
         pnlMenu.Controls.Add(btnLopChuyenNganh, 0, 10);
         pnlMenu.Controls.Add(lblDaoTao, 0, 11);
-        pnlMenu.Controls.Add(btnLopHocPhan, 0, 12);
-        pnlMenu.Controls.Add(btnPhanCong, 0, 13);
-        pnlMenu.Controls.Add(btnLapLich, 0, 14);
-        pnlMenu.Controls.Add(btnDashboard, 0, 15);
-        pnlMenu.Controls.Add(btnThongKe, 0, 16);
-        pnlMenu.Controls.Add(lblHeThong, 0, 17);
-        pnlMenu.Controls.Add(btnNguoiDung, 0, 18);
-        pnlMenu.Controls.Add(btnNhatKy, 0, 19);
+        pnlMenu.Controls.Add(btnPhieuPhanCong, 0, 12);
+        pnlMenu.Controls.Add(btnLopHocPhan, 0, 13);
+        pnlMenu.Controls.Add(btnPhanCong, 0, 14);
+        pnlMenu.Controls.Add(btnLapLich, 0, 15);
+        pnlMenu.Controls.Add(btnDashboard, 0, 16);
+        pnlMenu.Controls.Add(btnThongKe, 0, 17);
+        pnlMenu.Controls.Add(lblHeThong, 0, 18);
+        pnlMenu.Controls.Add(btnNguoiDung, 0, 19);
+        pnlMenu.Controls.Add(btnNhatKy, 0, 20);
         pnlMenu.Dock = DockStyle.Fill;
         pnlMenu.Location = new Point(0, 0);
         pnlMenu.Margin = new Padding(0);
         pnlMenu.Name = "pnlMenu";
         pnlMenu.Padding = new Padding(10, 6, 10, 4);
-        pnlMenu.RowCount = 20;
+        pnlMenu.RowCount = 21;
+        pnlMenu.RowStyles.Add(new RowStyle());
         pnlMenu.RowStyles.Add(new RowStyle());
         pnlMenu.RowStyles.Add(new RowStyle());
         pnlMenu.RowStyles.Add(new RowStyle());
@@ -636,6 +642,29 @@ partial class FrmMain
         btnPhanCong.UseVisualStyleBackColor = false;
         btnPhanCong.Click += PhanCong_Click;
         // 
+        // btnPhieuPhanCong
+        // 
+        btnPhieuPhanCong.Appearance = Appearance.Button;
+        btnPhieuPhanCong.BackColor = Color.FromArgb(53, 78, 50);
+        btnPhieuPhanCong.Cursor = Cursors.Hand;
+        btnPhieuPhanCong.Dock = DockStyle.Top;
+        btnPhieuPhanCong.FlatAppearance.BorderSize = 0;
+        btnPhieuPhanCong.FlatAppearance.CheckedBackColor = Color.FromArgb(89, 107, 59);
+        btnPhieuPhanCong.FlatAppearance.MouseDownBackColor = Color.FromArgb(89, 107, 59);
+        btnPhieuPhanCong.FlatAppearance.MouseOverBackColor = Color.FromArgb(69, 90, 56);
+        btnPhieuPhanCong.FlatStyle = FlatStyle.Flat;
+        btnPhieuPhanCong.Font = new Font("Segoe UI", 9.5F);
+        btnPhieuPhanCong.ForeColor = Color.White;
+        btnPhieuPhanCong.Location = new Point(10, 398);
+        btnPhieuPhanCong.Margin = new Padding(0, 1, 0, 0);
+        btnPhieuPhanCong.Name = "btnPhieuPhanCong";
+        btnPhieuPhanCong.Padding = new Padding(12, 0, 6, 0);
+        btnPhieuPhanCong.Size = new Size(208, 28);
+        btnPhieuPhanCong.TabIndex = 14;
+        btnPhieuPhanCong.Text = "Phiếu phân công";
+        btnPhieuPhanCong.UseVisualStyleBackColor = false;
+        btnPhieuPhanCong.Click += PhieuPhanCong_Click;
+        // 
         // btnLapLich
         // 
         btnLapLich.Appearance = Appearance.Button;
@@ -847,6 +876,7 @@ partial class FrmMain
         pnlNoiDung.Controls.Add(ucThongKe);
         pnlNoiDung.Controls.Add(ucLichGiangDay);
         pnlNoiDung.Controls.Add(ucPhanCongGiangDay);
+        pnlNoiDung.Controls.Add(ucPhieuPhanCong);
         pnlNoiDung.Controls.Add(ucLopHocPhan);
         pnlNoiDung.Controls.Add(ucLopChuyenNganh);
         pnlNoiDung.Controls.Add(ucPhongHoc);
@@ -923,6 +953,16 @@ partial class FrmMain
         ucPhanCongGiangDay.Size = new Size(1212, 769);
         ucPhanCongGiangDay.TabIndex = 5;
         ucPhanCongGiangDay.Visible = false;
+        // 
+        // ucPhieuPhanCong
+        // 
+        ucPhieuPhanCong.Dock = DockStyle.Fill;
+        ucPhieuPhanCong.Font = new Font("Segoe UI", 11F);
+        ucPhieuPhanCong.Location = new Point(0, 0);
+        ucPhieuPhanCong.Name = "ucPhieuPhanCong";
+        ucPhieuPhanCong.Size = new Size(1212, 769);
+        ucPhieuPhanCong.TabIndex = 6;
+        ucPhieuPhanCong.Visible = false;
         // 
         // ucLopHocPhan
         // 

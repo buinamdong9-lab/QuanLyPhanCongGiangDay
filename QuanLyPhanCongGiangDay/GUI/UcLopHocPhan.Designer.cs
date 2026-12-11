@@ -255,7 +255,7 @@ partial class UcLopHocPhan
         btnTim.FlatStyle = FlatStyle.Flat;
         btnTim.Location = new Point(878, 3);
         btnTim.Name = "btnTim";
-        btnTim.Size = new Size(96, 40);
+        btnTim.Size = new Size(100, 40);
         btnTim.TabIndex = 5;
         btnTim.Text = "Tìm kiếm";
         btnTim.UseVisualStyleBackColor = false;
@@ -266,9 +266,9 @@ partial class UcLopHocPhan
         btnMoi.AutoSize = true;
         btnMoi.BackColor = Color.White;
         btnMoi.FlatStyle = FlatStyle.Flat;
-        btnMoi.Location = new Point(980, 3);
+        btnMoi.Location = new Point(984, 3);
         btnMoi.Name = "btnMoi";
-        btnMoi.Size = new Size(92, 40);
+        btnMoi.Size = new Size(96, 40);
         btnMoi.TabIndex = 6;
         btnMoi.Text = "Làm mới";
         btnMoi.UseVisualStyleBackColor = false;
@@ -287,7 +287,7 @@ partial class UcLopHocPhan
         pnlNhap.Name = "pnlNhap";
         pnlNhap.RowCount = 1;
         pnlNhap.RowStyles.Add(new RowStyle());
-        pnlNhap.Size = new Size(1122, 230);
+        pnlNhap.Size = new Size(1122, 265);
         pnlNhap.TabIndex = 2;
         // 
         // pnlThongTin
@@ -322,7 +322,7 @@ partial class UcLopHocPhan
         pnlThongTin.RowStyles.Add(new RowStyle());
         pnlThongTin.RowStyles.Add(new RowStyle());
         pnlThongTin.RowStyles.Add(new RowStyle());
-        pnlThongTin.Size = new Size(510, 260);
+        pnlThongTin.Size = new Size(510, 259);
         pnlThongTin.TabIndex = 0;
         // 
         // lblMa
@@ -369,7 +369,7 @@ partial class UcLopHocPhan
         // 
         lblMonHoc.Anchor = AnchorStyles.Left;
         lblMonHoc.AutoSize = true;
-        lblMonHoc.Location = new Point(3, 80);
+        lblMonHoc.Location = new Point(3, 83);
         lblMonHoc.Name = "lblMonHoc";
         lblMonHoc.Size = new Size(87, 25);
         lblMonHoc.TabIndex = 4;
@@ -392,9 +392,9 @@ partial class UcLopHocPhan
         // 
         lblPhuTrach.Anchor = AnchorStyles.Left;
         lblPhuTrach.AutoSize = true;
-        lblPhuTrach.Location = new Point(3, 118);
+        lblPhuTrach.Location = new Point(3, 121);
         lblPhuTrach.Name = "lblPhuTrach";
-        lblPhuTrach.Size = new Size(88, 25);
+        lblPhuTrach.Size = new Size(93, 25);
         lblPhuTrach.TabIndex = 6;
         lblPhuTrach.Text = "Phụ trách";
         // 
@@ -403,7 +403,7 @@ partial class UcLopHocPhan
         txtPhuTrach.AccessibleName = "Bộ môn và khoa phụ trách";
         txtPhuTrach.BackColor = Color.FromArgb(245, 247, 242);
         txtPhuTrach.Dock = DockStyle.Top;
-        txtPhuTrach.Location = new Point(113, 116);
+        txtPhuTrach.Location = new Point(113, 118);
         txtPhuTrach.Name = "txtPhuTrach";
         txtPhuTrach.ReadOnly = true;
         txtPhuTrach.Size = new Size(382, 32);
@@ -414,7 +414,7 @@ partial class UcLopHocPhan
         // 
         lblHocKy.Anchor = AnchorStyles.Left;
         lblHocKy.AutoSize = true;
-        lblHocKy.Location = new Point(3, 114);
+        lblHocKy.Location = new Point(3, 157);
         lblHocKy.Name = "lblHocKy";
         lblHocKy.Size = new Size(68, 25);
         lblHocKy.TabIndex = 6;
@@ -426,7 +426,7 @@ partial class UcLopHocPhan
         cboHocKy.DisplayMember = "HienThi";
         cboHocKy.Dock = DockStyle.Top;
         cboHocKy.DropDownStyle = ComboBoxStyle.DropDownList;
-        cboHocKy.Location = new Point(113, 113);
+        cboHocKy.Location = new Point(113, 156);
         cboHocKy.Name = "cboHocKy";
         cboHocKy.Size = new Size(382, 33);
         cboHocKy.TabIndex = 7;
@@ -436,7 +436,7 @@ partial class UcLopHocPhan
         // 
         lblSiSo.Anchor = AnchorStyles.Left;
         lblSiSo.AutoSize = true;
-        lblSiSo.Location = new Point(3, 150);
+        lblSiSo.Location = new Point(3, 193);
         lblSiSo.Name = "lblSiSo";
         lblSiSo.Size = new Size(104, 25);
         lblSiSo.TabIndex = 8;
@@ -446,7 +446,7 @@ partial class UcLopHocPhan
         // 
         nudSiSo.AccessibleName = "Sĩ số tối đa";
         nudSiSo.Dock = DockStyle.Top;
-        nudSiSo.Location = new Point(113, 147);
+        nudSiSo.Location = new Point(113, 190);
         nudSiSo.Maximum = new decimal(new int[] { int.MaxValue, 0, 0, 0 });
         nudSiSo.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
         nudSiSo.Name = "nudSiSo";
@@ -459,7 +459,7 @@ partial class UcLopHocPhan
         // 
         lblTrangThai.Anchor = AnchorStyles.Left;
         lblTrangThai.AutoSize = true;
-        lblTrangThai.Location = new Point(3, 190);
+        lblTrangThai.Location = new Point(3, 229);
         lblTrangThai.Name = "lblTrangThai";
         lblTrangThai.Size = new Size(96, 25);
         lblTrangThai.TabIndex = 10;
@@ -471,7 +471,7 @@ partial class UcLopHocPhan
         cboTrangThai.Dock = DockStyle.Top;
         cboTrangThai.DropDownStyle = ComboBoxStyle.DropDownList;
         cboTrangThai.Items.AddRange(new object[] { "Đang mở", "Đã đóng", "Đã hủy" });
-        cboTrangThai.Location = new Point(113, 185);
+        cboTrangThai.Location = new Point(113, 228);
         cboTrangThai.Name = "cboTrangThai";
         cboTrangThai.Size = new Size(382, 33);
         cboTrangThai.TabIndex = 11;
@@ -495,7 +495,7 @@ partial class UcLopHocPhan
         pnlGhep.RowStyles.Add(new RowStyle());
         pnlGhep.RowStyles.Add(new RowStyle());
         pnlGhep.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        pnlGhep.Size = new Size(600, 224);
+        pnlGhep.Size = new Size(600, 259);
         pnlGhep.TabIndex = 1;
         // 
         // lblTongSiSo
@@ -522,7 +522,7 @@ partial class UcLopHocPhan
         // lblDaGhep
         // 
         lblDaGhep.AutoSize = true;
-        lblDaGhep.Location = new Point(344, 25);
+        lblDaGhep.Location = new Point(355, 25);
         lblDaGhep.Name = "lblDaGhep";
         lblDaGhep.Size = new Size(117, 25);
         lblDaGhep.TabIndex = 2;
@@ -536,7 +536,7 @@ partial class UcLopHocPhan
         lstCoTheGhep.Location = new Point(3, 53);
         lstCoTheGhep.Name = "lstCoTheGhep";
         lstCoTheGhep.SelectionMode = SelectionMode.MultiExtended;
-        lstCoTheGhep.Size = new Size(253, 168);
+        lstCoTheGhep.Size = new Size(242, 203);
         lstCoTheGhep.TabIndex = 3;
         lstCoTheGhep.DoubleClick += GhepThem_Click;
         // 
@@ -547,7 +547,7 @@ partial class UcLopHocPhan
         pnlChuyenLop.Controls.Add(btnGhepThem);
         pnlChuyenLop.Controls.Add(btnGhepBo);
         pnlChuyenLop.FlowDirection = FlowDirection.TopDown;
-        pnlChuyenLop.Location = new Point(262, 93);
+        pnlChuyenLop.Location = new Point(251, 110);
         pnlChuyenLop.Name = "pnlChuyenLop";
         pnlChuyenLop.Size = new Size(98, 88);
         pnlChuyenLop.TabIndex = 4;
@@ -583,10 +583,10 @@ partial class UcLopHocPhan
         lstDaGhep.AccessibleName = "Lớp chuyên ngành đã ghép";
         lstDaGhep.Dock = DockStyle.Fill;
         lstDaGhep.FormattingEnabled = true;
-        lstDaGhep.Location = new Point(344, 53);
+        lstDaGhep.Location = new Point(355, 53);
         lstDaGhep.Name = "lstDaGhep";
         lstDaGhep.SelectionMode = SelectionMode.MultiExtended;
-        lstDaGhep.Size = new Size(253, 168);
+        lstDaGhep.Size = new Size(242, 203);
         lstDaGhep.TabIndex = 5;
         lstDaGhep.DoubleClick += GhepBo_Click;
         // 
@@ -600,7 +600,7 @@ partial class UcLopHocPhan
         pnlLenh.Controls.Add(btnLuu);
         pnlLenh.Controls.Add(btnHuy);
         pnlLenh.Dock = DockStyle.Fill;
-        pnlLenh.Location = new Point(19, 353);
+        pnlLenh.Location = new Point(19, 388);
         pnlLenh.Name = "pnlLenh";
         pnlLenh.Size = new Size(1122, 46);
         pnlLenh.TabIndex = 3;
@@ -676,7 +676,6 @@ partial class UcLopHocPhan
         dgv.AllowUserToDeleteRows = false;
         dataGridViewCellStyle1.BackColor = Color.FromArgb(243, 245, 239);
         dgv.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-        dgv.AutoGenerateColumns = false;
         dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgv.BackgroundColor = Color.White;
         dgv.BorderStyle = BorderStyle.None;
@@ -692,7 +691,7 @@ partial class UcLopHocPhan
         dgv.Columns.AddRange(new DataGridViewColumn[] { colMaLHP, colTenLop, colMonHoc, colBoMon, colKhoa, colHocKy, colSiSoToiDa, colTongGhep, colSoLop, colTrangThai });
         dgv.Dock = DockStyle.Fill;
         dgv.EnableHeadersVisualStyles = false;
-        dgv.Location = new Point(19, 405);
+        dgv.Location = new Point(19, 440);
         dgv.MultiSelect = false;
         dgv.Name = "dgv";
         dgv.ReadOnly = true;
@@ -700,7 +699,7 @@ partial class UcLopHocPhan
         dgv.RowHeadersWidth = 51;
         dgv.RowTemplate.Height = 36;
         dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgv.Size = new Size(1122, 219);
+        dgv.Size = new Size(1122, 224);
         dgv.TabIndex = 4;
         dgv.CurrentCellChanged += ChonLopHocPhan;
         // 
@@ -709,70 +708,90 @@ partial class UcLopHocPhan
         colMaLHP.DataPropertyName = "MaLHP";
         colMaLHP.FillWeight = 78F;
         colMaLHP.HeaderText = "Mã LHP";
+        colMaLHP.MinimumWidth = 6;
         colMaLHP.Name = "colMaLHP";
+        colMaLHP.ReadOnly = true;
         // 
         // colTenLop
         // 
         colTenLop.DataPropertyName = "TenLop";
         colTenLop.FillWeight = 165F;
         colTenLop.HeaderText = "Tên lớp";
+        colTenLop.MinimumWidth = 6;
         colTenLop.Name = "colTenLop";
+        colTenLop.ReadOnly = true;
         // 
         // colMonHoc
         // 
         colMonHoc.DataPropertyName = "TenMH";
         colMonHoc.FillWeight = 145F;
         colMonHoc.HeaderText = "Môn học";
+        colMonHoc.MinimumWidth = 6;
         colMonHoc.Name = "colMonHoc";
+        colMonHoc.ReadOnly = true;
         // 
         // colBoMon
         // 
         colBoMon.DataPropertyName = "TenBM";
         colBoMon.FillWeight = 140F;
         colBoMon.HeaderText = "Bộ môn";
+        colBoMon.MinimumWidth = 6;
         colBoMon.Name = "colBoMon";
+        colBoMon.ReadOnly = true;
         // 
         // colKhoa
         // 
         colKhoa.DataPropertyName = "TenKhoa";
         colKhoa.FillWeight = 115F;
         colKhoa.HeaderText = "Khoa";
+        colKhoa.MinimumWidth = 6;
         colKhoa.Name = "colKhoa";
+        colKhoa.ReadOnly = true;
         // 
         // colHocKy
         // 
         colHocKy.DataPropertyName = "TenHK";
         colHocKy.FillWeight = 115F;
         colHocKy.HeaderText = "Học kỳ";
+        colHocKy.MinimumWidth = 6;
         colHocKy.Name = "colHocKy";
+        colHocKy.ReadOnly = true;
         // 
         // colSiSoToiDa
         // 
         colSiSoToiDa.DataPropertyName = "SiSoToiDa";
         colSiSoToiDa.FillWeight = 58F;
         colSiSoToiDa.HeaderText = "Tối đa";
+        colSiSoToiDa.MinimumWidth = 6;
         colSiSoToiDa.Name = "colSiSoToiDa";
+        colSiSoToiDa.ReadOnly = true;
         // 
         // colTongGhep
         // 
         colTongGhep.DataPropertyName = "TongSiSoGhep";
         colTongGhep.FillWeight = 62F;
         colTongGhep.HeaderText = "Đã ghép";
+        colTongGhep.MinimumWidth = 6;
         colTongGhep.Name = "colTongGhep";
+        colTongGhep.ReadOnly = true;
         // 
         // colSoLop
         // 
         colSoLop.DataPropertyName = "SoLopGhep";
         colSoLop.FillWeight = 56F;
         colSoLop.HeaderText = "Số lớp";
+        colSoLop.MinimumWidth = 6;
         colSoLop.Name = "colSoLop";
+        colSoLop.ReadOnly = true;
         // 
         // colTrangThai
         // 
         colTrangThai.DataPropertyName = "TrangThai";
         colTrangThai.FillWeight = 86F;
         colTrangThai.HeaderText = "Trạng thái";
+        colTrangThai.MinimumWidth = 6;
         colTrangThai.Name = "colTrangThai";
+        colTrangThai.ReadOnly = true;
         // 
         // pnlTrang
         // 
@@ -785,7 +804,7 @@ partial class UcLopHocPhan
         pnlTrang.Controls.Add(cboCo);
         pnlTrang.Controls.Add(lblTrang);
         pnlTrang.Dock = DockStyle.Fill;
-        pnlTrang.Location = new Point(19, 630);
+        pnlTrang.Location = new Point(19, 670);
         pnlTrang.Name = "pnlTrang";
         pnlTrang.Size = new Size(1122, 46);
         pnlTrang.TabIndex = 5;
@@ -866,7 +885,7 @@ partial class UcLopHocPhan
         // 
         lblBao.Anchor = AnchorStyles.Left;
         lblBao.AutoSize = true;
-        lblBao.Location = new Point(19, 679);
+        lblBao.Location = new Point(19, 719);
         lblBao.Name = "lblBao";
         lblBao.Size = new Size(0, 25);
         lblBao.TabIndex = 6;

@@ -81,6 +81,7 @@ internal static class AntdMilitaryDesignSystem
         ["btnPhongHoc"] = "<svg viewBox='0 0 24 24'><path d='M3 21h18v-2H3v2zM5 3v14h14V3H5zm4 4h2v2H9V7zm4 0h2v2h-2V7zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z'/></svg>",
         ["btnLopChuyenNganh"] = "<svg viewBox='0 0 24 24'><path d='M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z'/></svg>",
         ["btnLopHocPhan"] = "<svg viewBox='0 0 24 24'><path d='M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z'/></svg>",
+        ["btnPhieuPhanCong"] = "<svg viewBox='0 0 24 24'><path d='M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z'/></svg>",
         ["btnPhanCong"] = "<svg viewBox='0 0 24 24'><path d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/></svg>",
         ["btnLapLich"] = "<svg viewBox='0 0 24 24'><path d='M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z'/></svg>",
         ["btnDashboard"] = "<svg viewBox='0 0 24 24'><path d='M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z'/></svg>",
@@ -474,6 +475,14 @@ internal static class AntdMilitaryDesignSystem
             return true;
         }
 
+        if (s.Contains("đã gửi pđt"))
+        {
+            nen = Color.FromArgb(224, 240, 255);
+            vien = Color.FromArgb(147, 197, 253);
+            chu = Color.FromArgb(29, 78, 137);
+            return true;
+        }
+
         if (s.Contains("đã duyệt") || s.Contains("đủ tiết") || s.Contains("đang mở")
             || s.Contains("hoạt động") || s.Contains("đang giảng") || s.Contains("bình thường"))
         {
@@ -483,7 +492,8 @@ internal static class AntdMilitaryDesignSystem
             return true;
         }
 
-        if (s.Contains("chờ duyệt") || s.Contains("thiếu") || s.Contains("tạm") || s.Contains("thi"))
+        if (s.Contains("chờ duyệt") || s.Contains("chờ khoa") || s.Contains("chờ bộ môn")
+            || s.Contains("thiếu") || s.Contains("tạm") || s.Contains("thi"))
         {
             nen = Color.FromArgb(255, 246, 224);
             vien = Color.FromArgb(238, 203, 126);
@@ -491,7 +501,8 @@ internal static class AntdMilitaryDesignSystem
             return true;
         }
 
-        if (s.Contains("từ chối") || s.Contains("chưa phân công") || s.Contains("khóa")
+        if (s.Contains("từ chối") || s.Contains("chưa phân công") || s.Contains("cần chỉnh sửa")
+            || s.Contains("trả lại") || s.Contains("khóa")
             || s.Contains("nghỉ") || s.Contains("bận") || s.Contains("lỗi"))
         {
             nen = Color.FromArgb(253, 236, 236);
@@ -528,6 +539,13 @@ internal static class AntdMilitaryDesignSystem
         bool laThanhCong = msg.Contains("thành công", StringComparison.OrdinalIgnoreCase)
             || msg.StartsWith("Đã lưu", StringComparison.OrdinalIgnoreCase)
             || msg.StartsWith("Đã thêm", StringComparison.OrdinalIgnoreCase)
+            || msg.StartsWith("Đã tạo", StringComparison.OrdinalIgnoreCase)
+            || msg.StartsWith("Đã xóa", StringComparison.OrdinalIgnoreCase)
+            || msg.StartsWith("Đã gửi", StringComparison.OrdinalIgnoreCase)
+            || msg.StartsWith("Đã nộp", StringComparison.OrdinalIgnoreCase)
+            || msg.StartsWith("Đã trả lại", StringComparison.OrdinalIgnoreCase)
+            || msg.StartsWith("Đã bỏ", StringComparison.OrdinalIgnoreCase)
+            || msg.StartsWith("Khoa đã duyệt", StringComparison.OrdinalIgnoreCase)
             || msg.StartsWith("Đã cập nhật", StringComparison.OrdinalIgnoreCase)
             || msg.StartsWith("Đã duyệt", StringComparison.OrdinalIgnoreCase)
             || msg.StartsWith("Đã từ chối", StringComparison.OrdinalIgnoreCase)

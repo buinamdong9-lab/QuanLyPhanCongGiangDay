@@ -24,9 +24,6 @@ internal static class NguoiDungBLL
         if (!CoQuyenDoiMatKhau(phien)) throw new UnauthorizedAccessException("Tài khoản không có quyền đổi mật khẩu.");
     }
 
-    private static bool LaBCryptHopLe(string bam) =>
-        bam.Length == 60 && (bam.StartsWith("$2a$") || bam.StartsWith("$2b$") || bam.StartsWith("$2y$"));
-
     private static void KiemTraMatKhauMoi(string mk, string xacNhan)
     {
         if (string.IsNullOrEmpty(mk) || mk.Length < 6 || mk.Length > 100)
@@ -81,10 +78,7 @@ internal static class NguoiDungBLL
             GhiNhanDangNhapSai(tenDangNhap);
             return null;
         }
-        if (!LaBCryptHopLe(tt.MatKhauBam)) throw new DinhDangMatKhauException();
-        bool dung;
-        try { dung = await Task.Run(() => BCrypt.Net.BCrypt.Verify(matKhau, tt.MatKhauBam)); }
-        catch (BCrypt.Net.SaltParseException) { throw new DinhDangMatKhauException(); }
+        bool dung = string.Equals(matKhau, tt.MatKhauBam, StringComparison.Ordinal);
         if (!dung)
         {
             GhiNhanDangNhapSai(tenDangNhap);
@@ -140,8 +134,7 @@ internal static class NguoiDungBLL
         if (maGv != null && maGv.Length > 10)
             throw new ArgumentException("Mã giáo viên liên kết không hợp lệ.");
         KiemTraMatKhauMoi(matKhau, xacNhan);
-        string bam = await Task.Run(() => BCrypt.Net.BCrypt.HashPassword(matKhau, 11));
-        await NguoiDungDAL.ThemAsync(phien, maMoi, tenDangNhap, vaiTro, trangThai, maGv, bam);
+        await NguoiDungDAL.ThemAsync(phien, maMoi, tenDangNhap, vaiTro, trangThai, maGv, matKhau);
         await NhatKyBLL.GhiAnToanAsync(phien, "Thêm tài khoản", "Người dùng", maMoi, $"{tenDangNhap} ({vaiTro}).");
     }
 
@@ -178,8 +171,7 @@ internal static class NguoiDungBLL
         maSua = maSua.Trim();
         if (maSua.Length is 0 or > 10) throw new ArgumentException("Chọn tài khoản cần đặt lại mật khẩu.");
         KiemTraMatKhauMoi(matKhauMoi, xacNhan);
-        string bam = await Task.Run(() => BCrypt.Net.BCrypt.HashPassword(matKhauMoi, 11));
-        await NguoiDungDAL.DatLaiMatKhauAsync(phien, maSua, bam);
+        await NguoiDungDAL.DatLaiMatKhauAsync(phien, maSua, matKhauMoi);
         await NhatKyBLL.GhiAnToanAsync(phien, "Đặt lại mật khẩu", "Người dùng", maSua);
     }
 
@@ -191,14 +183,9 @@ internal static class NguoiDungBLL
         KiemTraMatKhauMoi(mkMoi, xacNhan);
         if (mkMoi == mkCu)
             throw new ArgumentException("Mật khẩu mới phải khác mật khẩu hiện tại.");
-        string hashCu = await NguoiDungDAL.LayHashCaNhanAsync(phien);
-        if (!LaBCryptHopLe(hashCu)) throw new DinhDangMatKhauException();
-        bool dung;
-        try { dung = await Task.Run(() => BCrypt.Net.BCrypt.Verify(mkCu, hashCu)); }
-        catch (BCrypt.Net.SaltParseException) { throw new DinhDangMatKhauException(); }
-        if (!dung) throw new ArgumentException("Mật khẩu hiện tại không đúng.");
-        string hashMoi = await Task.Run(() => BCrypt.Net.BCrypt.HashPassword(mkMoi, 11));
-        await NguoiDungDAL.DoiMatKhauAsync(phien, hashCu, hashMoi);
+        string mkLuu = await NguoiDungDAL.LayHashCaNhanAsync(phien);
+        if (!string.Equals(mkCu, mkLuu, StringComparison.Ordinal)) throw new ArgumentException("Mật khẩu hiện tại không đúng.");
+        await NguoiDungDAL.DoiMatKhauAsync(phien, mkLuu, mkMoi);
         await NhatKyBLL.GhiAnToanAsync(phien, "Đổi mật khẩu", "Tài khoản", phien.MaND);
     }
 }

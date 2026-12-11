@@ -33,7 +33,10 @@ public partial class FrmMain : Form
 
         btnThongKe.Visible = btnDashboard.Visible = coThongKe;
         btnLapLich.Visible = LichBLL.CoQuyen(phien);
-        btnPhanCong.Visible = PhanCongBLL.CoQuyen(phien);
+        btnPhanCong.Visible = phien.VaiTro is "Admin" or "Chủ nhiệm bộ môn";
+        btnPhanCong.Text = "Phân công giảng dạy";
+        btnPhieuPhanCong.Visible = phien.VaiTro is "Admin" or "Trưởng khoa";
+        btnPhieuPhanCong.Text = "Phiếu phân công";
         btnLopHocPhan.Visible = LopHocPhanBLL.CoQuyen(phien);
         btnLopChuyenNganh.Visible = LopChuyenNganhBLL.CoQuyen(phien);
         btnPhongHoc.Visible = PhongHocBLL.CoQuyen(phien);
@@ -48,6 +51,7 @@ public partial class FrmMain : Form
         lblKetNoi.Text = "SQL Server · Đã xác thực";
         lblPhienBan.Text = $"Phiên bản {typeof(FrmMain).Assembly.GetName().Version?.ToString(3)}";
         pnlContent.TrangThaiKetNoi += (_, trangThai) => lblKetNoi.Text = trangThai;
+        ucPhieuPhanCong.YeuCauMoLopHocPhan += (_, _) => LopHocPhan_Click(this, EventArgs.Empty);
     }
 
     private async void FrmMain_Shown(object? sender, EventArgs e)
@@ -139,8 +143,14 @@ public partial class FrmMain : Form
 
     private async void PhanCong_Click(object? sender, EventArgs e)
     {
-        if (_phien == null || !PhanCongBLL.CoQuyen(_phien) || !HienManHinh(ucPhanCongGiangDay, btnPhanCong)) return;
+        if (_phien == null || _phien.VaiTro is not ("Admin" or "Chủ nhiệm bộ môn") || !HienManHinh(ucPhanCongGiangDay, btnPhanCong)) return;
         await ucPhanCongGiangDay.MoAsync(_phien);
+    }
+
+    private async void PhieuPhanCong_Click(object? sender, EventArgs e)
+    {
+        if (_phien == null || _phien.VaiTro is not ("Admin" or "Trưởng khoa") || !HienManHinh(ucPhieuPhanCong, btnPhieuPhanCong)) return;
+        await ucPhieuPhanCong.MoAsync(_phien);
     }
 
     private async void LapLich_Click(object? sender, EventArgs e)

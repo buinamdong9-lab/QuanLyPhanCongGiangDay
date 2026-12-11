@@ -5,6 +5,50 @@ namespace QuanLyPhanCongGiangDay.GUI;
 
 internal static class BaoCaoXuatInHelper
 {
+    public static string? XuatHoacInPhieuPhanCong(
+        IWin32Window owner, List<ChiTietPhieuPc> danhSach,
+        string tenHk, string tenKhoa, string? tenBm, string maHk, string maKhoa,
+        bool laPhieuKhoaGuiBm, bool xuatExcel)
+    {
+        if (danhSach.Count == 0)
+            throw new InvalidOperationException("Phiếu chưa có dữ liệu môn học / phân công để xuất hoặc in.");
+
+        string[] cot;
+        var rows = new List<IReadOnlyList<object?>>(danhSach.Count);
+        int stt = 1;
+        if (laPhieuKhoaGuiBm)
+        {
+            cot = ["STT", "Mã môn", "Tên môn học", "Số TC", "Tiết LT", "Tiết TH", "Số tiết giao", "Ghi chú"];
+            foreach (var x in danhSach)
+                rows.Add([stt++, x.MaMH, x.TenMH, x.SoTinChi, x.SoTietLT, x.SoTietTH, x.SoTietMon, x.GhiChu]);
+        }
+        else
+        {
+            cot = ["STT", "Bộ môn", "Mã môn", "Tên môn học", "Tiết môn", "Mã GV", "Giảng viên", "Học vị", "Vai trò", "Tiết PC", "Ghi chú"];
+            foreach (var x in danhSach)
+                rows.Add([stt++, x.TenBM, x.MaMH, x.TenMH, x.SoTietMon, x.MaGV, x.HoTenGV, x.HocVi, x.VaiTro, x.SoTietPhanCong, x.GhiChu]);
+        }
+
+        string tieuDe = string.IsNullOrEmpty(tenBm)
+            ? $"PHIẾU PHÂN CÔNG GIẢNG DẠY CẤP KHOA · {tenKhoa.ToUpperInvariant()}"
+            : (laPhieuKhoaGuiBm ? $"PHIẾU GIAO MÔN HỌC VỀ BỘ MÔN · {tenBm.ToUpperInvariant()}" : $"PHIẾU PHÂN CÔNG GIẢNG DẠY · {tenBm.ToUpperInvariant()}");
+        string phuDe = $"Học kỳ: {tenHk} · Khoa: {tenKhoa}" + (string.IsNullOrEmpty(tenBm) ? " (Tổng hợp toàn Khoa gửi Phòng Đào tạo)" : $" · Bộ môn: {tenBm}") + $" · Ngày xuất: {DateTime.Now:dd/MM/yyyy}";
+        string[] chuKy = string.IsNullOrEmpty(tenBm)
+            ? ["TRƯỞNG KHOA", "PHÒNG ĐÀO TẠO"]
+            : (laPhieuKhoaGuiBm ? ["TRƯỞNG KHOA", "CHỦ NHIỆM BỘ MÔN"] : ["CHỦ NHIỆM BỘ MÔN", "TRƯỞNG KHOA", "PHÒNG ĐÀO TẠO"]);
+
+        if (!xuatExcel)
+        {
+            InBaoCaoHelper.XemTruocVaIn(owner, tieuDe, phuDe, cot, rows, ngang: true, chuKy: chuKy);
+            return null;
+        }
+        string tenFile = string.IsNullOrEmpty(tenBm) ? $"PhieuPhanCong_{maKhoa}_{maHk}.xlsx" : $"PhieuPhanCong_{maKhoa}_{maHk}_BM.xlsx";
+        using var dlg = new SaveFileDialog { Filter = "Excel Workbook (*.xlsx)|*.xlsx", FileName = tenFile, Title = "Xuất Phiếu phân công Excel" };
+        if (dlg.ShowDialog(owner) != DialogResult.OK) return null;
+        XuatBaoCaoExcel.XuatBang(dlg.FileName, "PhieuPhanCong", tieuDe, phuDe, cot, rows);
+        return dlg.FileName;
+    }
+
     public static string? XuatHoacInThoiKhoaBieu(
         IWin32Window owner, List<BuoiThoiKhoaBieu> danhSach, DateTime dauTuan, string moTaLoc, bool xuatExcel)
     {

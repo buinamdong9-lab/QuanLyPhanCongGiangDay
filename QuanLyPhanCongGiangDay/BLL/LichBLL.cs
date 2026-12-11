@@ -5,7 +5,7 @@ namespace QuanLyPhanCongGiangDay.BLL;
 
 internal static class LichBLL
 {
-    public static bool CoQuyen(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa";
+    public static bool CoQuyen(Phien phien) => phien.VaiTro == "Admin";
     public static bool CoQuyenThemHuy(Phien phien) => phien.VaiTro == "Admin";
     public static bool CoQuyenXemLich(Phien phien) => phien.VaiTro is "Admin" or "Trưởng khoa" or "Chủ nhiệm bộ môn" or "Giảng viên";
 

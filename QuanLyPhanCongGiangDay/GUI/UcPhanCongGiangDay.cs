@@ -16,14 +16,19 @@ public partial class UcPhanCongGiangDay : UserControl
     public UcPhanCongGiangDay()
     {
         InitializeComponent();
+        ApDungGiaoDienBoMon();
         dgvLop.AutoGenerateColumns = dgvPhanCong.AutoGenerateColumns = false;
+        dgvPhieuBm.AutoGenerateColumns = dgvChiTietPhieuBm.AutoGenerateColumns = false;
         ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         dgvLop.CellFormatting += FormatLop;
         dgvLop.CellClick += Lop_CellClick;
         dgvPhanCong.CellFormatting += FormatPhanCong;
+        dgvPhieuBm.CellFormatting += BmFormatPhieu;
+        dgvChiTietPhieuBm.CellFormatting += BmFormatChiTiet;
         _dangNapLoc = true;
         cboLocTrangThai.SelectedIndex = 0;
         cboCoLop.SelectedIndex = 1;
+        cboLocTrangThaiBm.SelectedIndex = 0;
         _dangNapLoc = false;
         CapNhatNut();
     }
@@ -31,14 +36,21 @@ public partial class UcPhanCongGiangDay : UserControl
     internal async Task MoAsync(Phien phien)
     {
         _phien = phien;
-        bool deXuat = PhanCongBLL.CoQuyenDeXuat(phien), duyet = PhanCongBLL.CoQuyenDuyet(phien);
+        if (phien.VaiTro == "Chủ nhiệm bộ môn")
+        {
+            khung.Visible = false;
+            pnlPhieuBoMon.Visible = true;
+            await MoCheDoBoMonAsync(phien);
+            return;
+        }
+        pnlPhieuBoMon.Visible = false;
+        khung.Visible = true;
+        bool deXuat = PhanCongBLL.CoQuyenDeXuat(phien);
         btnGiao.Visible = btnSua.Visible = btnHuyPc.Visible = deXuat;
-        btnDuyet.Visible = btnTuChoi.Visible = duyet;
-        pnlLenhPc.Visible = deXuat || duyet;
-        btnGiao.Text = phien.VaiTro == "Chủ nhiệm bộ môn" ? "+ Đề xuất phân công" : "+ Giao phân công";
-        lblLop.Text = deXuat
-            ? "Bước 1 · Chọn lớp học phần (nhấp đúp hoặc bấm nút Phân công để mở bảng chọn giáo viên)"
-            : "Bước 1 · Chọn lớp học phần cần xem và duyệt phân công";
+        btnDuyet.Visible = btnTuChoi.Visible = false;
+        pnlLenhPc.Visible = deXuat;
+        btnGiao.Text = "+ Gán GV từ Phiếu";
+        lblLop.Text = "Danh sách lớp học phần";
         CapNhatNut();
         await ThucHien(TaiLai);
     }
@@ -46,7 +58,7 @@ public partial class UcPhanCongGiangDay : UserControl
     private LopPhanCong? LopChon => dgvLop.CurrentRow?.DataBoundItem as LopPhanCong;
     private PhanCong? PhanCongChon => dgvPhanCong.CurrentRow?.DataBoundItem as PhanCong;
     private bool CoTheSuaDong(PhanCong? pc) => pc != null && _phien != null && PhanCongBLL.CoQuyenDeXuat(_phien)
-        && (pc.TrangThai == "Chờ duyệt" || (pc.TrangThai == "Đã duyệt" && _phien.VaiTro is "Admin" or "Trưởng khoa"));
+        && pc.TrangThai is "Chờ duyệt" or "Đã duyệt";
 
     private static void GanLoc<T>(ComboBox cbo, List<T> ds, ref string? giaTri)
     {
@@ -199,19 +211,19 @@ public partial class UcPhanCongGiangDay : UserControl
     {
         if (lop == null)
         {
-            lblTienDo.Text = "Bước 2 · Chưa chọn lớp học phần";
+            lblTienDo.Text = "Chi tiết phân công";
             lblTienDo.ForeColor = MilitaryTheme.Primary;
             prgTienDo.Value = 0;
             return;
         }
         if (lop.TrangThaiLop != "Đang mở")
         {
-            lblTienDo.Text = $"Bước 2 · Lớp {lop.MaLHP} ({lop.TenMH}) · [{lop.TrangThaiLop}] · Chỉ xem (chỉ phân công lớp đang mở)";
+            lblTienDo.Text = $"Lớp {lop.MaLHP} ({lop.TenMH}) · [{lop.TrangThaiLop}]";
             lblTienDo.ForeColor = MilitaryTheme.Danger;
             prgTienDo.Value = lop.SoTietYeuCau <= 0 ? 0 : (int)Math.Clamp(lop.TietGiangChinh * 100L / lop.SoTietYeuCau, 0, 100);
             return;
         }
-        lblTienDo.Text = $"Bước 2 · Lớp {lop.MaLHP} ({lop.TenMH}) · Giảng chính: {lop.TietGiangChinh}/{lop.SoTietYeuCau} · Trợ giảng: {lop.TietTroGiang} · Còn thiếu: {lop.SoTietConLai} ({lop.TrangThaiPhanCong})";
+        lblTienDo.Text = $"Lớp {lop.MaLHP} ({lop.TenMH}) · Giảng chính: {lop.TietGiangChinh}/{lop.SoTietYeuCau} · Trợ giảng: {lop.TietTroGiang} · Còn thiếu: {lop.SoTietConLai} ({lop.TrangThaiPhanCong})";
         lblTienDo.ForeColor = lop.TietGiangChinh > lop.SoTietYeuCau ? MilitaryTheme.Danger : MilitaryTheme.Primary;
         prgTienDo.Value = lop.SoTietYeuCau <= 0 ? 0 : (int)Math.Clamp(lop.TietGiangChinh * 100L / lop.SoTietYeuCau, 0, 100);
     }
@@ -276,7 +288,7 @@ public partial class UcPhanCongGiangDay : UserControl
         if (!timThayTrongLuoi && !string.IsNullOrEmpty(_locTrangThai))
         {
             string ttMoi = _lopDangXem?.TrangThaiPhanCong ?? "trạng thái mới";
-            ghiChu = $"Lớp đã chuyển sang \"{ttMoi}\" nên tự động rời khỏi danh sách lọc \"{_locTrangThai}\" ở Bước 1. Kết quả vừa lưu vẫn đang hiển thị ở bảng Bước 2 bên dưới.";
+            ghiChu = $"Lớp đã chuyển sang \"{ttMoi}\".";
         }
         UxDesktopHelper.BaoKetQuaThaoTac(this, lblBao, tieuDe, thongBaoNgan, chiTiet, hienHopThoai: true, timThaySauTai: timThayTrongLuoi, ghiChuNgoaiBoLoc: ghiChu);
     }
