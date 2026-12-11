@@ -17,6 +17,9 @@ public partial class UcThoiKhoaBieu : UserControl
     public UcThoiKhoaBieu()
     {
         InitializeComponent();
+        MilitaryTheme.GanTrangThaiNut(truoc, Color.White, MilitaryTheme.Primary);
+        MilitaryTheme.GanTrangThaiNut(sau, Color.White, MilitaryTheme.Primary);
+        MilitaryTheme.GanTrangThaiNut(nay, Color.White, MilitaryTheme.Primary);
         dgvLich.AutoGenerateColumns = false;
         ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
     }
@@ -25,8 +28,6 @@ public partial class UcThoiKhoaBieu : UserControl
     {
         bool doiPhien = _phien?.MaND != phien.MaND;
         _phien = phien;
-        btnThemLich.Visible = LichBLL.CoQuyen(phien);
-        btnThemLich.Text = LichBLL.CoQuyenThemHuy(phien) ? "Thêm / Sửa" : "Sửa buổi";
         lblPhamVi.Text = phien.VaiTro switch
         {
             "Giảng viên" => "Lịch của các lớp bạn được phân công",
@@ -203,9 +204,7 @@ public partial class UcThoiKhoaBieu : UserControl
     {
         if (muc == null || muc.Count == 0)
         {
-            lblChiTiet.Text = _phien != null && LichBLL.CoQuyen(_phien)
-                ? "Ô trống · Nhấp đúp để thêm buổi giảng mới."
-                : "Ô trống · Không có buổi học vào khung tiết này.";
+            lblChiTiet.Text = "Ô trống · Không có buổi học vào khung tiết này.";
             return;
         }
         if (muc.Count == 1)
@@ -233,45 +232,17 @@ public partial class UcThoiKhoaBieu : UserControl
         if (e.RowIndex < 0 || e.ColumnIndex < 1) return;
         _oTuan.TryGetValue((e.RowIndex, e.ColumnIndex), out var muc);
         HienChiTiet(muc);
+        if (muc is { Count: > 0 })
+        {
+            DateTime ngay = DaoTao.DauTuan(dtpNgay.Value).AddDays(e.ColumnIndex - 1);
+            using var frm = new FrmChiTietBuoiHoc(ngay, e.RowIndex + 1, muc);
+            frm.ShowDialog(this);
+        }
     }
 
     private void ChonBuoiDanhSach(object? sender, EventArgs e)
     {
         if (dgvLich.CurrentRow?.DataBoundItem is BuoiThoiKhoaBieu b) HienChiTiet([b]);
-    }
-
-    private async void O_TuanDoubleClick(object? sender, DataGridViewCellEventArgs e)
-    {
-        if (_phien == null || !LichBLL.CoQuyen(_phien) || e.RowIndex < 0 || e.ColumnIndex < 1) return;
-        _oTuan.TryGetValue((e.RowIndex, e.ColumnIndex), out var muc);
-        await MoHopThoaiLichAsync(muc is { Count: 1 } ? muc[0].MaLich : null, DaoTao.DauTuan(dtpNgay.Value).AddDays(e.ColumnIndex - 1), e.RowIndex + 1);
-    }
-
-    private async void ThemSuaLich_Click(object? sender, EventArgs e)
-    {
-        int? maSua = dgvLich.Visible && dgvLich.CurrentRow?.DataBoundItem is BuoiThoiKhoaBieu b ? b.MaLich : null;
-        await MoHopThoaiLichAsync(maSua, dtpNgay.Value.Date, 1);
-    }
-
-    private async Task MoHopThoaiLichAsync(int? maLichSua, DateTime ngay, int tiet)
-    {
-        if (_phien == null || !LichBLL.CoQuyen(_phien) || _dangTai) return;
-        if (!maLichSua.HasValue && !LichBLL.CoQuyenThemHuy(_phien))
-        {
-            lblChiTiet.Text = "Trưởng khoa chỉ được sửa buổi học đã có — hãy nhấp đúp trực tiếp vào 1 buổi hoặc chọn buổi ở Danh sách buổi học.";
-            return;
-        }
-        try
-        {
-            var tDl = LichBLL.ChonDuLieu(_phien);
-            Task<LichGiangDay?>? tSua = maLichSua.HasValue ? LichBLL.LayTheoMa(_phien, maLichSua.Value) : null;
-            if (tSua != null) await Task.WhenAll(tDl, tSua);
-            else await tDl;
-            if (IsDisposed) return;
-            using var frm = new FrmThemLichGiangDay(_phien, tDl.Result, tSua?.Result, ngay, tiet);
-            if (frm.ShowDialog(this) == DialogResult.OK && !IsDisposed) await TaiLichAsync();
-        }
-        catch (Exception) when (!IsDisposed) { lblChiTiet.Text = "Không mở được hộp thoại lập lịch."; }
     }
 
     private void LocHocKy_Changed(object? sender, EventArgs e)

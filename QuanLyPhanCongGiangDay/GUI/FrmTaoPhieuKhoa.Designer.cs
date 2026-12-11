@@ -28,6 +28,9 @@ partial class FrmTaoPhieuKhoa
 
     private void InitializeComponent()
     {
+        DataGridViewCellStyle altRowStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle headerStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle cellStyle = new DataGridViewCellStyle();
         khung = new TableLayoutPanel();
         pnlThongTin = new TableLayoutPanel();
         lblHocKy = new Label();
@@ -190,14 +193,36 @@ partial class FrmTaoPhieuKhoa
         // 
         // dgvMonHoc
         // 
+        altRowStyle.BackColor = Color.FromArgb(248, 250, 245);
+        headerStyle.BackColor = Color.FromArgb(53, 78, 50);
+        headerStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        headerStyle.ForeColor = Color.White;
+        headerStyle.Padding = new Padding(6, 0, 6, 0);
+        headerStyle.SelectionBackColor = Color.FromArgb(53, 78, 50);
+        headerStyle.SelectionForeColor = Color.White;
+        cellStyle.BackColor = Color.White;
+        cellStyle.ForeColor = Color.FromArgb(30, 38, 29);
+        cellStyle.Padding = new Padding(6, 2, 6, 2);
+        cellStyle.SelectionBackColor = Color.FromArgb(222, 233, 207);
+        cellStyle.SelectionForeColor = Color.FromArgb(35, 61, 36);
         dgvMonHoc.AllowUserToAddRows = false;
         dgvMonHoc.AllowUserToDeleteRows = false;
+        dgvMonHoc.AlternatingRowsDefaultCellStyle = altRowStyle;
         dgvMonHoc.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvMonHoc.BackgroundColor = Color.White;
+        dgvMonHoc.BorderStyle = BorderStyle.FixedSingle;
+        dgvMonHoc.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        dgvMonHoc.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        dgvMonHoc.ColumnHeadersDefaultCellStyle = headerStyle;
+        dgvMonHoc.ColumnHeadersHeight = 38;
         dgvMonHoc.Columns.AddRange(colMonChon, colMonMa, colMonTen, colMonSoTinChi, colMonTietLyThuyet, colMonTietThucHanh, colMonSoTietGiao);
+        dgvMonHoc.DefaultCellStyle = cellStyle;
         dgvMonHoc.Dock = DockStyle.Fill;
+        dgvMonHoc.EnableHeadersVisualStyles = false;
+        dgvMonHoc.GridColor = Color.FromArgb(205, 213, 199);
         dgvMonHoc.Name = "dgvMonHoc";
         dgvMonHoc.RowHeadersVisible = false;
+        dgvMonHoc.RowTemplate.Height = 36;
         dgvMonHoc.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         dgvMonHoc.TabIndex = 3;
         // 

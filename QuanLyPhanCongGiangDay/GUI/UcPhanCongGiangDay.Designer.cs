@@ -93,6 +93,9 @@ partial class UcPhanCongGiangDay
         DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+        DataGridViewCellStyle bmAltRowStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle bmHeaderStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle bmCellStyle = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
         khung = new TableLayoutPanel();
         lblTieuDe = new Label();
@@ -922,7 +925,7 @@ partial class UcPhanCongGiangDay
         btnTaiLaiBm.Location = new Point(603, 2);
         btnTaiLaiBm.Margin = new Padding(0, 2, 0, 2);
         btnTaiLaiBm.Name = "btnTaiLaiBm";
-        btnTaiLaiBm.Size = new Size(86, 41);
+        btnTaiLaiBm.Size = new Size(96, 34);
         btnTaiLaiBm.TabIndex = 4;
         btnTaiLaiBm.Text = "Tải lại";
         btnTaiLaiBm.Click += BmTaiLai_Click;
@@ -951,7 +954,7 @@ partial class UcPhanCongGiangDay
         btnBmPhanCongGv.Location = new Point(0, 2);
         btnBmPhanCongGv.Margin = new Padding(0, 2, 6, 2);
         btnBmPhanCongGv.Name = "btnBmPhanCongGv";
-        btnBmPhanCongGv.Size = new Size(140, 38);
+        btnBmPhanCongGv.Size = new Size(152, 36);
         btnBmPhanCongGv.TabIndex = 0;
         btnBmPhanCongGv.Text = "Phân công GV";
         btnBmPhanCongGv.UseVisualStyleBackColor = false;
@@ -964,7 +967,7 @@ partial class UcPhanCongGiangDay
         btnBmBoGv.Location = new Point(146, 2);
         btnBmBoGv.Margin = new Padding(0, 2, 6, 2);
         btnBmBoGv.Name = "btnBmBoGv";
-        btnBmBoGv.Size = new Size(92, 38);
+        btnBmBoGv.Size = new Size(96, 36);
         btnBmBoGv.TabIndex = 1;
         btnBmBoGv.Text = "Bỏ GV";
         btnBmBoGv.Click += BmBoGv_Click;
@@ -978,7 +981,7 @@ partial class UcPhanCongGiangDay
         btnBmNopKhoa.Location = new Point(244, 2);
         btnBmNopKhoa.Margin = new Padding(0, 2, 6, 2);
         btnBmNopKhoa.Name = "btnBmNopKhoa";
-        btnBmNopKhoa.Size = new Size(130, 38);
+        btnBmNopKhoa.Size = new Size(142, 36);
         btnBmNopKhoa.TabIndex = 2;
         btnBmNopKhoa.Text = "Nộp lên Khoa";
         btnBmNopKhoa.UseVisualStyleBackColor = false;
@@ -991,7 +994,7 @@ partial class UcPhanCongGiangDay
         btnBmXuatExcel.Location = new Point(380, 2);
         btnBmXuatExcel.Margin = new Padding(0, 2, 6, 2);
         btnBmXuatExcel.Name = "btnBmXuatExcel";
-        btnBmXuatExcel.Size = new Size(95, 38);
+        btnBmXuatExcel.Size = new Size(116, 36);
         btnBmXuatExcel.TabIndex = 3;
         btnBmXuatExcel.Text = "Xuất Excel";
         btnBmXuatExcel.Click += BmXuatExcel_Click;
@@ -1003,7 +1006,7 @@ partial class UcPhanCongGiangDay
         btnBmInPhieu.Location = new Point(481, 2);
         btnBmInPhieu.Margin = new Padding(0, 2, 0, 2);
         btnBmInPhieu.Name = "btnBmInPhieu";
-        btnBmInPhieu.Size = new Size(85, 38);
+        btnBmInPhieu.Size = new Size(104, 36);
         btnBmInPhieu.TabIndex = 4;
         btnBmInPhieu.Text = "In phiếu";
         btnBmInPhieu.Click += BmInPhieu_Click;
@@ -1022,14 +1025,34 @@ partial class UcPhanCongGiangDay
         // 
         // dgvPhieuBm
         // 
+        bmAltRowStyle.BackColor = Color.FromArgb(248, 250, 245);
+        bmHeaderStyle.BackColor = Color.FromArgb(53, 78, 50);
+        bmHeaderStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        bmHeaderStyle.ForeColor = Color.White;
+        bmHeaderStyle.Padding = new Padding(6, 0, 6, 0);
+        bmHeaderStyle.SelectionBackColor = Color.FromArgb(53, 78, 50);
+        bmHeaderStyle.SelectionForeColor = Color.White;
+        bmCellStyle.BackColor = Color.White;
+        bmCellStyle.ForeColor = Color.FromArgb(30, 38, 29);
+        bmCellStyle.Padding = new Padding(6, 2, 6, 2);
+        bmCellStyle.SelectionBackColor = Color.FromArgb(222, 233, 207);
+        bmCellStyle.SelectionForeColor = Color.FromArgb(35, 61, 36);
         dgvPhieuBm.AllowUserToAddRows = false;
         dgvPhieuBm.AllowUserToDeleteRows = false;
+        dgvPhieuBm.AlternatingRowsDefaultCellStyle = bmAltRowStyle;
         dgvPhieuBm.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvPhieuBm.BackgroundColor = Color.White;
-        dgvPhieuBm.ColumnHeadersHeight = 29;
+        dgvPhieuBm.BorderStyle = BorderStyle.FixedSingle;
+        dgvPhieuBm.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        dgvPhieuBm.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        dgvPhieuBm.ColumnHeadersDefaultCellStyle = bmHeaderStyle;
+        dgvPhieuBm.ColumnHeadersHeight = 38;
         dgvPhieuBm.Columns.AddRange(new DataGridViewColumn[] { colBmMaPhieu, colBmHocKy, colBmBoMon, colBmTienDoGv, colBmTienDoTiet, colBmHanNop, colBmTrangThai, colBmLyDo });
+        dgvPhieuBm.DefaultCellStyle = bmCellStyle;
         dgvPhieuBm.Dock = DockStyle.Fill;
+        dgvPhieuBm.EnableHeadersVisualStyles = false;
         dgvPhieuBm.Font = new Font("Segoe UI", 11F);
+        dgvPhieuBm.GridColor = Color.FromArgb(205, 213, 199);
         dgvPhieuBm.Location = new Point(16, 202);
         dgvPhieuBm.Margin = new Padding(0, 0, 0, 8);
         dgvPhieuBm.MultiSelect = false;
@@ -1037,6 +1060,7 @@ partial class UcPhanCongGiangDay
         dgvPhieuBm.ReadOnly = true;
         dgvPhieuBm.RowHeadersVisible = false;
         dgvPhieuBm.RowHeadersWidth = 51;
+        dgvPhieuBm.RowTemplate.Height = 36;
         dgvPhieuBm.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         dgvPhieuBm.Size = new Size(1168, 218);
         dgvPhieuBm.TabIndex = 4;
@@ -1130,12 +1154,20 @@ partial class UcPhanCongGiangDay
         // 
         dgvChiTietPhieuBm.AllowUserToAddRows = false;
         dgvChiTietPhieuBm.AllowUserToDeleteRows = false;
+        dgvChiTietPhieuBm.AlternatingRowsDefaultCellStyle = bmAltRowStyle;
         dgvChiTietPhieuBm.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvChiTietPhieuBm.BackgroundColor = Color.White;
-        dgvChiTietPhieuBm.ColumnHeadersHeight = 29;
+        dgvChiTietPhieuBm.BorderStyle = BorderStyle.FixedSingle;
+        dgvChiTietPhieuBm.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        dgvChiTietPhieuBm.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        dgvChiTietPhieuBm.ColumnHeadersDefaultCellStyle = bmHeaderStyle;
+        dgvChiTietPhieuBm.ColumnHeadersHeight = 38;
         dgvChiTietPhieuBm.Columns.AddRange(new DataGridViewColumn[] { colBmCtMaMon, colBmCtTenMon, colBmCtSoTinChi, colBmCtTietLt, colBmCtTietTh, colBmCtSoTietMon, colBmCtGiaoVien, colBmCtVaiTro, colBmCtSoTietPc, colBmCtGhiChu });
+        dgvChiTietPhieuBm.DefaultCellStyle = bmCellStyle;
         dgvChiTietPhieuBm.Dock = DockStyle.Fill;
+        dgvChiTietPhieuBm.EnableHeadersVisualStyles = false;
         dgvChiTietPhieuBm.Font = new Font("Segoe UI", 11F);
+        dgvChiTietPhieuBm.GridColor = Color.FromArgb(205, 213, 199);
         dgvChiTietPhieuBm.Location = new Point(16, 459);
         dgvChiTietPhieuBm.Margin = new Padding(0);
         dgvChiTietPhieuBm.MultiSelect = false;
@@ -1143,6 +1175,7 @@ partial class UcPhanCongGiangDay
         dgvChiTietPhieuBm.ReadOnly = true;
         dgvChiTietPhieuBm.RowHeadersVisible = false;
         dgvChiTietPhieuBm.RowHeadersWidth = 51;
+        dgvChiTietPhieuBm.RowTemplate.Height = 36;
         dgvChiTietPhieuBm.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         dgvChiTietPhieuBm.Size = new Size(1168, 313);
         dgvChiTietPhieuBm.TabIndex = 6;

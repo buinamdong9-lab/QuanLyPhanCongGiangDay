@@ -50,6 +50,9 @@ partial class UcPhieuPhanCong
 
     private void InitializeComponent()
     {
+        DataGridViewCellStyle altRowStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle headerStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle cellStyle = new DataGridViewCellStyle();
         khung = new TableLayoutPanel();
         lblTieuDe = new Label();
         pnlLoc = new FlowLayoutPanel();
@@ -255,7 +258,7 @@ partial class UcPhieuPhanCong
         btnTaiLai.Location = new Point(0, 36);
         btnTaiLai.Margin = new Padding(0, 2, 0, 2);
         btnTaiLai.Name = "btnTaiLai";
-        btnTaiLai.Size = new Size(86, 28);
+        btnTaiLai.Size = new Size(96, 34);
         btnTaiLai.TabIndex = 8;
         btnTaiLai.Text = "Tải lại";
         btnTaiLai.Click += TaiLai_Click;
@@ -286,7 +289,7 @@ partial class UcPhieuPhanCong
         btnTaoPhieu.Location = new Point(0, 2);
         btnTaoPhieu.Margin = new Padding(0, 2, 6, 2);
         btnTaoPhieu.Name = "btnTaoPhieu";
-        btnTaoPhieu.Size = new Size(155, 30);
+        btnTaoPhieu.Size = new Size(145, 36);
         btnTaoPhieu.TabIndex = 0;
         btnTaoPhieu.Text = "+ Tạo phiếu";
         btnTaoPhieu.UseVisualStyleBackColor = false;
@@ -298,7 +301,7 @@ partial class UcPhieuPhanCong
         btnSuaPhieu.Location = new Point(161, 2);
         btnSuaPhieu.Margin = new Padding(0, 2, 6, 2);
         btnSuaPhieu.Name = "btnSuaPhieu";
-        btnSuaPhieu.Size = new Size(92, 30);
+        btnSuaPhieu.Size = new Size(108, 36);
         btnSuaPhieu.TabIndex = 1;
         btnSuaPhieu.Text = "Sửa phiếu";
         btnSuaPhieu.Click += SuaPhieu_Click;
@@ -309,7 +312,7 @@ partial class UcPhieuPhanCong
         btnXoaPhieu.Location = new Point(259, 2);
         btnXoaPhieu.Margin = new Padding(0, 2, 6, 2);
         btnXoaPhieu.Name = "btnXoaPhieu";
-        btnXoaPhieu.Size = new Size(92, 30);
+        btnXoaPhieu.Size = new Size(108, 36);
         btnXoaPhieu.TabIndex = 2;
         btnXoaPhieu.Text = "Xóa phiếu";
         btnXoaPhieu.Click += XoaPhieu_Click;
@@ -322,7 +325,7 @@ partial class UcPhieuPhanCong
         btnKhoaDuyet.Location = new Point(357, 2);
         btnKhoaDuyet.Margin = new Padding(0, 2, 6, 2);
         btnKhoaDuyet.Name = "btnKhoaDuyet";
-        btnKhoaDuyet.Size = new Size(110, 30);
+        btnKhoaDuyet.Size = new Size(100, 36);
         btnKhoaDuyet.TabIndex = 6;
         btnKhoaDuyet.Text = "Duyệt";
         btnKhoaDuyet.UseVisualStyleBackColor = false;
@@ -334,7 +337,7 @@ partial class UcPhieuPhanCong
         btnTraLaiBoMon.Location = new Point(473, 2);
         btnTraLaiBoMon.Margin = new Padding(0, 2, 6, 2);
         btnTraLaiBoMon.Name = "btnTraLaiBoMon";
-        btnTraLaiBoMon.Size = new Size(105, 30);
+        btnTraLaiBoMon.Size = new Size(100, 36);
         btnTraLaiBoMon.TabIndex = 7;
         btnTraLaiBoMon.Text = "Từ chối";
         btnTraLaiBoMon.Click += TraLaiBoMon_Click;
@@ -347,7 +350,7 @@ partial class UcPhieuPhanCong
         btnMoLopHocPhan.Location = new Point(584, 2);
         btnMoLopHocPhan.Margin = new Padding(0, 2, 6, 2);
         btnMoLopHocPhan.Name = "btnMoLopHocPhan";
-        btnMoLopHocPhan.Size = new Size(175, 32);
+        btnMoLopHocPhan.Size = new Size(195, 36);
         btnMoLopHocPhan.TabIndex = 9;
         btnMoLopHocPhan.Text = "Mở Lớp học phần →";
         btnMoLopHocPhan.UseVisualStyleBackColor = false;
@@ -359,7 +362,7 @@ partial class UcPhieuPhanCong
         btnXuatExcel.Location = new Point(765, 2);
         btnXuatExcel.Margin = new Padding(0, 2, 6, 2);
         btnXuatExcel.Name = "btnXuatExcel";
-        btnXuatExcel.Size = new Size(95, 30);
+        btnXuatExcel.Size = new Size(116, 36);
         btnXuatExcel.TabIndex = 10;
         btnXuatExcel.Text = "Xuất Excel";
         btnXuatExcel.Click += XuatExcel_Click;
@@ -370,7 +373,7 @@ partial class UcPhieuPhanCong
         btnInPhieu.Location = new Point(866, 2);
         btnInPhieu.Margin = new Padding(0, 2, 0, 2);
         btnInPhieu.Name = "btnInPhieu";
-        btnInPhieu.Size = new Size(85, 30);
+        btnInPhieu.Size = new Size(104, 36);
         btnInPhieu.TabIndex = 11;
         btnInPhieu.Text = "In phiếu";
         btnInPhieu.Click += InPhieu_Click;
@@ -389,13 +392,33 @@ partial class UcPhieuPhanCong
         // 
         // dgvPhieu
         // 
+        altRowStyle.BackColor = Color.FromArgb(248, 250, 245);
+        headerStyle.BackColor = Color.FromArgb(53, 78, 50);
+        headerStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        headerStyle.ForeColor = Color.White;
+        headerStyle.Padding = new Padding(6, 0, 6, 0);
+        headerStyle.SelectionBackColor = Color.FromArgb(53, 78, 50);
+        headerStyle.SelectionForeColor = Color.White;
+        cellStyle.BackColor = Color.White;
+        cellStyle.ForeColor = Color.FromArgb(30, 38, 29);
+        cellStyle.Padding = new Padding(6, 2, 6, 2);
+        cellStyle.SelectionBackColor = Color.FromArgb(222, 233, 207);
+        cellStyle.SelectionForeColor = Color.FromArgb(35, 61, 36);
         dgvPhieu.AllowUserToAddRows = false;
         dgvPhieu.AllowUserToDeleteRows = false;
+        dgvPhieu.AlternatingRowsDefaultCellStyle = altRowStyle;
         dgvPhieu.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvPhieu.BackgroundColor = Color.White;
-        dgvPhieu.ColumnHeadersHeight = 29;
+        dgvPhieu.BorderStyle = BorderStyle.FixedSingle;
+        dgvPhieu.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        dgvPhieu.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        dgvPhieu.ColumnHeadersDefaultCellStyle = headerStyle;
+        dgvPhieu.ColumnHeadersHeight = 38;
         dgvPhieu.Columns.AddRange(new DataGridViewColumn[] { colPhieuMa, colPhieuHocKy, colPhieuKhoa, colPhieuBoMon, colPhieuTienDoGv, colPhieuTienDoTiet, colPhieuHanNop, colPhieuTrangThai, colPhieuLyDo });
+        dgvPhieu.DefaultCellStyle = cellStyle;
         dgvPhieu.Dock = DockStyle.Fill;
+        dgvPhieu.EnableHeadersVisualStyles = false;
+        dgvPhieu.GridColor = Color.FromArgb(205, 213, 199);
         dgvPhieu.Location = new Point(16, 219);
         dgvPhieu.Margin = new Padding(0, 0, 0, 8);
         dgvPhieu.MultiSelect = false;
@@ -403,6 +426,7 @@ partial class UcPhieuPhanCong
         dgvPhieu.ReadOnly = true;
         dgvPhieu.RowHeadersVisible = false;
         dgvPhieu.RowHeadersWidth = 51;
+        dgvPhieu.RowTemplate.Height = 36;
         dgvPhieu.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         dgvPhieu.Size = new Size(1180, 204);
         dgvPhieu.TabIndex = 4;
@@ -505,11 +529,19 @@ partial class UcPhieuPhanCong
         // 
         dgvChiTiet.AllowUserToAddRows = false;
         dgvChiTiet.AllowUserToDeleteRows = false;
+        dgvChiTiet.AlternatingRowsDefaultCellStyle = altRowStyle;
         dgvChiTiet.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvChiTiet.BackgroundColor = Color.White;
-        dgvChiTiet.ColumnHeadersHeight = 29;
+        dgvChiTiet.BorderStyle = BorderStyle.FixedSingle;
+        dgvChiTiet.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        dgvChiTiet.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        dgvChiTiet.ColumnHeadersDefaultCellStyle = headerStyle;
+        dgvChiTiet.ColumnHeadersHeight = 38;
         dgvChiTiet.Columns.AddRange(new DataGridViewColumn[] { colCtMaMon, colCtTenMon, colCtSoTinChi, colCtTietLyThuyet, colCtTietThucHanh, colCtSoTietMon, colCtGiaoVien, colCtVaiTro, colCtSoTietPhanCong, colCtGhiChu });
+        dgvChiTiet.DefaultCellStyle = cellStyle;
         dgvChiTiet.Dock = DockStyle.Fill;
+        dgvChiTiet.EnableHeadersVisualStyles = false;
+        dgvChiTiet.GridColor = Color.FromArgb(205, 213, 199);
         dgvChiTiet.Location = new Point(16, 462);
         dgvChiTiet.Margin = new Padding(0);
         dgvChiTiet.MultiSelect = false;
@@ -517,6 +549,7 @@ partial class UcPhieuPhanCong
         dgvChiTiet.ReadOnly = true;
         dgvChiTiet.RowHeadersVisible = false;
         dgvChiTiet.RowHeadersWidth = 51;
+        dgvChiTiet.RowTemplate.Height = 36;
         dgvChiTiet.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         dgvChiTiet.Size = new Size(1180, 259);
         dgvChiTiet.TabIndex = 6;

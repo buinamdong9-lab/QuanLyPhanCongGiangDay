@@ -27,6 +27,7 @@ internal static class AntdMilitaryDesignSystem
     private static readonly ConditionalWeakTable<DataGridView, object> BangDaGanBadge = new();
     private static readonly ConditionalWeakTable<RadioButton, TrangThaiHover> NutMenuDaGan = new();
     private static readonly ConditionalWeakTable<Button, TrangThaiHover> NutChanSidebarDaGan = new();
+    private static readonly ConditionalWeakTable<Button, TrangThaiHover> NutPhanTrangDaGan = new();
     private static readonly ConditionalWeakTable<System.Windows.Forms.Panel, object> TheDaGanVien = new();
     private static readonly Dictionary<string, Bitmap?> KhoanhSvg = new(StringComparer.Ordinal);
     private static readonly Font FontBadge = new("Segoe UI", 8.5F, FontStyle.Bold);
@@ -67,6 +68,10 @@ internal static class AntdMilitaryDesignSystem
 
     private const string SvgDoiMatKhau = "<svg viewBox='0 0 24 24'><path d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z'/></svg>";
     private const string SvgDangXuat = "<svg viewBox='0 0 24 24'><path d='M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z'/></svg>";
+    private const string SvgTrangDau = "<svg viewBox='0 0 24 24'><path d='M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6 1.41-1.41zM6 6h2v12H6V6z'/></svg>";
+    private const string SvgTrangTruoc = "<svg viewBox='0 0 24 24'><path d='M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z'/></svg>";
+    private const string SvgTrangSau = "<svg viewBox='0 0 24 24'><path d='M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/></svg>";
+    private const string SvgTrangCuoi = "<svg viewBox='0 0 24 24'><path d='M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6-1.41 1.41zM16 6h2v12h-2V6z'/></svg>";
 
     // Bộ SVG chuẩn Ant Design (24x24 viewBox) tối giản, sắc nét ở mọi mức DPI
     private static readonly Dictionary<string, string> SvgMenu = new(StringComparer.OrdinalIgnoreCase)
@@ -144,6 +149,10 @@ internal static class AntdMilitaryDesignSystem
             else if (con is Button btn && btn.Name is "btnDoiMatKhau" or "thoat")
             {
                 GanStyleNutChanSidebar(btn, laDangXuat: btn.Name == "thoat");
+            }
+            else if (con is Button btnPg && LaNutPhanTrang(btnPg.Name, out string svgPg, out string tenPg))
+            {
+                GanStyleNutPhanTrang(btnPg, svgPg, tenPg);
             }
             else if (con is System.Windows.Forms.Panel pnl && LaTheNoiBat(pnl))
             {
@@ -314,6 +323,94 @@ internal static class AntdMilitaryDesignSystem
             {
                 g.SmoothingMode = oldSmooth;
                 g.TextRenderingHint = oldHint;
+            }
+        };
+    }
+
+    private static bool LaNutPhanTrang(string? name, out string svg, out string ten)
+    {
+        switch (name)
+        {
+            case "btnDau":
+            case "btnDauLop":
+                svg = SvgTrangDau; ten = "Trang đầu"; return true;
+            case "btnTruoc":
+            case "btnTruocLop":
+                svg = SvgTrangTruoc; ten = "Trang trước"; return true;
+            case "btnSau":
+            case "btnSauLop":
+                svg = SvgTrangSau; ten = "Trang sau"; return true;
+            case "btnCuoi":
+            case "btnCuoiLop":
+                svg = SvgTrangCuoi; ten = "Trang cuối"; return true;
+            default:
+                svg = ""; ten = ""; return false;
+        }
+    }
+
+    private static void GanStyleNutPhanTrang(Button nut, string svg, string tenAccessible)
+    {
+        if (NutPhanTrangDaGan.TryGetValue(nut, out _)) return;
+        var st = new TrangThaiHover();
+        NutPhanTrangDaGan.Add(nut, st);
+
+        nut.AutoSize = false;
+        nut.Size = new Size(40, 34);
+        nut.Margin = new Padding(0, 2, 6, 2);
+        nut.FlatStyle = FlatStyle.Flat;
+        nut.FlatAppearance.BorderSize = 0;
+        nut.UseVisualStyleBackColor = false;
+        nut.Cursor = Cursors.Hand;
+        if (string.IsNullOrWhiteSpace(nut.AccessibleName)) nut.AccessibleName = tenAccessible;
+
+        nut.MouseEnter += (_, _) => { st.Hover = true; nut.Invalidate(); };
+        nut.MouseLeave += (_, _) => { st.Hover = false; st.Pressed = false; nut.Invalidate(); };
+        nut.MouseDown += (_, _) => { st.Pressed = true; nut.Invalidate(); };
+        nut.MouseUp += (_, _) => { st.Pressed = false; nut.Invalidate(); };
+        nut.EnabledChanged += (_, _) => { if (!nut.Enabled) { st.Hover = false; st.Pressed = false; } nut.Invalidate(); };
+        nut.Paint += (_, e) =>
+        {
+            var g = e.Graphics;
+            var oldSmooth = g.SmoothingMode;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            try
+            {
+                Color parentBg = nut.Parent?.BackColor ?? MilitaryTheme.Nen;
+                using (var clearBrush = new SolidBrush(parentBg))
+                    g.FillRectangle(clearBrush, nut.ClientRectangle);
+
+                bool bat = nut.Enabled;
+                Color fill = !bat ? Color.FromArgb(241, 244, 238)
+                    : st.Pressed ? MilitaryTheme.Secondary
+                    : st.Hover ? Color.FromArgb(232, 241, 224)
+                    : Color.White;
+                Color border = !bat ? Color.FromArgb(218, 224, 214)
+                    : st.Pressed ? MilitaryTheme.Secondary
+                    : st.Hover ? MilitaryTheme.Olive
+                    : MilitaryTheme.Line;
+                Color iconColor = !bat ? Color.FromArgb(168, 176, 165)
+                    : st.Pressed ? Color.White
+                    : MilitaryTheme.Primary;
+
+                var rect = new Rectangle(1, 1, Math.Max(6, nut.Width - 3), Math.Max(6, nut.Height - 3));
+                using var path = TaoHinhBoGoc(rect, 6);
+                using var fillBrush = new SolidBrush(fill);
+                using var borderPen = new Pen(border, st.Hover && bat ? 1.25F : 1F);
+                g.FillPath(fillBrush, path);
+                g.DrawPath(borderPen, path);
+
+                int iconSize = Math.Clamp(Math.Min(nut.Width, nut.Height) - 12, 13, 18);
+                var bmp = LayIconSvg(svg, iconSize, iconColor);
+                if (bmp != null)
+                {
+                    int x = (nut.Width - iconSize) / 2;
+                    int y = (nut.Height - iconSize) / 2;
+                    g.DrawImage(bmp, new Rectangle(x, y, iconSize, iconSize));
+                }
+            }
+            finally
+            {
+                g.SmoothingMode = oldSmooth;
             }
         };
     }

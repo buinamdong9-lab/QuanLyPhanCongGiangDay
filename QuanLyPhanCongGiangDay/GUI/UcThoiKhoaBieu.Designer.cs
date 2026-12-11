@@ -10,7 +10,6 @@ partial class UcThoiKhoaBieu
     private DateTimePicker dtpNgay = null!;
     private Button sau = null!;
     private Button nay = null!;
-    private Button btnThemLich = null!;
     private Button tai = null!;
     private FlowLayoutPanel pnlLoc = null!;
     private ComboBox cboLocHocKy = null!;
@@ -64,7 +63,6 @@ partial class UcThoiKhoaBieu
         dtpNgay = new DateTimePicker();
         sau = new Button();
         nay = new Button();
-        btnThemLich = new Button();
         tai = new Button();
         pnlLoc = new FlowLayoutPanel();
         cboLocHocKy = new ComboBox();
@@ -165,20 +163,18 @@ partial class UcThoiKhoaBieu
         // pnlTuan
         // 
         pnlTuan.BackColor = Color.White;
-        pnlTuan.ColumnCount = 7;
+        pnlTuan.ColumnCount = 6;
         pnlTuan.ColumnStyles.Add(new ColumnStyle());
         pnlTuan.ColumnStyles.Add(new ColumnStyle());
         pnlTuan.ColumnStyles.Add(new ColumnStyle());
         pnlTuan.ColumnStyles.Add(new ColumnStyle());
         pnlTuan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         pnlTuan.ColumnStyles.Add(new ColumnStyle());
-        pnlTuan.ColumnStyles.Add(new ColumnStyle());
         pnlTuan.Controls.Add(truoc, 0, 0);
         pnlTuan.Controls.Add(dtpNgay, 1, 0);
         pnlTuan.Controls.Add(sau, 2, 0);
         pnlTuan.Controls.Add(nay, 3, 0);
-        pnlTuan.Controls.Add(btnThemLich, 5, 0);
-        pnlTuan.Controls.Add(tai, 6, 0);
+        pnlTuan.Controls.Add(tai, 5, 0);
         pnlTuan.Dock = DockStyle.Fill;
         pnlTuan.Location = new Point(20, 97);
         pnlTuan.Margin = new Padding(0, 0, 0, 6);
@@ -198,9 +194,9 @@ partial class UcThoiKhoaBieu
         truoc.Location = new Point(8, 6);
         truoc.Margin = new Padding(0, 0, 8, 0);
         truoc.Name = "truoc";
-        truoc.Size = new Size(80, 38);
+        truoc.Size = new Size(96, 36);
         truoc.TabIndex = 0;
-        truoc.Text = "‹  Trước";
+        truoc.Text = "‹ Trước";
         truoc.UseVisualStyleBackColor = false;
         truoc.Click += Truoc_Click;
         // 
@@ -225,9 +221,9 @@ partial class UcThoiKhoaBieu
         sau.Location = new Point(242, 6);
         sau.Margin = new Padding(0, 0, 8, 0);
         sau.Name = "sau";
-        sau.Size = new Size(72, 38);
+        sau.Size = new Size(96, 36);
         sau.TabIndex = 2;
-        sau.Text = "Sau  ›";
+        sau.Text = "Sau ›";
         sau.UseVisualStyleBackColor = false;
         sau.Click += Sau_Click;
         // 
@@ -240,27 +236,11 @@ partial class UcThoiKhoaBieu
         nay.Location = new Point(322, 6);
         nay.Margin = new Padding(0, 0, 8, 0);
         nay.Name = "nay";
-        nay.Size = new Size(106, 38);
+        nay.Size = new Size(110, 36);
         nay.TabIndex = 3;
         nay.Text = "Tuần này";
         nay.UseVisualStyleBackColor = false;
         nay.Click += Nay_Click;
-        // 
-        // btnThemLich
-        // 
-        btnThemLich.BackColor = Color.White;
-        btnThemLich.FlatAppearance.BorderColor = Color.FromArgb(205, 213, 199);
-        btnThemLich.FlatStyle = FlatStyle.Flat;
-        btnThemLich.ForeColor = Color.FromArgb(35, 61, 36);
-        btnThemLich.Location = new Point(896, 6);
-        btnThemLich.Margin = new Padding(0, 0, 8, 0);
-        btnThemLich.Name = "btnThemLich";
-        btnThemLich.Size = new Size(128, 38);
-        btnThemLich.TabIndex = 4;
-        btnThemLich.Text = "Thêm / Sửa lịch";
-        btnThemLich.UseVisualStyleBackColor = false;
-        btnThemLich.Visible = false;
-        btnThemLich.Click += ThemSuaLich_Click;
         // 
         // tai
         // 
@@ -540,7 +520,6 @@ partial class UcThoiKhoaBieu
         dgvTuan.Size = new Size(1120, 448);
         dgvTuan.TabIndex = 0;
         dgvTuan.CellClick += O_TuanClick;
-        dgvTuan.CellDoubleClick += O_TuanDoubleClick;
         // 
         // colThu0
         // 

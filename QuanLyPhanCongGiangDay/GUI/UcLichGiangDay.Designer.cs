@@ -236,9 +236,9 @@ partial class UcLichGiangDay
         btnTruocTuan.FlatStyle = FlatStyle.Flat;
         btnTruocTuan.Location = new Point(843, 3);
         btnTruocTuan.Name = "btnTruocTuan";
-        btnTruocTuan.Size = new Size(77, 37);
+        btnTruocTuan.Size = new Size(96, 36);
         btnTruocTuan.TabIndex = 5;
-        btnTruocTuan.Text = "‹ Tuần";
+        btnTruocTuan.Text = "‹ Trước";
         btnTruocTuan.UseVisualStyleBackColor = false;
         btnTruocTuan.Click += DoiTuan_Click;
         // 
@@ -259,9 +259,9 @@ partial class UcLichGiangDay
         btnSauTuan.FlatStyle = FlatStyle.Flat;
         btnSauTuan.Location = new Point(3, 46);
         btnSauTuan.Name = "btnSauTuan";
-        btnSauTuan.Size = new Size(77, 37);
+        btnSauTuan.Size = new Size(96, 36);
         btnSauTuan.TabIndex = 7;
-        btnSauTuan.Text = "Tuần ›";
+        btnSauTuan.Text = "Sau ›";
         btnSauTuan.UseVisualStyleBackColor = false;
         btnSauTuan.Click += DoiTuan_Click;
         // 
@@ -272,7 +272,7 @@ partial class UcLichGiangDay
         btnTuanNay.FlatStyle = FlatStyle.Flat;
         btnTuanNay.Location = new Point(86, 46);
         btnTuanNay.Name = "btnTuanNay";
-        btnTuanNay.Size = new Size(101, 37);
+        btnTuanNay.Size = new Size(110, 36);
         btnTuanNay.TabIndex = 8;
         btnTuanNay.Text = "Tuần này";
         btnTuanNay.UseVisualStyleBackColor = false;

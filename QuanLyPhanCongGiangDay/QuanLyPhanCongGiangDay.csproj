@@ -18,6 +18,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Update="GUI\UcPhanCongGiangDay.BoMon.cs">
+      <DependentUpon>UcPhanCongGiangDay.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Remove="GUI\UcPhanCongGiangDay.BoMon.resx" />
     <EmbeddedResource Include="Resources\MTA_Logo.ico" LogicalName="QuanLyPhanCongGiangDay.Resources.MTA_Logo.ico" />
   </ItemGroup>
 
