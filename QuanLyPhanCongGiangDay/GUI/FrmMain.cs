@@ -32,7 +32,6 @@ public partial class FrmMain : Form
         lblHeThong.Visible = laAdmin;
 
         btnThongKe.Visible = coThongKe;
-        btnDashboard.Visible = false;
         btnLapLich.Visible = LichBLL.CoQuyen(phien);
         btnPhanCong.Visible = phien.VaiTro is "Admin" or "Chủ nhiệm bộ môn";
         btnPhanCong.Text = "Phân công giảng dạy";
@@ -166,12 +165,6 @@ public partial class FrmMain : Form
         await ucLichGiangDay.MoAsync(_phien);
     }
 
-    private async void Dashboard_Click(object? sender, EventArgs e)
-    {
-        if (_phien == null || !ThongKeBLL.CoQuyen(_phien) || !HienManHinh(ucDashboard, btnDashboard)) return;
-        await ucDashboard.MoAsync(_phien);
-    }
-
     private async void ThongKe_Click(object? sender, EventArgs e)
     {
         if (_phien == null || !ThongKeBLL.CoQuyen(_phien) || !HienManHinh(ucThongKe, btnThongKe)) return;
@@ -202,10 +195,5 @@ public partial class FrmMain : Form
     {
         DangXuat = true;
         Close();
-    }
-
-    private void pnlNhanDien_Paint(object sender, PaintEventArgs e)
-    {
-
     }
 }

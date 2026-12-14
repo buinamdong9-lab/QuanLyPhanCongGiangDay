@@ -35,7 +35,6 @@ partial class FrmMain
     private RadioButton btnPhanCong = null!;
     private RadioButton btnPhieuPhanCong = null!;
     private RadioButton btnLapLich = null!;
-    private RadioButton btnDashboard = null!;
     private RadioButton btnThongKe = null!;
     private RadioButton btnNguoiDung = null!;
     private RadioButton btnNhatKy = null!;
@@ -44,7 +43,6 @@ partial class FrmMain
     private UcNhatKyHeThong ucNhatKyHeThong = null!;
     private UcTroLyAi ucTroLyAi = null!;
     private UcNguoiDung ucNguoiDung = null!;
-    private UcDashboard ucDashboard = null!;
     private UcThongKe ucThongKe = null!;
     private UcLichGiangDay ucLichGiangDay = null!;
     private UcPhanCongGiangDay ucPhanCongGiangDay = null!;
@@ -93,7 +91,6 @@ partial class FrmMain
         btnLopHocPhan = new RadioButton();
         btnPhanCong = new RadioButton();
         btnLapLich = new RadioButton();
-        btnDashboard = new RadioButton();
         btnThongKe = new RadioButton();
         lblHeThong = new Label();
         btnNguoiDung = new RadioButton();
@@ -106,7 +103,6 @@ partial class FrmMain
         ucNhatKyHeThong = new UcNhatKyHeThong();
         ucNguoiDung = new UcNguoiDung();
         ucTroLyAi = new UcTroLyAi();
-        ucDashboard = new UcDashboard();
         ucThongKe = new UcThongKe();
         ucLichGiangDay = new UcLichGiangDay();
         ucPhanCongGiangDay = new UcPhanCongGiangDay();
@@ -206,7 +202,6 @@ partial class FrmMain
         pnlNhanDien.RowStyles.Add(new RowStyle());
         pnlNhanDien.Size = new Size(337, 53);
         pnlNhanDien.TabIndex = 1;
-        pnlNhanDien.Paint += pnlNhanDien_Paint;
         // 
         // lblHocVien
         // 
@@ -318,18 +313,16 @@ partial class FrmMain
         pnlMenu.Controls.Add(btnLopHocPhan, 0, 14);
         pnlMenu.Controls.Add(btnPhanCong, 0, 15);
         pnlMenu.Controls.Add(btnLapLich, 0, 16);
-        pnlMenu.Controls.Add(btnDashboard, 0, 17);
-        pnlMenu.Controls.Add(btnThongKe, 0, 18);
-        pnlMenu.Controls.Add(lblHeThong, 0, 19);
-        pnlMenu.Controls.Add(btnNguoiDung, 0, 20);
-        pnlMenu.Controls.Add(btnNhatKy, 0, 21);
+        pnlMenu.Controls.Add(btnThongKe, 0, 17);
+        pnlMenu.Controls.Add(lblHeThong, 0, 18);
+        pnlMenu.Controls.Add(btnNguoiDung, 0, 19);
+        pnlMenu.Controls.Add(btnNhatKy, 0, 20);
         pnlMenu.Dock = DockStyle.Fill;
         pnlMenu.Location = new Point(0, 0);
         pnlMenu.Margin = new Padding(0);
         pnlMenu.Name = "pnlMenu";
         pnlMenu.Padding = new Padding(10, 6, 10, 4);
-        pnlMenu.RowCount = 22;
-        pnlMenu.RowStyles.Add(new RowStyle());
+        pnlMenu.RowCount = 21;
         pnlMenu.RowStyles.Add(new RowStyle());
         pnlMenu.RowStyles.Add(new RowStyle());
         pnlMenu.RowStyles.Add(new RowStyle());
@@ -717,29 +710,6 @@ partial class FrmMain
         btnLapLich.UseVisualStyleBackColor = false;
         btnLapLich.Click += LapLich_Click;
         // 
-        // btnDashboard
-        // 
-        btnDashboard.Appearance = Appearance.Button;
-        btnDashboard.BackColor = Color.FromArgb(53, 78, 50);
-        btnDashboard.Cursor = Cursors.Hand;
-        btnDashboard.Dock = DockStyle.Top;
-        btnDashboard.FlatAppearance.BorderSize = 0;
-        btnDashboard.FlatAppearance.CheckedBackColor = Color.FromArgb(89, 107, 59);
-        btnDashboard.FlatAppearance.MouseDownBackColor = Color.FromArgb(89, 107, 59);
-        btnDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(69, 90, 56);
-        btnDashboard.FlatStyle = FlatStyle.Flat;
-        btnDashboard.Font = new Font("Segoe UI", 9.5F);
-        btnDashboard.ForeColor = Color.White;
-        btnDashboard.Location = new Point(10, 485);
-        btnDashboard.Margin = new Padding(0, 1, 0, 0);
-        btnDashboard.Name = "btnDashboard";
-        btnDashboard.Padding = new Padding(12, 0, 6, 0);
-        btnDashboard.Size = new Size(208, 28);
-        btnDashboard.TabIndex = 15;
-        btnDashboard.Text = "Tổng quan đào tạo";
-        btnDashboard.UseVisualStyleBackColor = false;
-        btnDashboard.Click += Dashboard_Click;
-        // 
         // btnThongKe
         // 
         btnThongKe.Appearance = Appearance.Button;
@@ -902,7 +872,6 @@ partial class FrmMain
         pnlNoiDung.Controls.Add(ucNhatKyHeThong);
         pnlNoiDung.Controls.Add(ucNguoiDung);
         pnlNoiDung.Controls.Add(ucTroLyAi);
-        pnlNoiDung.Controls.Add(ucDashboard);
         pnlNoiDung.Controls.Add(ucThongKe);
         pnlNoiDung.Controls.Add(ucLichGiangDay);
         pnlNoiDung.Controls.Add(ucPhanCongGiangDay);
@@ -953,17 +922,6 @@ partial class FrmMain
         ucTroLyAi.Size = new Size(1212, 795);
         ucTroLyAi.TabIndex = 15;
         ucTroLyAi.Visible = false;
-        // 
-        // ucDashboard
-        // 
-        ucDashboard.Dock = DockStyle.Fill;
-        ucDashboard.Font = new Font("Segoe UI", 10.5F);
-        ucDashboard.Location = new Point(0, 0);
-        ucDashboard.Margin = new Padding(4, 4, 4, 4);
-        ucDashboard.Name = "ucDashboard";
-        ucDashboard.Size = new Size(1212, 795);
-        ucDashboard.TabIndex = 2;
-        ucDashboard.Visible = false;
         // 
         // ucThongKe
         // 
