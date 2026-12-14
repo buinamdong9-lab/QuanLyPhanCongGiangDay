@@ -11,7 +11,7 @@ public partial class UcThongKe : UserControl
     private List<KhoiLuongNhom> _theoBoMon = new();
     private readonly ToolTip _goiY = new();
     private string? _mucTooltip;
-    private string _loaiBaoCao = "KhoiLuongGV";
+    private string _loaiBaoCao = "TongQuan";
     private long _trang = 1, _cuoi = 1;
     private bool _dangNapBoLoc, _daNapBoLoc;
 
@@ -23,11 +23,13 @@ public partial class UcThongKe : UserControl
     {
         _layTongHop = layTongHop;
         InitializeComponent();
+        ucDashboard.AnTieuDeChoTab();
         dgvBaoCao.AutoGenerateColumns = false;
         ComboBoxTimKiemHelper.ChuanHoaTatCaComboBox(this);
         typeof(Control).GetProperty("DoubleBuffered", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.SetValue(pnlBieuDo, true);
         cboCo.SelectedIndex = 0;
         GanSuKien();
+        CapNhatBoCucTheoLoai();
         CapNhatNutLoai();
         CauHinhCot();
         CapNhatNutTrang();
@@ -36,6 +38,13 @@ public partial class UcThongKe : UserControl
     {
         bool doiPhien = _phien?.MaND != phien.MaND;
         _phien = phien;
+        if (doiPhien) _daNapBoLoc = false;
+        if (_loaiBaoCao == "TongQuan")
+        {
+            CapNhatBoCucTheoLoai();
+            await ucDashboard.MoAsync(phien);
+            return;
+        }
         await TaiTatCaAsync(napBoLoc: !_daNapBoLoc || doiPhien, taiTongKe: true);
     }
 
@@ -53,6 +62,8 @@ public partial class UcThongKe : UserControl
         btnCuoi.Click += async (_, _) => { _trang = _cuoi; await TaiTatCaAsync(false, false); };
         btnXuatExcel.Click += async (_, _) => await XuatHoacInAsync(true);
         btnIn.Click += async (_, _) => await XuatHoacInAsync(false);
+        btnPhanTichAi.Click += (_, _) => MoPhanTichAi();
+        MilitaryTheme.GanTrangThaiNut(btnPhanTichAi, MilitaryTheme.Olive, Color.White);
         cboCo.SelectedIndexChanged += async (_, _) => { if (!_dangNapBoLoc) { _trang = 1; await TaiTatCaAsync(false, false); } };
         pnlBieuDo.Paint += (_, e) => ThongKeBieuDoRenderer.Ve(e.Graphics, pnlBieuDo.ClientSize, _theoBoMon);
         pnlBieuDo.MouseMove += (_, e) =>
@@ -63,21 +74,48 @@ public partial class UcThongKe : UserControl
         };
     }
 
-    internal async Task DoiBaoCaoAsync(string loai)
+    private void MoPhanTichAi()
     {
-        if (_loaiBaoCao == loai && dgvBaoCao.DataSource != null) return;
-        bool canTaiLaiBieuDo = _loaiBaoCao is "TongHopHocKy" or "DoiChieuDinhMuc";
-        _loaiBaoCao = loai;
-        bool chiHocKy = loai == "TongHopHocKy";
-        bool coBieuDo = !chiHocKy && loai != "DoiChieuDinhMuc";
-        cboLocGiaoVien.Visible = !chiHocKy;
+        if (_phien == null) return;
+        string boLoc = $"Báo cáo: {_loaiBaoCao} · Học kỳ: {cboLocHocKy.Text} · Khoa: {cboLocKhoa.Text} · Bộ môn: {cboLocBoMon.Text}";
+        string tomTat = $"• Số dòng đang hiển thị: {dgvBaoCao.Rows.Count}\n" +
+                        (pnlKpi.Visible ? $"• {lblKpiGv.Text} | {lblKpiTiet.Text} | {lblKpiTb.Text}" : "• Đang xem bảng đối chiếu/tổng hợp học kỳ.");
+        using var dlg = new FrmPhanTichAi(_phien, new AiYeuCauPhanTichUi(boLoc, tomTat));
+        dlg.ShowDialog(FindForm());
+    }
+
+    private void CapNhatBoCucTheoLoai()
+    {
+        bool laTongQuan = _loaiBaoCao == "TongQuan";
+        bool chiHocKy = _loaiBaoCao == "TongHopHocKy";
+        bool coBieuDo = !laTongQuan && !chiHocKy && _loaiBaoCao != "DoiChieuDinhMuc";
+
+        pnlLocVien.Visible = !laTongQuan;
+        pnlCuoi.Visible = !laTongQuan;
+        dgvBaoCao.Visible = !laTongQuan;
+        ucDashboard.Visible = laTongQuan;
+
+        cboLocGiaoVien.Visible = !laTongQuan && !chiHocKy;
         cboLocKhoa.Visible = cboLocBoMon.Visible = coBieuDo;
         pnlTrang.Visible = pnlKpi.Visible = pnlBieuDo.Visible = coBieuDo;
         khung.RowStyles[4].SizeType = coBieuDo ? SizeType.Absolute : SizeType.AutoSize;
+    }
+
+    internal async Task DoiBaoCaoAsync(string loai)
+    {
+        if (_loaiBaoCao == loai && (loai == "TongQuan" || dgvBaoCao.DataSource != null)) return;
+        bool canTaiLaiBieuDo = _loaiBaoCao is "TongQuan" or "TongHopHocKy" or "DoiChieuDinhMuc";
+        _loaiBaoCao = loai;
         _trang = 1;
+        CapNhatBoCucTheoLoai();
         CapNhatNutLoai();
+        if (loai == "TongQuan")
+        {
+            if (_phien != null) await ucDashboard.MoAsync(_phien);
+            return;
+        }
         CauHinhCot();
-        await TaiTatCaAsync(false, canTaiLaiBieuDo);
+        await TaiTatCaAsync(!_daNapBoLoc, canTaiLaiBieuDo);
     }
 
     internal async Task TaiTatCaAsync(bool napBoLoc, bool taiTongKe)

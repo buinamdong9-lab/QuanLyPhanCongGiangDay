@@ -9,6 +9,7 @@ partial class UcDashboard
     private Label lblHocKy = null!;
     private ComboBox cboHocKy = null!;
     private Button btnTaiLai = null!;
+    private Button btnPhanTichAi = null!;
     private Label lblTyLe = null!;
     private ProgressBar prgTyLe = null!;
     private TableLayoutPanel pnlKpi = null!;
@@ -77,6 +78,7 @@ partial class UcDashboard
         lblHocKy = new Label();
         cboHocKy = new ComboBox();
         btnTaiLai = new Button();
+        btnPhanTichAi = new Button();
         lblTyLe = new Label();
         prgTyLe = new ProgressBar();
         pnlKpi = new TableLayoutPanel();
@@ -211,6 +213,7 @@ partial class UcDashboard
         pnlLoc.Controls.Add(lblHocKy);
         pnlLoc.Controls.Add(cboHocKy);
         pnlLoc.Controls.Add(btnTaiLai);
+        pnlLoc.Controls.Add(btnPhanTichAi);
         pnlLoc.Controls.Add(lblTyLe);
         pnlLoc.Controls.Add(prgTyLe);
         pnlLoc.Dock = DockStyle.Fill;
@@ -248,6 +251,20 @@ partial class UcDashboard
         btnTaiLai.Text = "Tải lại";
         btnTaiLai.UseVisualStyleBackColor = false;
         btnTaiLai.Width = 92;
+        // 
+        // btnPhanTichAi
+        // 
+        btnPhanTichAi.BackColor = Color.FromArgb(89, 107, 59);
+        btnPhanTichAi.FlatAppearance.BorderSize = 0;
+        btnPhanTichAi.FlatStyle = FlatStyle.Flat;
+        btnPhanTichAi.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        btnPhanTichAi.ForeColor = Color.White;
+        btnPhanTichAi.Height = 32;
+        btnPhanTichAi.Margin = new Padding(0, 1, 18, 2);
+        btnPhanTichAi.Name = "btnPhanTichAi";
+        btnPhanTichAi.Text = "Phân tích AI";
+        btnPhanTichAi.UseVisualStyleBackColor = false;
+        btnPhanTichAi.Width = 112;
         // 
         // lblTyLe
         // 

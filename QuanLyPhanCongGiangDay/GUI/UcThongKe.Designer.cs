@@ -14,7 +14,9 @@ partial class UcThongKe
     private Button btnMoi = null!;
     private Button btnXuatExcel = null!;
     private Button btnIn = null!;
+    private Button btnPhanTichAi = null!;
     private FlowLayoutPanel pnlLoai = null!;
+    private Button btnBcTongQuan = null!;
     private Button btnBcKhoiLuong = null!;
     private Button btnBcThieuTiet = null!;
     private Button btnBcPhong = null!;
@@ -26,6 +28,8 @@ partial class UcThongKe
     private Label lblKpiTiet = null!;
     private Label lblKpiTb = null!;
     private Panel pnlBieuDo = null!;
+    private Panel pnlNoiDungBang = null!;
+    private UcDashboard ucDashboard = null!;
     private DataGridView dgvBaoCao = null!;
     private DataGridViewTextBoxColumn colMaGV = null!;
     private DataGridViewTextBoxColumn colHoTen = null!;
@@ -64,7 +68,9 @@ partial class UcThongKe
         btnMoi = new Button();
         btnXuatExcel = new Button();
         btnIn = new Button();
+        btnPhanTichAi = new Button();
         pnlLoai = new FlowLayoutPanel();
+        btnBcTongQuan = new Button();
         btnBcKhoiLuong = new Button();
         btnBcThieuTiet = new Button();
         btnBcPhong = new Button();
@@ -76,6 +82,8 @@ partial class UcThongKe
         lblKpiTiet = new Label();
         lblKpiTb = new Label();
         pnlBieuDo = new Panel();
+        pnlNoiDungBang = new Panel();
+        ucDashboard = new UcDashboard();
         dgvBaoCao = new DataGridView();
         colMaGV = new DataGridViewTextBoxColumn();
         colHoTen = new DataGridViewTextBoxColumn();
@@ -101,6 +109,8 @@ partial class UcThongKe
         pnlLoc.SuspendLayout();
         pnlLoai.SuspendLayout();
         pnlKpi.SuspendLayout();
+        pnlBieuDo.SuspendLayout();
+        pnlNoiDungBang.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvBaoCao).BeginInit();
         pnlCuoi.SuspendLayout();
         pnlTrang.SuspendLayout();
@@ -116,7 +126,7 @@ partial class UcThongKe
         khung.Controls.Add(pnlLoai, 0, 2);
         khung.Controls.Add(pnlKpi, 0, 3);
         khung.Controls.Add(pnlBieuDo, 0, 4);
-        khung.Controls.Add(dgvBaoCao, 0, 5);
+        khung.Controls.Add(pnlNoiDungBang, 0, 5);
         khung.Controls.Add(pnlCuoi, 0, 6);
         khung.Dock = DockStyle.Fill;
         khung.Location = new Point(0, 0);
@@ -171,6 +181,7 @@ partial class UcThongKe
         pnlLoc.Controls.Add(btnMoi);
         pnlLoc.Controls.Add(btnXuatExcel);
         pnlLoc.Controls.Add(btnIn);
+        pnlLoc.Controls.Add(btnPhanTichAi);
         pnlLoc.Dock = DockStyle.Fill;
         pnlLoc.Location = new Point(0, 0);
         pnlLoc.Name = "pnlLoc";
@@ -273,10 +284,26 @@ partial class UcThongKe
         btnIn.Text = "In";
         btnIn.UseVisualStyleBackColor = false;
         // 
+        // btnPhanTichAi
+        // 
+        btnPhanTichAi.AutoSize = true;
+        btnPhanTichAi.BackColor = Color.FromArgb(89, 107, 59);
+        btnPhanTichAi.FlatAppearance.BorderSize = 0;
+        btnPhanTichAi.FlatStyle = FlatStyle.Flat;
+        btnPhanTichAi.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        btnPhanTichAi.ForeColor = Color.White;
+        btnPhanTichAi.Location = new Point(991, 3);
+        btnPhanTichAi.Name = "btnPhanTichAi";
+        btnPhanTichAi.Size = new Size(106, 35);
+        btnPhanTichAi.TabIndex = 8;
+        btnPhanTichAi.Text = "Phân tích AI";
+        btnPhanTichAi.UseVisualStyleBackColor = false;
+        // 
         // pnlLoai
         // 
         pnlLoai.AutoSize = true;
         pnlLoai.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        pnlLoai.Controls.Add(btnBcTongQuan);
         pnlLoai.Controls.Add(btnBcKhoiLuong);
         pnlLoai.Controls.Add(btnBcThieuTiet);
         pnlLoai.Controls.Add(btnBcPhong);
@@ -288,6 +315,21 @@ partial class UcThongKe
         pnlLoai.Name = "pnlLoai";
         pnlLoai.Size = new Size(1022, 41);
         pnlLoai.TabIndex = 2;
+        // 
+        // btnBcTongQuan
+        // 
+        btnBcTongQuan.AutoSize = true;
+        btnBcTongQuan.BackColor = Color.White;
+        btnBcTongQuan.FlatAppearance.BorderColor = Color.FromArgb(205, 213, 199);
+        btnBcTongQuan.FlatStyle = FlatStyle.Flat;
+        btnBcTongQuan.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        btnBcTongQuan.Location = new Point(3, 3);
+        btnBcTongQuan.Name = "btnBcTongQuan";
+        btnBcTongQuan.Size = new Size(165, 35);
+        btnBcTongQuan.TabIndex = 0;
+        btnBcTongQuan.Tag = "TongQuan";
+        btnBcTongQuan.Text = "Tổng quan đào tạo";
+        btnBcTongQuan.UseVisualStyleBackColor = false;
         // 
         // btnBcKhoiLuong
         // 
@@ -442,6 +484,20 @@ partial class UcThongKe
         pnlBieuDo.Name = "pnlBieuDo";
         pnlBieuDo.Size = new Size(1022, 152);
         pnlBieuDo.TabIndex = 4;
+        // 
+        // pnlNoiDungBang
+        // 
+        pnlNoiDungBang.Controls.Add(ucDashboard);
+        pnlNoiDungBang.Controls.Add(dgvBaoCao);
+        pnlNoiDungBang.Dock = DockStyle.Fill;
+        pnlNoiDungBang.Margin = new Padding(0);
+        pnlNoiDungBang.Name = "pnlNoiDungBang";
+        // 
+        // ucDashboard
+        // 
+        ucDashboard.Dock = DockStyle.Fill;
+        ucDashboard.Name = "ucDashboard";
+        ucDashboard.Visible = false;
         // 
         // dgvBaoCao
         // 
@@ -710,6 +766,8 @@ partial class UcThongKe
         pnlLoai.PerformLayout();
         pnlKpi.ResumeLayout(false);
         pnlKpi.PerformLayout();
+        pnlBieuDo.ResumeLayout(false);
+        pnlNoiDungBang.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)dgvBaoCao).EndInit();
         pnlCuoi.ResumeLayout(false);
         pnlCuoi.PerformLayout();

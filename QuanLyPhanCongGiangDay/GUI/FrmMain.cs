@@ -31,7 +31,8 @@ public partial class FrmMain : Form
         btnNhatKy.Visible = btnNguoiDung.Visible = laAdmin;
         lblHeThong.Visible = laAdmin;
 
-        btnThongKe.Visible = btnDashboard.Visible = coThongKe;
+        btnThongKe.Visible = coThongKe;
+        btnDashboard.Visible = false;
         btnLapLich.Visible = LichBLL.CoQuyen(phien);
         btnPhanCong.Visible = phien.VaiTro is "Admin" or "Chủ nhiệm bộ môn";
         btnPhanCong.Text = "Phân công giảng dạy";
@@ -86,6 +87,12 @@ public partial class FrmMain : Form
 
     private void Lich_Click(object? sender, EventArgs e) => MoLich(false);
     private void DanhSach_Click(object? sender, EventArgs e) => MoLich(true);
+
+    private void TroLyAi_Click(object? sender, EventArgs e)
+    {
+        if (_phien == null || !HienManHinh(ucTroLyAi, btnTroLyAi)) return;
+        ucTroLyAi.Mo(_phien);
+    }
 
     private void MoLich(bool danhSach)
     {

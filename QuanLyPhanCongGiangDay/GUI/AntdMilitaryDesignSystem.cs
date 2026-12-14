@@ -78,6 +78,7 @@ internal static class AntdMilitaryDesignSystem
     {
         ["btnLich"] = "<svg viewBox='0 0 24 24'><path d='M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z'/></svg>",
         ["btnDanhSach"] = "<svg viewBox='0 0 24 24'><path d='M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z'/></svg>",
+        ["btnTroLyAi"] = "<svg viewBox='0 0 24 24'><path d='M10 3l2.1 6.4L18.5 11.5l-6.4 2.1L10 20l-2.1-6.4L1.5 11.5l6.4-2.1L10 3zm8.5 1l.9 2.6L22 7.5l-2.6.9-.9 2.6-.9-2.6L15 7.5l2.6-.9.9-2.6z'/></svg>",
         ["btnKhoa"] = "<svg viewBox='0 0 24 24'><path d='M12 3L2 8l10 5 10-5-10-5zm-7 9v6h2v-5l5 2.5 5-2.5v5h2v-6l-7 3.5L5 12z'/></svg>",
         ["btnBoMon"] = "<svg viewBox='0 0 24 24'><path d='M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z'/></svg>",
         ["btnMonHoc"] = "<svg viewBox='0 0 24 24'><path d='M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z'/></svg>",
