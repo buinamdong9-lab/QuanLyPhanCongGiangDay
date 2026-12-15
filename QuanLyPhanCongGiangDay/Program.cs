@@ -18,7 +18,7 @@ namespace QuanLyPhanCongGiangDay
             NguoiDungBLL.LamAmKetNoiNgam();
             while (true)
             {
-                using var login = new Form1();
+                using var login = new FrmDangNhap();
                 if (login.ShowDialog() != DialogResult.OK || login.Phien == null) return;
                 using var main = new FrmMain(login.Phien);
                 Application.Run(main);

@@ -93,7 +93,7 @@ partial class UcTroLyAi
 
         CauHinhNutGoiY(btnGoiY1, "btnGoiY1", "Lịch giảng dạy của tôi");
         CauHinhNutGoiY(btnGoiY2, "btnGoiY2", "Khối lượng & định mức giờ giảng");
-        CauHinhNutGoiY(btnGoiY3, "btnGoiY3", "Phòng trống & gợi ý dạy bù");
+        CauHinhNutGoiY(btnGoiY3, "btnGoiY3", "Tra cứu phòng học trống");
 
         // btnLamMoi
         btnLamMoi.AutoSize = true;
@@ -168,7 +168,7 @@ partial class UcTroLyAi
         txtCauHoi.Margin = new Padding(0, 0, 8, 0);
         txtCauHoi.Multiline = true;
         txtCauHoi.Name = "txtCauHoi";
-        txtCauHoi.PlaceholderText = "Hỏi về lịch dạy, phòng học, định mức giờ giảng hoặc gợi ý dạy bù... (Enter để gửi, Shift+Enter xuống dòng)";
+        txtCauHoi.PlaceholderText = "Hỏi về lịch dạy, phòng học trống hoặc định mức giờ giảng... (Enter để gửi, Shift+Enter xuống dòng)";
         txtCauHoi.ScrollBars = ScrollBars.Vertical;
 
         // btnGui

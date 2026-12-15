@@ -3,12 +3,12 @@ using QuanLyPhanCongGiangDay.DTO;
 
 namespace QuanLyPhanCongGiangDay.GUI;
 
-public partial class Form1 : Form
+public partial class FrmDangNhap : Form
 {
     private bool _ban;
     internal Phien? Phien { get; private set; }
 
-    public Form1()
+    public FrmDangNhap()
     {
         InitializeComponent();
         AntdMilitaryDesignSystem.NangCapManHinh(this);

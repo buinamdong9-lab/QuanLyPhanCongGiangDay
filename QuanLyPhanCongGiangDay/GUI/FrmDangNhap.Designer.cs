@@ -1,7 +1,7 @@
 #pragma warning disable CS8600
 namespace QuanLyPhanCongGiangDay.GUI;
 
-partial class Form1
+partial class FrmDangNhap
 {
     private TableLayoutPanel boCuc = null!;
     private TableLayoutPanel pnlHocVien = null!;
@@ -24,7 +24,7 @@ partial class Form1
 
     private void InitializeComponent()
     {
-        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmDangNhap));
         boCuc = new TableLayoutPanel();
         pnlHocVien = new TableLayoutPanel();
         picMta = new PictureBox();

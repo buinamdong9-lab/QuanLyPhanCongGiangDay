@@ -24,7 +24,7 @@ internal sealed class AiMockFrontendAdapter : IAiFrontendAdapter
     [
         "Lịch giảng dạy của tôi",
         "Khối lượng & định mức giờ giảng",
-        "Phòng trống & gợi ý dạy bù"
+        "Tra cứu phòng học trống"
     ];
 
     public IReadOnlyList<string> LayBaGoiY(Phien phien) => GoiYHoTroGiaoVien;
@@ -78,19 +78,19 @@ internal sealed class AiMockFrontendAdapter : IAiFrontendAdapter
                 "• Trạng thái: Trong định mức an toàn, còn dư 15 tiết có thể nhận thêm nếu bộ môn điều động.");
         }
 
-        if (q.Contains("phòng trống") || q.Contains("dạy bù") || q.Contains("đổi buổi") || q.Contains("phòng"))
+        if (q.Contains("phòng trống") || q.Contains("phòng học") || q.Contains("phòng"))
         {
             return new AiKetQuaPhanHoiUi(
-                $"Gợi ý khung giờ & phòng trống để dạy bù ({phamVi} · chỉ đọc):\n" +
+                $"Danh sách phòng học còn trống ({phamVi} · chỉ đọc):\n" +
                 "• Thứ 3 (Tiết 1–3): Phòng H1-204 (sức chứa 60) — Trống lịch giảng viên & lớp CNTT1\n" +
                 "• Thứ 5 (Tiết 7–9): Phòng H2-301 (sức chứa 55) — Trống lịch giảng viên & lớp CNTT2\n" +
                 "• Thứ 7 (Tiết 1–3): Phòng Lab-01 (sức chứa 45) — Phù hợp buổi thực hành\n" +
-                "• Gợi ý: Bạn có thể dùng thông tin này để gửi đề xuất đổi buổi lên Bộ môn / Phòng Đào tạo.");
+                "• Lưu ý: Thông tin chỉ đọc giúp tham khảo tình trạng phòng trống theo khung giờ.");
         }
 
         return new AiKetQuaPhanHoiUi(
             $"Đã tiếp nhận câu hỏi hỗ trợ giảng viên ({phamVi} · chỉ đọc): \"{cauHoi.Trim()}\"\n" +
-            "• Bạn có thể chọn nhanh phạm vi thời gian và bấm 1 trong 3 gợi ý phía trên để xem lịch dạy, định mức giờ giảng hoặc tìm phòng trống dạy bù.");
+            "• Bạn có thể chọn nhanh phạm vi thời gian và bấm 1 trong 3 gợi ý phía trên để xem lịch dạy, định mức giờ giảng hoặc tra cứu phòng học trống.");
     }
 
     public async Task<AiKetQuaPhanHoiUi> PhanTichDuLieuAsync(
