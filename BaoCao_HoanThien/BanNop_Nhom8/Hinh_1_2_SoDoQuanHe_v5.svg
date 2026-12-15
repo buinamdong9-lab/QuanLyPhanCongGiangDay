@@ -1,0 +1,500 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100">
+<rect x="0" y="0" width="1800" height="1100" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<polyline points="359,195.5 297,195.5 297,71.5 264,71.5" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="359,195.5 297,195.5 297,71.5 264,71.5" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="359,195.5 297,195.5 297,71.5 264,71.5" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="220,287 220,239 442,239 442,211" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="220,287 220,239 442,239 442,211" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="220,287 220,239 442,239 442,211" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="133,541 133,669" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="133,541 133,669" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="133,541 133,669" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="359,370.5 313,370.5 313,339.5 264,339.5" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="359,370.5 313,370.5 313,339.5 264,339.5" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="359,370.5 313,370.5 313,339.5 264,339.5" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="532,572 532,692" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="532,572 532,692" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="532,572 532,692" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="359,930.5 333,930.5 333,125 359,125" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="359,930.5 333,930.5 333,125 359,125" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="359,930.5 333,930.5 333,125 359,125" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="813,380.5 782,380.5 782,71.5 713,71.5" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="813,380.5 782,380.5 782,71.5 713,71.5" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="813,380.5 782,380.5 782,71.5 713,71.5" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="813,634.5 757,634.5 757,133 713,133" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="813,634.5 757,634.5 757,133 713,133" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="813,634.5 757,634.5 757,133 713,133" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="713,463.5 735,463.5 735,179 813,179" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="713,463.5 735,463.5 735,179 813,179" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="713,463.5 735,463.5 735,179 813,179" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="870,1008 870,1064 140,1064 140,861" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="870,1008 870,1064 140,1064 140,861" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="870,1008 870,1064 140,1064 140,861" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="813,961.5 760,961.5 760,744.5 713,744.5" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="813,961.5 760,961.5 760,744.5 713,744.5" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="813,961.5 760,961.5 760,744.5 713,744.5" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="1198,985.5 1126,985.5 1126,510.5 1102,510.5" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="1198,985.5 1126,985.5 1126,510.5 1102,510.5" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="1198,985.5 1126,985.5 1126,510.5 1102,510.5" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="1198,954.5 1155,954.5 1155,919 1102,919" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="1198,954.5 1155,954.5 1155,919 1102,919" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="1198,954.5 1155,954.5 1155,919 1102,919" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="1198,630.5 1140,630.5 1140,837.5 1102,837.5" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="1198,630.5 1140,630.5 1140,837.5 1102,837.5" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="1198,630.5 1140,630.5 1140,837.5 1102,837.5" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="1198,257.5 1135,257.5 1135,101.5 1102,101.5" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="1198,257.5 1135,257.5 1135,101.5 1102,101.5" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="1198,257.5 1135,257.5 1135,101.5 1102,101.5" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="1198,599.5 1155,599.5 1155,186 1102,186" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="1198,599.5 1155,599.5 1155,186 1102,186" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="1198,599.5 1155,599.5 1155,186 1102,186" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="1198,661.5 1170,661.5 1170,333 1358,333 1358,273" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="1198,661.5 1170,661.5 1170,333 1358,333 1358,273" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="1198,661.5 1170,661.5 1170,333 1358,333 1358,273" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="1497,692.5 1526,692.5 1526,71.5 1497,71.5" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="1497,692.5 1526,692.5 1526,71.5 1497,71.5" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="1497,692.5 1526,692.5 1526,71.5 1497,71.5" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="1560,648.5 1540,648.5 1540,444.5 1497,444.5" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="1560,648.5 1540,648.5 1540,444.5 1497,444.5" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="1560,648.5 1540,648.5 1540,444.5 1497,444.5" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<polyline points="1682,788 1682,872" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<polyline points="1682,788 1682,872" fill="none" stroke="#686868" stroke-width="5"/>
+<polyline points="1682,788 1682,872" fill="none" stroke="#EEEEEE" stroke-width="1.8"/>
+<rect x="14" y="19" width="250" height="161" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="18" y="56" width="242" height="120" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="21" y="47.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">KHOA</text>
+<polyline points="47,57 47,175" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="30,68.5 30,79.5 36,79.5 36,75.5 34,75.5 34,68.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="32" cy="66.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="32" cy="65.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="56" y="78.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaKhoa</text>
+<polyline points="19,87 259,87" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="109.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TenKhoa</text>
+<polyline points="19,118 259,118" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="140.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">DienThoai</text>
+<polyline points="19,149 259,149" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="171.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">Email</text>
+<rect x="14" y="287" width="250" height="254" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="18" y="324" width="242" height="213" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="21" y="315.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">PHIEUPHANCONG</text>
+<polyline points="47,325 47,536" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="30,336.5 30,347.5 36,347.5 36,343.5 34,343.5 34,336.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="32" cy="334.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="32" cy="333.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="56" y="346.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaPhieu</text>
+<polyline points="19,355 259,355" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="377.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaHK</text>
+<polyline points="19,386 259,386" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="408.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaBM</text>
+<polyline points="19,417 259,417" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="439.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TrangThai</text>
+<polyline points="19,448 259,448" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="470.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">HanNop</text>
+<polyline points="19,479 259,479" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="501.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">GhiChu</text>
+<polyline points="19,510 259,510" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="532.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NgayTao</text>
+<rect x="14" y="669" width="250" height="192" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="18" y="706" width="242" height="151" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="21" y="697.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">HOCKY</text>
+<polyline points="47,707 47,856" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="30,718.5 30,729.5 36,729.5 36,725.5 34,725.5 34,718.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="32" cy="716.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="32" cy="715.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="56" y="728.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaHK</text>
+<polyline points="19,737 259,737" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="759.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TenHK</text>
+<polyline points="19,768 259,768" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="790.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NamHoc</text>
+<polyline points="19,799 259,799" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="821.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NgayBatDau</text>
+<polyline points="19,830 259,830" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="56" y="852.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NgayKetThuc</text>
+<rect x="359" y="19" width="354" height="192" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="363" y="56" width="346" height="151" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="366" y="47.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">BOMON</text>
+<polyline points="392,57 392,206" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="375,68.5 375,79.5 381,79.5 381,75.5 379,75.5 379,68.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="377" cy="66.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="377" cy="65.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="401" y="78.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaBM</text>
+<polyline points="364,87 708,87" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="109.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TenBM</text>
+<polyline points="364,118 708,118" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="140.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">DienThoai</text>
+<polyline points="364,149 708,149" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="171.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">Email</text>
+<polyline points="364,180 708,180" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="202.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaKhoa</text>
+<rect x="359" y="287" width="354" height="285" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="363" y="324" width="346" height="244" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="366" y="315.0" font-size="25" font-family="Arial Narrow" font-weight="700" text-anchor="start" fill="#000000">CHITIET_PHIEUPHANCONG</text>
+<polyline points="392,325 392,567" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="375,336.5 375,347.5 381,347.5 381,343.5 379,343.5 379,336.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="377" cy="334.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="377" cy="333.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="401" y="346.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaCT</text>
+<polyline points="364,355 708,355" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="377.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaPhieu</text>
+<polyline points="364,386 708,386" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="408.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaMH</text>
+<polyline points="364,417 708,417" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="439.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SoTietMon</text>
+<polyline points="364,448 708,448" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="470.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaGV</text>
+<polyline points="364,479 708,479" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="501.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">VaiTro</text>
+<polyline points="364,510 708,510" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="532.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SoTietPhanCong</text>
+<polyline points="364,541 708,541" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="563.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">GhiChu</text>
+<rect x="359" y="692" width="354" height="254" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="363" y="729" width="346" height="213" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="366" y="720.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">MONHOC</text>
+<polyline points="392,730 392,941" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="375,741.5 375,752.5 381,752.5 381,748.5 379,748.5 379,741.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="377" cy="739.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="377" cy="738.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="401" y="751.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaMH</text>
+<polyline points="364,760 708,760" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="782.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TenMH</text>
+<polyline points="364,791 708,791" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="813.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SoTinChi</text>
+<polyline points="364,822 708,822" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="844.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SoTietLT</text>
+<polyline points="364,853 708,853" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="875.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SoTietTH</text>
+<polyline points="364,884 708,884" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="906.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TongSoTiet</text>
+<polyline points="364,915 708,915" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="401" y="937.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaBM</text>
+<rect x="813" y="49" width="289" height="347" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="817" y="86" width="281" height="306" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="820" y="77.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">GIAOVIEN</text>
+<polyline points="846,87 846,391" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="829,98.5 829,109.5 835,109.5 835,105.5 833,105.5 833,98.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="831" cy="96.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="831" cy="95.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="855" y="108.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaGV</text>
+<polyline points="818,117 1097,117" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="139.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">HoTen</text>
+<polyline points="818,148 1097,148" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="170.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NgaySinh</text>
+<polyline points="818,179 1097,179" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="201.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">GioiTinh</text>
+<polyline points="818,210 1097,210" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="232.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">HocVi</text>
+<polyline points="818,241 1097,241" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="263.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">Email</text>
+<polyline points="818,272 1097,272" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="294.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SDT</text>
+<polyline points="818,303 1097,303" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="325.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TrangThai</text>
+<polyline points="818,334 1097,334" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="356.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">DinhMucTiet</text>
+<polyline points="818,365 1097,365" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="387.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaBM</text>
+<rect x="813" y="458" width="289" height="192" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="817" y="495" width="281" height="151" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="820" y="486.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">LOPCHUYENNGANH</text>
+<polyline points="846,496 846,645" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="829,507.5 829,518.5 835,518.5 835,514.5 833,514.5 833,507.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="831" cy="505.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="831" cy="504.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="855" y="517.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaLCN</text>
+<polyline points="818,526 1097,526" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="548.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TenLCN</text>
+<polyline points="818,557 1097,557" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="579.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">KhoaHoc</text>
+<polyline points="818,588 1097,588" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="610.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SiSo</text>
+<polyline points="818,619 1097,619" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="641.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaBM</text>
+<rect x="813" y="785" width="289" height="223" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="817" y="822" width="281" height="182" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="820" y="813.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">LOPHOCPHAN</text>
+<polyline points="846,823 846,1003" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="829,834.5 829,845.5 835,845.5 835,841.5 833,841.5 833,834.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="831" cy="832.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="831" cy="831.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="855" y="844.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaLHP</text>
+<polyline points="818,853 1097,853" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="875.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TenLop</text>
+<polyline points="818,884 1097,884" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="906.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SiSoToiDa</text>
+<polyline points="818,915 1097,915" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="937.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TrangThai</text>
+<polyline points="818,946 1097,946" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="968.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaMH</text>
+<polyline points="818,977 1097,977" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="855" y="999.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaHK</text>
+<rect x="1198" y="19" width="299" height="254" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="1202" y="56" width="291" height="213" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="1205" y="47.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">NGUOIDUNG</text>
+<polyline points="1231,57 1231,268" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="1214,68.5 1214,79.5 1220,79.5 1220,75.5 1218,75.5 1218,68.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="1216" cy="66.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="1216" cy="65.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="1240" y="78.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaND</text>
+<polyline points="1203,87 1492,87" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="109.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TenDangNhap</text>
+<polyline points="1203,118 1492,118" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="140.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MatKhau</text>
+<polyline points="1203,149 1492,149" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="171.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">VaiTro</text>
+<polyline points="1203,180 1492,180" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="202.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TrangThai</text>
+<polyline points="1203,211 1492,211" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="233.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NgayTao</text>
+<polyline points="1203,242 1492,242" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="264.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaGV</text>
+<rect x="1198" y="392" width="299" height="378" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="1202" y="429" width="291" height="337" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="1205" y="420.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">PHANCONGGIANGDAY</text>
+<polyline points="1231,430 1231,765" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="1214,441.5 1214,452.5 1220,452.5 1220,448.5 1218,448.5 1218,441.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="1216" cy="439.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="1216" cy="438.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="1240" y="451.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaPC</text>
+<polyline points="1203,460 1492,460" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="482.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">VaiTro</text>
+<polyline points="1203,491 1492,491" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="513.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SoTietPhanCong</text>
+<polyline points="1203,522 1492,522" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="544.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NgayPhanCong</text>
+<polyline points="1203,553 1492,553" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="575.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TrangThai</text>
+<polyline points="1203,584 1492,584" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="606.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaGV</text>
+<polyline points="1203,615 1492,615" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="637.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaLHP</text>
+<polyline points="1203,646 1492,646" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="668.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NguoiDeXuat</text>
+<polyline points="1203,677 1492,677" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="699.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NguoiDuyet</text>
+<polyline points="1203,708 1492,708" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="730.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NgayDuyet</text>
+<polyline points="1203,739 1492,739" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1240" y="761.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">LyDoTuChoi</text>
+<rect x="1198" y="902" width="299" height="99" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="1202" y="939" width="291" height="58" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="1205" y="930.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">LHP_LCN</text>
+<polyline points="1231,940 1231,996" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="1214,951.5 1214,962.5 1220,962.5 1220,958.5 1218,958.5 1218,951.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="1216" cy="949.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="1216" cy="948.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="1240" y="961.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaLHP</text>
+<polyline points="1203,970 1492,970" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<polygon points="1214,982.5 1214,993.5 1220,993.5 1220,989.5 1218,989.5 1218,982.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="1216" cy="980.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="1216" cy="979.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="1240" y="992.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaLCN</text>
+<rect x="1560" y="19" width="232" height="285" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="1564" y="56" width="224" height="244" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="1567" y="46.1942" font-size="22.63" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">NHATKY_HETHONG</text>
+<polyline points="1593,57 1593,299" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="1576,68.5 1576,79.5 1582,79.5 1582,75.5 1580,75.5 1580,68.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="1578" cy="66.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="1578" cy="65.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="1602" y="78.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaNK</text>
+<polyline points="1565,87 1787,87" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="109.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">ThoiGian</text>
+<polyline points="1565,118 1787,118" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="140.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaND</text>
+<polyline points="1565,149 1787,149" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="171.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TenDangNhap</text>
+<polyline points="1565,180 1787,180" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="202.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">HanhDong</text>
+<polyline points="1565,211 1787,211" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="233.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">DoiTuong</text>
+<polyline points="1565,242 1787,242" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="264.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaDoiTuong</text>
+<polyline points="1565,273 1787,273" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="295.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">ChiTiet</text>
+<rect x="1560" y="379" width="232" height="409" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="1564" y="416" width="224" height="368" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="1567" y="407.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">LICHGIANGDAY</text>
+<polyline points="1593,417 1593,783" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="1576,428.5 1576,439.5 1582,439.5 1582,435.5 1580,435.5 1580,428.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="1578" cy="426.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="1578" cy="425.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="1602" y="438.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaLich</text>
+<polyline points="1565,447 1787,447" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="469.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">NgayHoc</text>
+<polyline points="1565,478 1787,478" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="500.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TietBatDau</text>
+<polyline points="1565,509 1787,509" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="531.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TietKetThuc</text>
+<polyline points="1565,540 1787,540" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="562.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SoTiet</text>
+<polyline points="1565,571 1787,571" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="593.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TrangThai</text>
+<polyline points="1565,602 1787,602" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="624.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaPhong</text>
+<polyline points="1565,633 1787,633" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="655.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaPC</text>
+<polyline points="1565,664 1787,664" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="686.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">Thu</text>
+<polyline points="1565,695 1787,695" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="717.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">Ngay</text>
+<polyline points="1565,726 1787,726" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="748.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">Thang</text>
+<polyline points="1565,757 1787,757" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="779.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">Nam</text>
+<rect x="1560" y="872" width="232" height="192" fill="#EFEFEF" stroke="#535353" stroke-width="1.9"/>
+<rect x="1564" y="909" width="224" height="151" fill="#FFFFFF" stroke="#989898" stroke-width="1.4"/>
+<text x="1567" y="900.0" font-size="25" font-family="Arial" font-weight="700" text-anchor="start" fill="#000000">PHONGHOC</text>
+<polyline points="1593,910 1593,1059" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+<polygon points="1576,921.5 1576,932.5 1582,932.5 1582,928.5 1580,928.5 1580,921.5" fill="#FFDD00" stroke="#101010" stroke-width="1.3"/>
+<ellipse cx="1578" cy="919.5" rx="5.7" ry="5.7" fill="#FFDD00" stroke="#101010" stroke-width="1.4"/>
+<ellipse cx="1578" cy="918.5" rx="1.6" ry="1.6" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<text x="1602" y="931.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">MaPhong</text>
+<polyline points="1565,940 1787,940" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="962.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">TenPhong</text>
+<polyline points="1565,971 1787,971" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="993.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">SucChua</text>
+<polyline points="1565,1002 1787,1002" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="1024.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">Toa</text>
+<polyline points="1565,1033 1787,1033" fill="none" stroke="#D9D9D9" stroke-width="1.25"/>
+<text x="1602" y="1055.32" font-size="23" font-family="Arial" font-weight="400" text-anchor="start" fill="#071E38">LoaiPhong</text>
+<ellipse cx="353" cy="195.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="343" cy="195.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="278,71.5 266,71.5" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="278,71.5 266,71.5" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="269,71.5 269,76.5" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="278" cy="71.5" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="280" cy="71.5" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="220" cy="281" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="220" cy="271" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="442,225 442,213" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="442,225 442,213" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="442,216 447,216" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="442" cy="225" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="442" cy="227" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="133" cy="547" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="133" cy="557" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="133,655 133,667" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="133,655 133,667" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="133,664 128,664" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="133" cy="655" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="133" cy="653" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="353" cy="370.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="343" cy="370.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="278,339.5 266,339.5" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="278,339.5 266,339.5" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="269,339.5 269,344.5" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="278" cy="339.5" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="280" cy="339.5" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="532" cy="578" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="532" cy="588" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="532,678 532,690" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="532,678 532,690" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="532,687 527,687" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="532" cy="678" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="532" cy="676" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="353" cy="930.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="343" cy="930.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="345,125 357,125" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="345,125 357,125" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="354,125 354,120" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="345" cy="125" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="343" cy="125" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="807" cy="380.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="797" cy="380.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="727,71.5 715,71.5" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="727,71.5 715,71.5" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="718,71.5 718,76.5" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="727" cy="71.5" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="729" cy="71.5" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="807" cy="634.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="797" cy="634.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="727,133 715,133" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="727,133 715,133" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="718,133 718,138" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="727" cy="133" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="729" cy="133" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="719" cy="463.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="729" cy="463.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="799,179 811,179" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="799,179 811,179" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="808,179 808,174" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="799" cy="179" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="797" cy="179" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="870" cy="1014" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="870" cy="1024" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="140,875 140,863" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="140,875 140,863" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="140,866 145,866" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="140" cy="875" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="140" cy="877" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="807" cy="961.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="797" cy="961.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="727,744.5 715,744.5" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="727,744.5 715,744.5" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="718,744.5 718,749.5" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="727" cy="744.5" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="729" cy="744.5" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="1192" cy="985.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="1182" cy="985.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="1116,510.5 1104,510.5" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="1116,510.5 1104,510.5" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="1107,510.5 1107,515.5" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="1116" cy="510.5" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="1118" cy="510.5" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="1192" cy="954.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="1182" cy="954.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="1116,919 1104,919" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="1116,919 1104,919" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="1107,919 1107,924" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="1116" cy="919" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="1118" cy="919" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="1192" cy="630.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="1182" cy="630.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="1116,837.5 1104,837.5" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="1116,837.5 1104,837.5" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="1107,837.5 1107,842.5" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="1116" cy="837.5" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="1118" cy="837.5" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<rect x="1179" y="247.5" width="14" height="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1186" y="264.3" font-size="20" font-family="Arial" font-weight="700" text-anchor="middle" fill="#11273C">1</text>
+<polyline points="1116,101.5 1104,101.5" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="1116,101.5 1104,101.5" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="1107,101.5 1107,106.5" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="1116" cy="101.5" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="1118" cy="101.5" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="1192" cy="599.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="1182" cy="599.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="1116,186 1104,186" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="1116,186 1104,186" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="1107,186 1107,191" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="1116" cy="186" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="1118" cy="186" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="1192" cy="661.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="1182" cy="661.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="1358,287 1358,275" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="1358,287 1358,275" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="1358,278 1363,278" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="1358" cy="287" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="1358" cy="289" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="1503" cy="692.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="1513" cy="692.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="1511,71.5 1499,71.5" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="1511,71.5 1499,71.5" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="1502,71.5 1502,76.5" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="1511" cy="71.5" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="1513" cy="71.5" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="1554" cy="648.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="1544" cy="648.5" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="1511,444.5 1499,444.5" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="1511,444.5 1499,444.5" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="1502,444.5 1502,449.5" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="1511" cy="444.5" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="1513" cy="444.5" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+<ellipse cx="1682" cy="794" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<ellipse cx="1682" cy="804" rx="5.2" ry="5.2" fill="#FFFFFF" stroke="#101010" stroke-width="1.8"/>
+<polyline points="1682,858 1682,870" fill="none" stroke="#101010" stroke-width="6"/>
+<polyline points="1682,858 1682,870" fill="none" stroke="#FFDD00" stroke-width="3.5"/>
+<polyline points="1682,867 1677,867" fill="none" stroke="#101010" stroke-width="2"/>
+<ellipse cx="1682" cy="858" rx="6.9" ry="6.9" fill="#FFDD00" stroke="#101010" stroke-width="1.7"/>
+<ellipse cx="1682" cy="856" rx="1.5" ry="1.5" fill="#FFFFFF" stroke="#101010" stroke-width="1"/>
+</svg>

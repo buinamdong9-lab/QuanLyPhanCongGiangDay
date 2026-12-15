@@ -337,33 +337,14 @@ public partial class UcPhieuPhanCong : UserControl
 
     private string? NhapNoiDung(string tieuDe, string nhan, string macDinh, bool batBuoc)
     {
-        using var dlg = new Form
-        {
-            Text = tieuDe,
-            ClientSize = new Size(460, 175),
-            FormBorderStyle = FormBorderStyle.FixedDialog,
-            MaximizeBox = false,
-            MinimizeBox = false,
-            StartPosition = FormStartPosition.CenterParent,
-            Font = new Font("Segoe UI", 9.5F)
-        };
-        var txt = new TextBox { Left = 16, Top = 42, Width = 428, Height = 64, Multiline = true, MaxLength = 300, Text = macDinh };
-        var btnOk = new Button { Left = 270, Top = 122, Width = 85, Height = 32, Text = "Xác nhận", DialogResult = DialogResult.OK };
-        var btnHuy = new Button { Left = 364, Top = 122, Width = 80, Height = 32, Text = "Hủy", DialogResult = DialogResult.Cancel };
-        MilitaryTheme.GanTrangThaiNut(btnOk, MilitaryTheme.Primary, Color.White);
-        MilitaryTheme.GanTrangThaiNut(btnHuy, Color.White, MilitaryTheme.Primary);
-        dlg.BackColor = MilitaryTheme.Nen;
-        dlg.Controls.AddRange([new Label { Left = 16, Top = 14, Width = 428, Text = nhan, ForeColor = MilitaryTheme.Primary }, txt, btnOk, btnHuy]);
-        dlg.AcceptButton = btnOk;
-        dlg.CancelButton = btnHuy;
-        AntdMilitaryDesignSystem.NangCapManHinh(dlg);
+        using var dlg = new FrmNhapNoiDung(tieuDe, nhan, macDinh);
         if (dlg.ShowDialog(this) != DialogResult.OK) return null;
-        if (batBuoc && string.IsNullOrWhiteSpace(txt.Text))
+        if (batBuoc && string.IsNullOrWhiteSpace(dlg.NoiDung))
         {
             Bao("Vui lòng nhập đầy đủ lý do.", MilitaryTheme.Danger);
             return null;
         }
-        return txt.Text.Trim();
+        return dlg.NoiDung;
     }
 
     private void FormatPhieu(object? sender, DataGridViewCellFormattingEventArgs e)

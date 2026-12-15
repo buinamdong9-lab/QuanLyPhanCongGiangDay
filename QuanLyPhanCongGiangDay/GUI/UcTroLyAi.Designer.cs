@@ -86,14 +86,55 @@ partial class UcTroLyAi
         // cboPhamVi
         cboPhamVi.DropDownStyle = ComboBoxStyle.DropDownList;
         cboPhamVi.Font = new Font("Segoe UI", 9.5F);
-        cboPhamVi.Items.AddRange(["Tuần này", "Tuần tới", "Cả học kỳ"]);
+        cboPhamVi.Items.AddRange(new object[] { "Tuần này", "Tuần tới", "Cả học kỳ" });
         cboPhamVi.Margin = new Padding(0, 3, 10, 2);
         cboPhamVi.Name = "cboPhamVi";
         cboPhamVi.Width = 122;
 
-        CauHinhNutGoiY(btnGoiY1, "btnGoiY1", "Lịch giảng dạy của tôi");
-        CauHinhNutGoiY(btnGoiY2, "btnGoiY2", "Khối lượng & định mức giờ giảng");
-        CauHinhNutGoiY(btnGoiY3, "btnGoiY3", "Phòng trống & gợi ý dạy bù");
+        // btnGoiY1
+        btnGoiY1.AutoSize = true;
+        btnGoiY1.BackColor = Color.FromArgb(248, 250, 245);
+        btnGoiY1.FlatAppearance.BorderColor = Color.FromArgb(205, 213, 199);
+        btnGoiY1.FlatAppearance.BorderSize = 1;
+        btnGoiY1.FlatStyle = FlatStyle.Flat;
+        btnGoiY1.Font = new Font("Segoe UI", 9F);
+        btnGoiY1.ForeColor = Color.FromArgb(35, 61, 36);
+        btnGoiY1.Height = 32;
+        btnGoiY1.Margin = new Padding(0, 2, 8, 2);
+        btnGoiY1.Name = "btnGoiY1";
+        btnGoiY1.Padding = new Padding(10, 0, 10, 0);
+        btnGoiY1.Text = "Lịch giảng dạy của tôi";
+        btnGoiY1.UseVisualStyleBackColor = false;
+
+        // btnGoiY2
+        btnGoiY2.AutoSize = true;
+        btnGoiY2.BackColor = Color.FromArgb(248, 250, 245);
+        btnGoiY2.FlatAppearance.BorderColor = Color.FromArgb(205, 213, 199);
+        btnGoiY2.FlatAppearance.BorderSize = 1;
+        btnGoiY2.FlatStyle = FlatStyle.Flat;
+        btnGoiY2.Font = new Font("Segoe UI", 9F);
+        btnGoiY2.ForeColor = Color.FromArgb(35, 61, 36);
+        btnGoiY2.Height = 32;
+        btnGoiY2.Margin = new Padding(0, 2, 8, 2);
+        btnGoiY2.Name = "btnGoiY2";
+        btnGoiY2.Padding = new Padding(10, 0, 10, 0);
+        btnGoiY2.Text = "Khối lượng & định mức giờ giảng";
+        btnGoiY2.UseVisualStyleBackColor = false;
+
+        // btnGoiY3
+        btnGoiY3.AutoSize = true;
+        btnGoiY3.BackColor = Color.FromArgb(248, 250, 245);
+        btnGoiY3.FlatAppearance.BorderColor = Color.FromArgb(205, 213, 199);
+        btnGoiY3.FlatAppearance.BorderSize = 1;
+        btnGoiY3.FlatStyle = FlatStyle.Flat;
+        btnGoiY3.Font = new Font("Segoe UI", 9F);
+        btnGoiY3.ForeColor = Color.FromArgb(35, 61, 36);
+        btnGoiY3.Height = 32;
+        btnGoiY3.Margin = new Padding(0, 2, 8, 2);
+        btnGoiY3.Name = "btnGoiY3";
+        btnGoiY3.Padding = new Padding(10, 0, 10, 0);
+        btnGoiY3.Text = "Phòng trống & gợi ý dạy bù";
+        btnGoiY3.UseVisualStyleBackColor = false;
 
         // btnLamMoi
         btnLamMoi.AutoSize = true;
@@ -216,22 +257,5 @@ partial class UcTroLyAi
         pnlNhap.ResumeLayout(false);
         pnlNhap.PerformLayout();
         ResumeLayout(false);
-    }
-
-    private static void CauHinhNutGoiY(Button btn, string name, string text)
-    {
-        btn.AutoSize = true;
-        btn.BackColor = Color.FromArgb(248, 250, 245);
-        btn.FlatAppearance.BorderColor = Color.FromArgb(205, 213, 199);
-        btn.FlatAppearance.BorderSize = 1;
-        btn.FlatStyle = FlatStyle.Flat;
-        btn.Font = new Font("Segoe UI", 9F);
-        btn.ForeColor = Color.FromArgb(35, 61, 36);
-        btn.Height = 32;
-        btn.Margin = new Padding(0, 2, 8, 2);
-        btn.Name = name;
-        btn.Padding = new Padding(10, 0, 10, 0);
-        btn.Text = text;
-        btn.UseVisualStyleBackColor = false;
     }
 }

@@ -449,4 +449,254 @@ public partial class UcPhanCongGiangDay : UserControl
     private async void CoTrangLop_Changed(object? sender, EventArgs e) => await ThucHien(() => TaiLop(1, _maLhpDangHien));
     private async void TrangLop_Click(object? sender, EventArgs e) =>
         await ThucHien(() => TaiLop(sender == btnDauLop ? 1 : sender == btnCuoiLop ? _cuoiLop : sender == btnSauLop ? _trangLop + 1 : _trangLop - 1));
+
+    #region Chế độ Phiếu Bộ môn
+
+    private DuLieuPhieuPhanCong? _bmDuLieu;
+    private List<PhieuPhanCong> _bmDsPhieu = [];
+    private List<ChiTietPhieuPc> _bmChiTiet = [];
+    private bool _bmBan, _bmDangNapLoc;
+    private string? _bmLocHk, _bmLocTrangThai;
+
+    private PhieuPhanCong? BmPhieuChon => dgvPhieuBm.CurrentRow?.DataBoundItem as PhieuPhanCong;
+    private ChiTietPhieuPc? BmDongChon => dgvChiTietPhieuBm.CurrentRow?.DataBoundItem as ChiTietPhieuPc;
+
+    private void ApDungGiaoDienBoMon()
+    {
+        MilitaryTheme.GanTrangThaiNut(btnTaiLaiBm, Color.White, MilitaryTheme.Primary);
+        MilitaryTheme.GanTrangThaiNut(btnBmPhanCongGv, MilitaryTheme.Primary, Color.White);
+        MilitaryTheme.GanTrangThaiNut(btnBmBoGv, Color.White, MilitaryTheme.Danger);
+        MilitaryTheme.GanTrangThaiNut(btnBmNopKhoa, MilitaryTheme.Olive, Color.White);
+        MilitaryTheme.GanTrangThaiNut(btnBmXuatExcel, Color.White, MilitaryTheme.Primary);
+        MilitaryTheme.GanTrangThaiNut(btnBmInPhieu, Color.White, MilitaryTheme.Primary);
+        MilitaryTheme.ChuanHoaBang(dgvPhieuBm);
+        MilitaryTheme.ChuanHoaBang(dgvChiTietPhieuBm);
+    }
+
+    private async Task MoCheDoBoMonAsync(Phien phien)
+    {
+        _phien = phien;
+        BmCapNhatNut();
+        await BmThucHienAsync(BmTaiLaiAsync);
+    }
+
+    private async Task BmTaiLaiAsync()
+    {
+        _bmDuLieu = await PhieuPhanCongBLL.ChonDuLieuAsync(_phien!);
+        if (IsDisposed) return;
+
+        _bmDangNapLoc = true;
+        try
+        {
+            var dsHk = new List<LuaChonHocKy>(_bmDuLieu.HocKy.Count + 1) { new("", "Tất cả học kỳ") };
+            dsHk.AddRange(_bmDuLieu.HocKy);
+            GanLoc(cboLocHkBm, dsHk, ref _bmLocHk);
+        }
+        finally { _bmDangNapLoc = false; }
+
+        await BmTaiDanhSachPhieuAsync(BmPhieuChon?.MaPhieu);
+    }
+
+    private async Task BmTaiDanhSachPhieuAsync(int? chonMaPhieu = null)
+    {
+        _bmDsPhieu = await PhieuPhanCongBLL.LayDanhSachAsync(_phien!, _bmLocHk, null, null, _bmLocTrangThai);
+        if (IsDisposed) return;
+
+        dgvPhieuBm.DataSource = _bmDsPhieu;
+        if (chonMaPhieu.HasValue)
+        {
+            for (int i = 0; i < dgvPhieuBm.Rows.Count; i++)
+                if (dgvPhieuBm.Rows[i].DataBoundItem is PhieuPhanCong p && p.MaPhieu == chonMaPhieu.Value)
+                { dgvPhieuBm.CurrentCell = dgvPhieuBm.Rows[i].Cells[0]; break; }
+        }
+        lblDanhSachPhieuBm.Text = _bmDsPhieu.Count == 0
+            ? "Danh sách Phiếu phân công (0 phiếu)"
+            : $"Danh sách Phiếu phân công ({_bmDsPhieu.Count} phiếu)";
+        await BmTaiChiTietAsync();
+    }
+
+    private async Task BmTaiChiTietAsync()
+    {
+        var p = BmPhieuChon;
+        if (p == null)
+        {
+            _bmChiTiet = [];
+            dgvChiTietPhieuBm.DataSource = _bmChiTiet;
+            lblChiTietPhieuBm.Text = "Chi tiết phân công";
+            BmCapNhatNut();
+            return;
+        }
+        _bmChiTiet = await PhieuPhanCongBLL.LayChiTietAsync(_phien!, p.MaPhieu);
+        if (IsDisposed) return;
+        dgvChiTietPhieuBm.DataSource = _bmChiTiet;
+        string ghiChu = string.IsNullOrEmpty(p.GhiChu) ? "" : $" · Ghi chú: {p.GhiChu}";
+        lblChiTietPhieuBm.Text = $"Phiếu #{p.MaPhieu} ({p.TenHK}) · [{p.TrangThai}]{ghiChu}";
+        BmCapNhatNut();
+    }
+
+    private void BmCapNhatNut()
+    {
+        var p = BmPhieuChon;
+        var ct = BmDongChon;
+        bool ranh = !_bmBan && _phien != null;
+        string tt = p?.TrangThai ?? "";
+        bool choSua = p != null && tt is "Chờ duyệt" or "Cần chỉnh sửa";
+
+        btnBmPhanCongGv.Enabled = ranh && choSua && ct != null;
+        btnBmBoGv.Enabled = ranh && choSua && ct != null && !string.IsNullOrEmpty(ct.MaGV);
+        btnBmNopKhoa.Enabled = ranh && choSua;
+        btnBmXuatExcel.Enabled = btnBmInPhieu.Enabled = ranh && p != null;
+    }
+
+    private void BmBao(string noiDung, Color mau)
+    {
+        lblBaoBm.ForeColor = mau;
+        lblBaoBm.Text = noiDung;
+        AntdMilitaryDesignSystem.HienToastNeuHopLe(this, noiDung, mau == MilitaryTheme.Danger);
+    }
+
+    private async Task BmThucHienAsync(Func<Task> tacVu)
+    {
+        if (_bmBan || _phien == null) return;
+        _bmBan = true;
+        Cursor = Cursors.WaitCursor;
+        BmCapNhatNut();
+        try { await tacVu(); }
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
+        {
+            if (!IsDisposed) BmBao(ex.Message, MilitaryTheme.Danger);
+        }
+        finally
+        {
+            if (!IsDisposed)
+            {
+                _bmBan = false;
+                Cursor = Cursors.Default;
+                BmCapNhatNut();
+            }
+        }
+    }
+
+    private async void BmLoc_SelectedIndexChanged(object? sender, EventArgs e)
+    {
+        if (_bmDangNapLoc) return;
+        _bmLocHk = string.IsNullOrEmpty(cboLocHkBm.SelectedValue as string) ? null : cboLocHkBm.SelectedValue as string;
+        _bmLocTrangThai = cboLocTrangThaiBm.SelectedIndex <= 0 ? null : cboLocTrangThaiBm.Text;
+        await BmThucHienAsync(() => BmTaiDanhSachPhieuAsync());
+    }
+
+    private async void BmTaiLai_Click(object? sender, EventArgs e) => await BmThucHienAsync(BmTaiLaiAsync);
+
+    private async void BmPhieu_SelectionChanged(object? sender, EventArgs e)
+    {
+        if (_bmBan) return;
+        await BmThucHienAsync(BmTaiChiTietAsync);
+    }
+
+    private void BmChiTiet_SelectionChanged(object? sender, EventArgs e) => BmCapNhatNut();
+
+    private void BmChiTiet_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
+    {
+        if (e.RowIndex >= 0 && btnBmPhanCongGv.Enabled)
+            BmPhanCongGv_Click(sender, EventArgs.Empty);
+    }
+
+    private async void BmPhanCongGv_Click(object? sender, EventArgs e)
+    {
+        var p = BmPhieuChon;
+        var ct = BmDongChon;
+        if (p == null || ct == null || _bmDuLieu == null || _phien == null) return;
+
+        var dsGv = _bmDuLieu.GiaoVien.Where(g => g.MaBM == p.MaBM).ToList();
+        if (dsGv.Count == 0)
+        {
+            BmBao("Bộ môn chưa có giảng viên nào đang giảng dạy.", MilitaryTheme.Danger);
+            return;
+        }
+
+        using var dlg = new FrmBoMonPhanCongPhieu(ct, dsGv);
+        if (dlg.ShowDialog(this) != DialogResult.OK) return;
+
+        string maGv = dlg.MaGv;
+        string vaiTro = dlg.VaiTro;
+        int soTiet = dlg.SoTiet;
+        string ghiChu = dlg.GhiChu;
+        string hanhDong = dlg.ThemDongMoi ? "ThemDong" : "CapNhat";
+
+        await BmThucHienAsync(async () =>
+        {
+            var kq = await PhieuPhanCongBLL.BoMonPhanCongAsync(_phien, p.MaPhieu, ct.MaCT, ct.MaMH, ct.SoTietMon, maGv, vaiTro, soTiet, ghiChu, hanhDong);
+            await BmTaiDanhSachPhieuAsync(p.MaPhieu);
+            if (!string.IsNullOrEmpty(kq.CanhBaoDinhMuc))
+                BmBao($"Đã lưu phân công. {kq.CanhBaoDinhMuc}", Color.FromArgb(180, 92, 0));
+            else
+                BmBao("Đã lưu phân công.", MilitaryTheme.Primary);
+        });
+    }
+
+    private async void BmBoGv_Click(object? sender, EventArgs e)
+    {
+        var p = BmPhieuChon;
+        var ct = BmDongChon;
+        if (p == null || ct == null || _phien == null) return;
+        await BmThucHienAsync(async () =>
+        {
+            await PhieuPhanCongBLL.BoMonPhanCongAsync(_phien, p.MaPhieu, ct.MaCT, ct.MaMH, ct.SoTietMon, null, null, null, null, "XoaDong");
+            await BmTaiDanhSachPhieuAsync(p.MaPhieu);
+            BmBao("Đã bỏ phân công.", MilitaryTheme.Primary);
+        });
+    }
+
+    private async void BmNopKhoa_Click(object? sender, EventArgs e)
+    {
+        var p = BmPhieuChon;
+        if (p == null || _phien == null) return;
+
+        using var dlg = new FrmNhapNoiDung("Nộp phiếu lên Khoa", "Ghi chú gửi Khoa (không bắt buộc):", p.GhiChu, "Nộp Khoa");
+        if (dlg.ShowDialog(this) != DialogResult.OK) return;
+
+        await BmThucHienAsync(async () =>
+        {
+            await PhieuPhanCongBLL.BoMonNopKhoaAsync(_phien, p.MaPhieu, dlg.NoiDung);
+            await BmTaiDanhSachPhieuAsync(p.MaPhieu);
+            BmBao("Đã nộp phiếu lên Khoa.", MilitaryTheme.Primary);
+        });
+    }
+
+    private async void BmXuatExcel_Click(object? sender, EventArgs e) => await BmXuatHoacInAsync(true);
+    private async void BmInPhieu_Click(object? sender, EventArgs e) => await BmXuatHoacInAsync(false);
+
+    private async Task BmXuatHoacInAsync(bool xuatExcel)
+    {
+        var p = BmPhieuChon;
+        if (p == null || _phien == null) return;
+        await BmThucHienAsync(() =>
+        {
+            bool laPhieuKhoaGuiBm = p.TrangThai == "Chờ duyệt" && p.SoDongDaGanGV == 0;
+            string? file = BaoCaoXuatInHelper.XuatHoacInPhieuPhanCong(this, _bmChiTiet, p.TenHK, p.TenKhoa, p.TenBM, p.MaHK, p.MaKhoa, laPhieuKhoaGuiBm, xuatExcel);
+            if (!string.IsNullOrEmpty(file))
+                BmBao("Đã xuất phiếu.", MilitaryTheme.Primary);
+            return Task.CompletedTask;
+        });
+    }
+
+    private void BmFormatPhieu(object? sender, DataGridViewCellFormattingEventArgs e)
+    {
+        if (e.RowIndex < 0 || e.ColumnIndex != colBmTrangThai.Index || e.Value is not string tt) return;
+        e.CellStyle!.ForeColor = tt switch
+        {
+            "Đã duyệt" => Color.FromArgb(30, 110, 56),
+            "Cần chỉnh sửa" => MilitaryTheme.Danger,
+            _ => Color.FromArgb(156, 92, 0)
+        };
+    }
+
+    private void BmFormatChiTiet(object? sender, DataGridViewCellFormattingEventArgs e)
+    {
+        if (e.RowIndex < 0 || e.Value is not string s) return;
+        if (e.ColumnIndex == colBmCtGiaoVien.Index && s == "Chưa phân công")
+            e.CellStyle!.ForeColor = Color.FromArgb(156, 92, 0);
+    }
+
+    #endregion
 }

@@ -1,0 +1,1025 @@
+{
+  "bll_to_dal": {
+    "BoMonBLL.LayTrang": [
+      "BoMonDAL.LayTrang"
+    ],
+    "BoMonBLL.ChonKhoa": [
+      "BoMonDAL.ChonKhoa"
+    ],
+    "BoMonBLL.Luu": [
+      "BoMonDAL.Ghi"
+    ],
+    "BoMonBLL.Xoa": [
+      "BoMonDAL.Ghi"
+    ],
+    "GiaoVienBLL.LayTrang": [
+      "GiaoVienDAL.LayTrang"
+    ],
+    "GiaoVienBLL.ChonBoMon": [
+      "MonHocDAL.ChonBoMon"
+    ],
+    "GiaoVienBLL.Luu": [
+      "GiaoVienDAL.Ghi"
+    ],
+    "GiaoVienBLL.Xoa": [
+      "GiaoVienDAL.Ghi"
+    ],
+    "GoiYDaoTaoBLL.LayGoiYGiaoVien": [
+      "GoiYDAL.LayGoiYGiaoVienAsync"
+    ],
+    "GoiYDaoTaoBLL.LayGoiYKhungLich": [
+      "GoiYDAL.LayGoiYKhungLichAsync"
+    ],
+    "HocKyBLL.LayTrang": [
+      "HocKyDAL.LayTrang"
+    ],
+    "HocKyBLL.Luu": [
+      "HocKyDAL.Ghi"
+    ],
+    "HocKyBLL.Xoa": [
+      "HocKyDAL.Ghi"
+    ],
+    "KhoaBLL.LayTrang": [
+      "KhoaDAL.LayTrang"
+    ],
+    "KhoaBLL.Luu": [
+      "KhoaDAL.Ghi"
+    ],
+    "KhoaBLL.Xoa": [
+      "KhoaDAL.Ghi"
+    ],
+    "LichBLL.ChonDuLieu": [
+      "LichDAL.ChonDuLieu"
+    ],
+    "LichBLL.LayTrang": [
+      "LichDAL.LayTrang"
+    ],
+    "LichBLL.LayTheoMa": [
+      "LichDAL.LayTheoMa"
+    ],
+    "LichBLL.Them": [
+      "LichDAL.Them"
+    ],
+    "LichBLL.Sua": [
+      "LichDAL.Sua"
+    ],
+    "LichBLL.Huy": [
+      "LichDAL.Huy"
+    ],
+    "LichBLL.ChonDuLieuThoiKhoaBieu": [
+      "LichDAL.ChonDuLieuThoiKhoaBieu"
+    ],
+    "LichBLL.LayThoiKhoaBieuTuan": [
+      "LichDAL.LayThoiKhoaBieuTuan"
+    ],
+    "LopChuyenNganhBLL.LayTrang": [
+      "LopChuyenNganhDAL.LayTrang"
+    ],
+    "LopChuyenNganhBLL.ChonBoMon": [
+      "MonHocDAL.ChonBoMon"
+    ],
+    "LopChuyenNganhBLL.Luu": [
+      "LopChuyenNganhDAL.Ghi"
+    ],
+    "LopChuyenNganhBLL.Xoa": [
+      "LopChuyenNganhDAL.Ghi"
+    ],
+    "LopHocPhanBLL.LayTrang": [
+      "LopHocPhanDAL.LayTrang"
+    ],
+    "LopHocPhanBLL.LayTheoMa": [
+      "LopHocPhanDAL.LayTheoMa"
+    ],
+    "LopHocPhanBLL.ChonDuLieu": [
+      "LopHocPhanDAL.ChonDuLieu"
+    ],
+    "LopHocPhanBLL.Luu": [
+      "LopHocPhanDAL.Ghi"
+    ],
+    "LopHocPhanBLL.Xoa": [
+      "LopHocPhanDAL.Ghi"
+    ],
+    "MauTkbBLL.LayDuLieuAsync": [
+      "MauTkbDAL.LayDuLieuAsync"
+    ],
+    "MonHocBLL.LayTrang": [
+      "MonHocDAL.LayTrang"
+    ],
+    "MonHocBLL.ChonBoMon": [
+      "MonHocDAL.ChonBoMon"
+    ],
+    "MonHocBLL.Luu": [
+      "MonHocDAL.Ghi"
+    ],
+    "MonHocBLL.Xoa": [
+      "MonHocDAL.Ghi"
+    ],
+    "NguoiDungBLL.DangNhapAsync": [
+      "NguoiDungDAL.TimDangNhapAsync"
+    ],
+    "NguoiDungBLL.ChonGiaoVienAsync": [
+      "NguoiDungDAL.ChonGiaoVienAsync"
+    ],
+    "NguoiDungBLL.LayTrangAsync": [
+      "NguoiDungDAL.LayTrangAsync"
+    ],
+    "NguoiDungBLL.LayTheoMaAsync": [
+      "NguoiDungDAL.LayTheoMaAsync"
+    ],
+    "NguoiDungBLL.ThemAsync": [
+      "NguoiDungDAL.ThemAsync"
+    ],
+    "NguoiDungBLL.SuaAsync": [
+      "NguoiDungDAL.SuaAsync"
+    ],
+    "NguoiDungBLL.DoiTrangThaiAsync": [
+      "NguoiDungDAL.DoiTrangThaiAsync"
+    ],
+    "NguoiDungBLL.DatLaiMatKhauAsync": [
+      "NguoiDungDAL.DatLaiMatKhauAsync"
+    ],
+    "NguoiDungBLL.DoiMatKhauAsync": [
+      "NguoiDungDAL.DoiMatKhauAsync",
+      "NguoiDungDAL.LayHashCaNhanAsync"
+    ],
+    "NhatKyBLL.LayTrangAsync": [
+      "NhatKyDAL.LayTrangAsync"
+    ],
+    "NhatKyBLL.GhiAnToanAsync": [
+      "NhatKyDAL.GhiAsync"
+    ],
+    "PhanCongBLL.ChonDuLieu": [
+      "PhanCongDAL.ChonDuLieu"
+    ],
+    "PhanCongBLL.LayTrang": [
+      "PhanCongDAL.LayTrang"
+    ],
+    "PhanCongBLL.LayGiaoVien": [
+      "PhanCongDAL.LayGiaoVien"
+    ],
+    "PhanCongBLL.LayTheoLop": [
+      "PhanCongDAL.LayTheoLop"
+    ],
+    "PhanCongBLL.Giao": [
+      "PhanCongDAL.Them"
+    ],
+    "PhanCongBLL.CapNhat": [
+      "PhanCongDAL.CapNhat"
+    ],
+    "PhanCongBLL.Huy": [
+      "PhanCongDAL.Huy"
+    ],
+    "PhanCongBLL.Duyet": [
+      "PhanCongDAL.Duyet"
+    ],
+    "PhanCongBLL.TuChoi": [
+      "PhanCongDAL.TuChoi"
+    ],
+    "PhieuPhanCongBLL.ChonDuLieuAsync": [
+      "PhieuPhanCongDAL.ChonDuLieuAsync"
+    ],
+    "PhieuPhanCongBLL.LayDanhSachAsync": [
+      "PhieuPhanCongDAL.LayDanhSachAsync"
+    ],
+    "PhieuPhanCongBLL.LayChiTietAsync": [
+      "PhieuPhanCongDAL.LayChiTietAsync"
+    ],
+    "PhieuPhanCongBLL.TaoVaGuiBoMonAsync": [
+      "PhieuPhanCongDAL.TaoVaGuiBoMonAsync"
+    ],
+    "PhieuPhanCongBLL.BoMonPhanCongAsync": [
+      "PhieuPhanCongDAL.BoMonPhanCongAsync"
+    ],
+    "PhieuPhanCongBLL.BoMonNopKhoaAsync": [
+      "PhieuPhanCongDAL.BoMonNopKhoaAsync"
+    ],
+    "PhieuPhanCongBLL.KhoaDuyetAsync": [
+      "PhieuPhanCongDAL.KhoaXuLyAsync"
+    ],
+    "PhieuPhanCongBLL.KhoaTraLaiBoMonAsync": [
+      "PhieuPhanCongDAL.KhoaXuLyAsync"
+    ],
+    "PhieuPhanCongBLL.TaoPhieuHangLoatChoKhoaAsync": [
+      "PhieuPhanCongDAL.TaoVaGuiBoMonAsync"
+    ],
+    "PhieuPhanCongBLL.SuaPhieuKhoaAsync": [
+      "PhieuPhanCongDAL.SuaNoiDungKhoaAsync"
+    ],
+    "PhieuPhanCongBLL.XoaPhieuKhoaAsync": [
+      "PhieuPhanCongDAL.SuaNoiDungKhoaAsync"
+    ],
+    "PhongHocBLL.LayTrang": [
+      "PhongHocDAL.LayTrang"
+    ],
+    "PhongHocBLL.ChonLoai": [
+      "PhongHocDAL.ChonLoai"
+    ],
+    "PhongHocBLL.Luu": [
+      "PhongHocDAL.Ghi"
+    ],
+    "PhongHocBLL.Xoa": [
+      "PhongHocDAL.Ghi"
+    ],
+    "ThongKeBLL.LayDoiChieuDinhMuc": [
+      "ThongKeDAL.LayDoiChieuDinhMuc"
+    ],
+    "ThongKeBLL.LayTongHopHocKy": [
+      "ThongKeDAL.LayTongHopHocKy"
+    ],
+    "ThongKeBLL.LayDashboard": [
+      "ThongKeDAL.LayDashboard"
+    ],
+    "ThongKeBLL.LayThongKeGioDay": [
+      "ThongKeDAL.LayThongKeGioDay"
+    ],
+    "ThongKeBLL.ChonDuLieu": [
+      "ThongKeDAL.ChonDuLieu"
+    ],
+    "ThongKeBLL.LayBaoCaoKhoiLuongGv": [
+      "ThongKeDAL.LayBaoCaoKhoiLuongGv"
+    ],
+    "ThongKeBLL.LayBaoCaoLopThieuTiet": [
+      "ThongKeDAL.LayBaoCaoLopThieuTiet"
+    ],
+    "ThongKeBLL.LayBaoCaoSuDungPhong": [
+      "ThongKeDAL.LayBaoCaoSuDungPhong"
+    ],
+    "ThongKeBLL.LayBaoCaoGvTheoMon": [
+      "ThongKeDAL.LayBaoCaoGvTheoMon"
+    ]
+  },
+  "dal_to_sp": {
+    "BoMonDAL.Lenh": [
+      "sp_BoMon_dbo.sp_BoMon_"
+    ],
+    "BoMonDAL.LayTrang": [
+      "sp_BoMon_LayTrang"
+    ],
+    "BoMonDAL.ChonKhoa": [
+      "sp_BoMon_ChonKhoa"
+    ],
+    "BoMonDAL.Ghi": [
+      "sp_BoMon_Sua",
+      "sp_BoMon_Them",
+      "sp_BoMon_Xoa"
+    ],
+    "GiaoVienDAL.Lenh": [
+      "sp_GiaoVien_dbo.sp_GiaoVien_"
+    ],
+    "GiaoVienDAL.LayTrang": [
+      "sp_GiaoVien_LayTrang"
+    ],
+    "GiaoVienDAL.Ghi": [
+      "sp_GiaoVien_Sua",
+      "sp_GiaoVien_Them",
+      "sp_GiaoVien_Xoa"
+    ],
+    "GoiYDAL.LayGoiYGiaoVienAsync": [
+      "sp_GoiY_PhanCong"
+    ],
+    "GoiYDAL.LayGoiYKhungLichAsync": [
+      "sp_GoiY_LichGiangDay"
+    ],
+    "HocKyDAL.Lenh": [
+      "sp_HocKy_dbo.sp_HocKy_"
+    ],
+    "HocKyDAL.LayTrang": [
+      "sp_HocKy_LayTrang"
+    ],
+    "HocKyDAL.Ghi": [
+      "sp_HocKy_Sua",
+      "sp_HocKy_Them",
+      "sp_HocKy_Xoa"
+    ],
+    "KhoaDAL.Lenh": [
+      "sp_Khoa_dbo.sp_Khoa_"
+    ],
+    "KhoaDAL.LayTrang": [
+      "sp_Khoa_LayTrang"
+    ],
+    "KhoaDAL.Ghi": [
+      "sp_Khoa_Sua",
+      "sp_Khoa_Them",
+      "sp_Khoa_Xoa"
+    ],
+    "LichDAL.ChonDuLieu": [
+      "dbo.sp_Lich_ChonDuLieu",
+      "sp_Lich_ChonDuLieu"
+    ],
+    "LichDAL.LayTrang": [
+      "dbo.sp_Lich_LayTrang",
+      "sp_Lich_LayTrang"
+    ],
+    "LichDAL.LayTheoMa": [
+      "dbo.sp_Lich_LayTheoMa",
+      "sp_Lich_LayTheoMa"
+    ],
+    "LichDAL.Them": [
+      "dbo.sp_ThemLichGiangDay",
+      "sp_ThemLichGiangDay"
+    ],
+    "LichDAL.Sua": [
+      "dbo.sp_Lich_Sua",
+      "sp_Lich_Sua"
+    ],
+    "LichDAL.Huy": [
+      "dbo.sp_Lich_Huy",
+      "sp_Lich_Huy"
+    ],
+    "LichDAL.ChonDuLieuThoiKhoaBieu": [
+      "dbo.sp_ThoiKhoaBieu_ChonDuLieu",
+      "sp_ThoiKhoaBieu_ChonDuLieu"
+    ],
+    "LichDAL.LayThoiKhoaBieuTuan": [
+      "dbo.sp_ThoiKhoaBieu_LayTuan",
+      "sp_ThoiKhoaBieu_LayTuan"
+    ],
+    "LopChuyenNganhDAL.Lenh": [
+      "sp_LopChuyenNganh_dbo.sp_LopChuyenNganh_"
+    ],
+    "LopChuyenNganhDAL.LayTrang": [
+      "sp_LopChuyenNganh_LayTrang"
+    ],
+    "LopChuyenNganhDAL.Ghi": [
+      "sp_LopChuyenNganh_Sua",
+      "sp_LopChuyenNganh_Them",
+      "sp_LopChuyenNganh_Xoa"
+    ],
+    "LopHocPhanDAL.Lenh": [
+      "sp_LopHocPhan_dbo.sp_LopHocPhan_"
+    ],
+    "LopHocPhanDAL.LayTrang": [
+      "sp_LopHocPhan_LayTrang"
+    ],
+    "LopHocPhanDAL.LayTheoMa": [
+      "sp_LopHocPhan_LayTheoMa"
+    ],
+    "LopHocPhanDAL.ChonDuLieu": [
+      "sp_LopHocPhan_ChonDuLieu"
+    ],
+    "LopHocPhanDAL.Ghi": [
+      "sp_LopHocPhan_Sua",
+      "sp_LopHocPhan_Them",
+      "sp_LopHocPhan_Xoa"
+    ],
+    "MauTkbDAL.LayDuLieuAsync": [
+      "sp_ThoiKhoaBieu_MauHocVien"
+    ],
+    "MonHocDAL.Lenh": [
+      "sp_MonHoc_dbo.sp_MonHoc_"
+    ],
+    "MonHocDAL.LayTrang": [
+      "sp_MonHoc_LayTrang"
+    ],
+    "MonHocDAL.ChonBoMon": [
+      "sp_MonHoc_ChonBoMon"
+    ],
+    "MonHocDAL.Ghi": [
+      "sp_MonHoc_Sua",
+      "sp_MonHoc_Them",
+      "sp_MonHoc_Xoa"
+    ],
+    "NguoiDungDAL.TimDangNhapAsync": [
+      "sp_DangNhap_LayTaiKhoan"
+    ],
+    "NguoiDungDAL.ChonGiaoVienAsync": [
+      "dbo.sp_NguoiDung_ChonGiaoVien",
+      "sp_NguoiDung_ChonGiaoVien"
+    ],
+    "NguoiDungDAL.LayTrangAsync": [
+      "dbo.sp_NguoiDung_LayTrang",
+      "sp_NguoiDung_LayTrang"
+    ],
+    "NguoiDungDAL.LayTheoMaAsync": [
+      "dbo.sp_NguoiDung_LayTheoMa",
+      "sp_NguoiDung_LayTheoMa"
+    ],
+    "NguoiDungDAL.ThemAsync": [
+      "dbo.sp_NguoiDung_Them",
+      "sp_NguoiDung_Them"
+    ],
+    "NguoiDungDAL.SuaAsync": [
+      "dbo.sp_NguoiDung_Sua",
+      "sp_NguoiDung_Sua"
+    ],
+    "NguoiDungDAL.DoiTrangThaiAsync": [
+      "dbo.sp_NguoiDung_DoiTrangThai",
+      "sp_NguoiDung_DoiTrangThai"
+    ],
+    "NguoiDungDAL.DatLaiMatKhauAsync": [
+      "dbo.sp_NguoiDung_DatLaiMatKhau",
+      "sp_NguoiDung_DatLaiMatKhau"
+    ],
+    "NguoiDungDAL.LayHashCaNhanAsync": [
+      "dbo.sp_NguoiDung_LayHashCaNhan",
+      "sp_NguoiDung_LayHashCaNhan"
+    ],
+    "NguoiDungDAL.DoiMatKhauAsync": [
+      "dbo.sp_NguoiDung_DoiMatKhau",
+      "sp_NguoiDung_DoiMatKhau"
+    ],
+    "NhatKyDAL.GhiAsync": [
+      "sp_NhatKy_Ghi"
+    ],
+    "NhatKyDAL.LayTrangAsync": [
+      "sp_NhatKy_LayTrang"
+    ],
+    "PhanCongDAL.ChonDuLieu": [
+      "dbo.sp_PhanCong_ChonDuLieu",
+      "sp_PhanCong_ChonDuLieu"
+    ],
+    "PhanCongDAL.LayTrang": [
+      "dbo.sp_PhanCong_LayTrang",
+      "sp_PhanCong_LayTrang"
+    ],
+    "PhanCongDAL.LayGiaoVien": [
+      "dbo.sp_PhanCong_LayGiaoVien",
+      "sp_PhanCong_LayGiaoVien"
+    ],
+    "PhanCongDAL.LayTheoLop": [
+      "dbo.sp_PhanCong_LayTheoLop",
+      "sp_PhanCong_LayTheoLop"
+    ],
+    "PhanCongDAL.Them": [
+      "dbo.sp_PhanCongGiangDay",
+      "sp_PhanCongGiangDay"
+    ],
+    "PhanCongDAL.CapNhat": [
+      "dbo.sp_CapNhatPhanCong",
+      "sp_CapNhatPhanCong"
+    ],
+    "PhanCongDAL.Huy": [
+      "dbo.sp_PhanCong_Huy",
+      "sp_PhanCong_Huy"
+    ],
+    "PhanCongDAL.Duyet": [
+      "dbo.sp_PhanCong_Duyet",
+      "sp_PhanCong_Duyet"
+    ],
+    "PhanCongDAL.TuChoi": [
+      "dbo.sp_PhanCong_TuChoi",
+      "sp_PhanCong_TuChoi"
+    ],
+    "PhieuPhanCongDAL.ChonDuLieuAsync": [
+      "dbo.sp_PhieuPhanCong_ChonDuLieu",
+      "sp_PhieuPhanCong_ChonDuLieu"
+    ],
+    "PhieuPhanCongDAL.LayDanhSachAsync": [
+      "dbo.sp_PhieuPhanCong_LayDanhSach",
+      "sp_PhieuPhanCong_LayDanhSach"
+    ],
+    "PhieuPhanCongDAL.LayChiTietAsync": [
+      "dbo.sp_PhieuPhanCong_LayChiTiet",
+      "sp_PhieuPhanCong_LayChiTiet"
+    ],
+    "PhieuPhanCongDAL.TaoVaGuiBoMonAsync": [
+      "dbo.sp_PhieuPhanCong_TaoVaGuiBoMon",
+      "sp_PhieuPhanCong_TaoVaGuiBoMon"
+    ],
+    "PhieuPhanCongDAL.BoMonPhanCongAsync": [
+      "dbo.sp_PhieuPhanCong_BoMonPhanCong",
+      "sp_PhieuPhanCong_BoMonPhanCong"
+    ],
+    "PhieuPhanCongDAL.BoMonNopKhoaAsync": [
+      "dbo.sp_PhieuPhanCong_BoMonNopKhoa",
+      "sp_PhieuPhanCong_BoMonNopKhoa"
+    ],
+    "PhieuPhanCongDAL.KhoaXuLyAsync": [
+      "dbo.sp_PhieuPhanCong_KhoaXuLy",
+      "sp_PhieuPhanCong_KhoaXuLy"
+    ],
+    "PhieuPhanCongDAL.SuaNoiDungKhoaAsync": [
+      "dbo.sp_PhieuPhanCong_SuaNoiDungKhoa",
+      "sp_PhieuPhanCong_SuaNoiDungKhoa"
+    ],
+    "PhongHocDAL.Lenh": [
+      "sp_PhongHoc_dbo.sp_PhongHoc_"
+    ],
+    "PhongHocDAL.LayTrang": [
+      "sp_PhongHoc_LayTrang"
+    ],
+    "PhongHocDAL.ChonLoai": [
+      "sp_PhongHoc_ChonLoai"
+    ],
+    "PhongHocDAL.Ghi": [
+      "sp_PhongHoc_Sua",
+      "sp_PhongHoc_Them",
+      "sp_PhongHoc_Xoa"
+    ],
+    "ThongKeDAL.LayDoiChieuDinhMuc": [
+      "dbo.sp_ThongKe_DoiChieuDinhMucGV",
+      "sp_ThongKe_DoiChieuDinhMucGV"
+    ],
+    "ThongKeDAL.LayTongHopHocKy": [
+      "dbo.sp_BaoCao_TongHopHocKy",
+      "sp_BaoCao_TongHopHocKy"
+    ],
+    "ThongKeDAL.LayDashboard": [
+      "dbo.sp_Dashboard_TongQuan",
+      "sp_Dashboard_TongQuan"
+    ],
+    "ThongKeDAL.LayThongKeGioDay": [
+      "dbo.sp_ThongKeGioDay",
+      "sp_ThongKeGioDay"
+    ],
+    "ThongKeDAL.ChonDuLieu": [
+      "dbo.sp_ThongKe_ChonDuLieu",
+      "dbo.sp_ThongKe_LayTrang",
+      "sp_ThongKe_ChonDuLieu",
+      "sp_ThongKe_LayTrang"
+    ]
+  },
+  "gui_usage": {
+    "AiFrontendContract.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "AntdMilitaryDesignSystem.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "BaoCaoXuatInHelper.cs": {
+      "bll_calls": [
+        "ThongKeBLL.LayBaoCaoGvTheoMon",
+        "ThongKeBLL.LayBaoCaoKhoiLuongGv",
+        "ThongKeBLL.LayBaoCaoLopThieuTiet",
+        "ThongKeBLL.LayBaoCaoSuDungPhong",
+        "ThongKeBLL.LayDoiChieuDinhMuc",
+        "ThongKeBLL.LayTongHopHocKy"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_BaoCao_TongHopHocKy",
+        "dbo.sp_ThongKe_DoiChieuDinhMucGV",
+        "sp_BaoCao_TongHopHocKy",
+        "sp_ThongKe_DoiChieuDinhMucGV"
+      ]
+    },
+    "ComboBoxTimKiemHelper.Popup.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "ComboBoxTimKiemHelper.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "Form1.cs": {
+      "bll_calls": [
+        "NguoiDungBLL.DangNhapAsync"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "sp_DangNhap_LayTaiKhoan"
+      ]
+    },
+    "FrmBoMonPhanCongPhieu.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "FrmChiTietBuoiHoc.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "FrmDoiMatKhau.cs": {
+      "bll_calls": [
+        "NguoiDungBLL.DoiMatKhauAsync"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_NguoiDung_DoiMatKhau",
+        "dbo.sp_NguoiDung_LayHashCaNhan",
+        "sp_NguoiDung_DoiMatKhau",
+        "sp_NguoiDung_LayHashCaNhan"
+      ]
+    },
+    "FrmMain.cs": {
+      "bll_calls": [
+        "BoMonBLL.CoQuyen",
+        "GiaoVienBLL.CoQuyen",
+        "HocKyBLL.CoQuyen",
+        "KhoaBLL.CoQuyen",
+        "LichBLL.CoQuyen",
+        "LopChuyenNganhBLL.CoQuyen",
+        "LopHocPhanBLL.CoQuyen",
+        "MonHocBLL.CoQuyen",
+        "NguoiDungBLL.CoQuyenDoiMatKhau",
+        "NguoiDungBLL.CoQuyenQuanLy",
+        "NhatKyBLL.CoQuyen",
+        "PhanCongBLL.CoQuyen",
+        "PhongHocBLL.CoQuyen",
+        "ThongKeBLL.CoQuyen"
+      ],
+      "dal_calls": [],
+      "sps": []
+    },
+    "FrmNhapNoiDung.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "FrmPhanCongGiaoVien.cs": {
+      "bll_calls": [
+        "GoiYDaoTaoBLL.LayGoiYGiaoVien",
+        "PhanCongBLL.CapNhat",
+        "PhanCongBLL.Giao",
+        "PhanCongBLL.LayGiaoVien"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_CapNhatPhanCong",
+        "dbo.sp_PhanCongGiangDay",
+        "dbo.sp_PhanCong_LayGiaoVien",
+        "sp_CapNhatPhanCong",
+        "sp_GoiY_PhanCong",
+        "sp_PhanCongGiangDay",
+        "sp_PhanCong_LayGiaoVien"
+      ]
+    },
+    "FrmPhanTichAi.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "FrmTaoPhieuKhoa.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "FrmThemLichGiangDay.cs": {
+      "bll_calls": [
+        "GoiYDaoTaoBLL.LayGoiYKhungLich",
+        "LichBLL.Sua",
+        "LichBLL.Them"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_Lich_Sua",
+        "dbo.sp_ThemLichGiangDay",
+        "sp_GoiY_LichGiangDay",
+        "sp_Lich_Sua",
+        "sp_ThemLichGiangDay"
+      ]
+    },
+    "InBaoCaoHelper.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "MauTkbHocVienRenderer.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "MilitaryTheme.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "ThongKeBieuDoRenderer.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "UcBoMon.cs": {
+      "bll_calls": [
+        "BoMonBLL.ChonKhoa",
+        "BoMonBLL.CoQuyenThemXoa",
+        "BoMonBLL.LayTrang",
+        "BoMonBLL.Luu",
+        "BoMonBLL.Xoa"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "sp_BoMon_ChonKhoa",
+        "sp_BoMon_LayTrang",
+        "sp_BoMon_Sua",
+        "sp_BoMon_Them",
+        "sp_BoMon_Xoa"
+      ]
+    },
+    "UcDashboard.cs": {
+      "bll_calls": [
+        "ThongKeBLL.ChonDuLieu",
+        "ThongKeBLL.LayDashboard"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_Dashboard_TongQuan",
+        "dbo.sp_ThongKe_ChonDuLieu",
+        "dbo.sp_ThongKe_LayTrang",
+        "sp_Dashboard_TongQuan",
+        "sp_ThongKe_ChonDuLieu",
+        "sp_ThongKe_LayTrang"
+      ]
+    },
+    "UcGiaoVien.cs": {
+      "bll_calls": [
+        "GiaoVienBLL.ChonBoMon",
+        "GiaoVienBLL.LayTrang",
+        "GiaoVienBLL.Luu",
+        "GiaoVienBLL.Xoa"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "sp_GiaoVien_LayTrang",
+        "sp_GiaoVien_Sua",
+        "sp_GiaoVien_Them",
+        "sp_GiaoVien_Xoa",
+        "sp_MonHoc_ChonBoMon"
+      ]
+    },
+    "UcHocKy.cs": {
+      "bll_calls": [
+        "HocKyBLL.LayTrang",
+        "HocKyBLL.Luu",
+        "HocKyBLL.Xoa"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "sp_HocKy_LayTrang",
+        "sp_HocKy_Sua",
+        "sp_HocKy_Them",
+        "sp_HocKy_Xoa"
+      ]
+    },
+    "UcKhoa.cs": {
+      "bll_calls": [
+        "KhoaBLL.LayTrang",
+        "KhoaBLL.Luu",
+        "KhoaBLL.Xoa"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "sp_Khoa_LayTrang",
+        "sp_Khoa_Sua",
+        "sp_Khoa_Them",
+        "sp_Khoa_Xoa"
+      ]
+    },
+    "UcLichGiangDay.cs": {
+      "bll_calls": [
+        "LichBLL.ChonDuLieu",
+        "LichBLL.CoQuyenThemHuy",
+        "LichBLL.Huy",
+        "LichBLL.LayTheoMa",
+        "LichBLL.LayTrang",
+        "DaoTao.DauTuan"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_Lich_ChonDuLieu",
+        "dbo.sp_Lich_Huy",
+        "dbo.sp_Lich_LayTheoMa",
+        "dbo.sp_Lich_LayTrang",
+        "sp_Lich_ChonDuLieu",
+        "sp_Lich_Huy",
+        "sp_Lich_LayTheoMa",
+        "sp_Lich_LayTrang"
+      ]
+    },
+    "UcLopChuyenNganh.cs": {
+      "bll_calls": [
+        "LopChuyenNganhBLL.ChonBoMon",
+        "LopChuyenNganhBLL.LayTrang",
+        "LopChuyenNganhBLL.Luu",
+        "LopChuyenNganhBLL.Xoa"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "sp_LopChuyenNganh_LayTrang",
+        "sp_LopChuyenNganh_Sua",
+        "sp_LopChuyenNganh_Them",
+        "sp_LopChuyenNganh_Xoa",
+        "sp_MonHoc_ChonBoMon"
+      ]
+    },
+    "UcLopHocPhan.cs": {
+      "bll_calls": [
+        "LopHocPhanBLL.ChonDuLieu",
+        "LopHocPhanBLL.LayTheoMa",
+        "LopHocPhanBLL.LayTrang",
+        "LopHocPhanBLL.Luu",
+        "LopHocPhanBLL.Xoa"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "sp_LopHocPhan_ChonDuLieu",
+        "sp_LopHocPhan_LayTheoMa",
+        "sp_LopHocPhan_LayTrang",
+        "sp_LopHocPhan_Sua",
+        "sp_LopHocPhan_Them",
+        "sp_LopHocPhan_Xoa"
+      ]
+    },
+    "UcMonHoc.cs": {
+      "bll_calls": [
+        "MonHocBLL.ChonBoMon",
+        "MonHocBLL.LayTrang",
+        "MonHocBLL.Luu",
+        "MonHocBLL.Xoa"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "sp_MonHoc_ChonBoMon",
+        "sp_MonHoc_LayTrang",
+        "sp_MonHoc_Sua",
+        "sp_MonHoc_Them",
+        "sp_MonHoc_Xoa"
+      ]
+    },
+    "UcNguoiDung.cs": {
+      "bll_calls": [
+        "NguoiDungBLL.ChonGiaoVienAsync",
+        "NguoiDungBLL.DatLaiMatKhauAsync",
+        "NguoiDungBLL.DoiTrangThaiAsync",
+        "NguoiDungBLL.LayTrangAsync",
+        "NguoiDungBLL.SuaAsync",
+        "NguoiDungBLL.ThemAsync"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_NguoiDung_ChonGiaoVien",
+        "dbo.sp_NguoiDung_DatLaiMatKhau",
+        "dbo.sp_NguoiDung_DoiTrangThai",
+        "dbo.sp_NguoiDung_LayTrang",
+        "dbo.sp_NguoiDung_Sua",
+        "dbo.sp_NguoiDung_Them",
+        "sp_NguoiDung_ChonGiaoVien",
+        "sp_NguoiDung_DatLaiMatKhau",
+        "sp_NguoiDung_DoiTrangThai",
+        "sp_NguoiDung_LayTrang",
+        "sp_NguoiDung_Sua",
+        "sp_NguoiDung_Them"
+      ]
+    },
+    "UcNhatKyHeThong.cs": {
+      "bll_calls": [
+        "ImportDanhMucBLL.LayCotMau",
+        "ImportDanhMucBLL.NhapTuTepAsync",
+        "NhatKyBLL.LayTrangAsync"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "sp_NhatKy_LayTrang"
+      ]
+    },
+    "UcPhanCongGiangDay.cs": {
+      "bll_calls": [
+        "PhanCongBLL.ChonDuLieu",
+        "PhanCongBLL.CoQuyenDeXuat",
+        "PhanCongBLL.CoQuyenDuyet",
+        "PhanCongBLL.Duyet",
+        "PhanCongBLL.Huy",
+        "PhanCongBLL.LayTheoLop",
+        "PhanCongBLL.LayTrang",
+        "PhanCongBLL.TuChoi",
+        "PhieuPhanCongBLL.BoMonNopKhoaAsync",
+        "PhieuPhanCongBLL.BoMonPhanCongAsync",
+        "PhieuPhanCongBLL.ChonDuLieuAsync",
+        "PhieuPhanCongBLL.LayChiTietAsync",
+        "PhieuPhanCongBLL.LayDanhSachAsync"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_PhanCong_ChonDuLieu",
+        "dbo.sp_PhanCong_Duyet",
+        "dbo.sp_PhanCong_Huy",
+        "dbo.sp_PhanCong_LayTheoLop",
+        "dbo.sp_PhanCong_LayTrang",
+        "dbo.sp_PhanCong_TuChoi",
+        "dbo.sp_PhieuPhanCong_BoMonNopKhoa",
+        "dbo.sp_PhieuPhanCong_BoMonPhanCong",
+        "dbo.sp_PhieuPhanCong_ChonDuLieu",
+        "dbo.sp_PhieuPhanCong_LayChiTiet",
+        "dbo.sp_PhieuPhanCong_LayDanhSach",
+        "sp_PhanCong_ChonDuLieu",
+        "sp_PhanCong_Duyet",
+        "sp_PhanCong_Huy",
+        "sp_PhanCong_LayTheoLop",
+        "sp_PhanCong_LayTrang",
+        "sp_PhanCong_TuChoi",
+        "sp_PhieuPhanCong_BoMonNopKhoa",
+        "sp_PhieuPhanCong_BoMonPhanCong",
+        "sp_PhieuPhanCong_ChonDuLieu",
+        "sp_PhieuPhanCong_LayChiTiet",
+        "sp_PhieuPhanCong_LayDanhSach"
+      ]
+    },
+    "UcPhieuPhanCong.cs": {
+      "bll_calls": [
+        "PhieuPhanCongBLL.ChonDuLieuAsync",
+        "PhieuPhanCongBLL.CoQuyenKhoa",
+        "PhieuPhanCongBLL.KhoaDuyetAsync",
+        "PhieuPhanCongBLL.KhoaTraLaiBoMonAsync",
+        "PhieuPhanCongBLL.LayChiTietAsync",
+        "PhieuPhanCongBLL.LayDanhSachAsync",
+        "PhieuPhanCongBLL.SuaPhieuKhoaAsync",
+        "PhieuPhanCongBLL.TaoPhieuHangLoatChoKhoaAsync",
+        "PhieuPhanCongBLL.TaoVaGuiBoMonAsync",
+        "PhieuPhanCongBLL.XoaPhieuKhoaAsync"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_PhieuPhanCong_ChonDuLieu",
+        "dbo.sp_PhieuPhanCong_KhoaXuLy",
+        "dbo.sp_PhieuPhanCong_LayChiTiet",
+        "dbo.sp_PhieuPhanCong_LayDanhSach",
+        "dbo.sp_PhieuPhanCong_SuaNoiDungKhoa",
+        "dbo.sp_PhieuPhanCong_TaoVaGuiBoMon",
+        "sp_PhieuPhanCong_ChonDuLieu",
+        "sp_PhieuPhanCong_KhoaXuLy",
+        "sp_PhieuPhanCong_LayChiTiet",
+        "sp_PhieuPhanCong_LayDanhSach",
+        "sp_PhieuPhanCong_SuaNoiDungKhoa",
+        "sp_PhieuPhanCong_TaoVaGuiBoMon"
+      ]
+    },
+    "UcPhongHoc.cs": {
+      "bll_calls": [
+        "PhongHocBLL.ChonLoai",
+        "PhongHocBLL.LayTrang",
+        "PhongHocBLL.Luu",
+        "PhongHocBLL.Xoa"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "sp_PhongHoc_ChonLoai",
+        "sp_PhongHoc_LayTrang",
+        "sp_PhongHoc_Sua",
+        "sp_PhongHoc_Them",
+        "sp_PhongHoc_Xoa"
+      ]
+    },
+    "UcThoiKhoaBieu.cs": {
+      "bll_calls": [
+        "LichBLL.ChonDuLieuThoiKhoaBieu",
+        "LichBLL.LayThoiKhoaBieuTuan",
+        "MauTkbBLL.LayDuLieuAsync",
+        "DaoTao.DauTuan"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_ThoiKhoaBieu_ChonDuLieu",
+        "dbo.sp_ThoiKhoaBieu_LayTuan",
+        "sp_ThoiKhoaBieu_ChonDuLieu",
+        "sp_ThoiKhoaBieu_LayTuan",
+        "sp_ThoiKhoaBieu_MauHocVien"
+      ]
+    },
+    "UcThongKe.cs": {
+      "bll_calls": [
+        "ThongKeBLL.ChonDuLieu",
+        "ThongKeBLL.LayBaoCaoGvTheoMon",
+        "ThongKeBLL.LayBaoCaoKhoiLuongGv",
+        "ThongKeBLL.LayBaoCaoLopThieuTiet",
+        "ThongKeBLL.LayBaoCaoSuDungPhong",
+        "ThongKeBLL.LayDoiChieuDinhMuc",
+        "ThongKeBLL.LayThongKeGioDay",
+        "ThongKeBLL.LayTongHopHocKy"
+      ],
+      "dal_calls": [],
+      "sps": [
+        "dbo.sp_BaoCao_TongHopHocKy",
+        "dbo.sp_ThongKeGioDay",
+        "dbo.sp_ThongKe_ChonDuLieu",
+        "dbo.sp_ThongKe_DoiChieuDinhMucGV",
+        "dbo.sp_ThongKe_LayTrang",
+        "sp_BaoCao_TongHopHocKy",
+        "sp_ThongKeGioDay",
+        "sp_ThongKe_ChonDuLieu",
+        "sp_ThongKe_DoiChieuDinhMucGV",
+        "sp_ThongKe_LayTrang"
+      ]
+    },
+    "UcTroLyAi.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "UxDesktopHelper.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "XuatBaoCaoExcel.cs": {
+      "bll_calls": [],
+      "dal_calls": [],
+      "sps": []
+    },
+    "XuatMauTkbHocVien.cs": {
+      "bll_calls": [
+        "MauTkbBLL.DungKipLaBuoiSang",
+        "MauTkbBLL.MoTaQuyTacKip",
+        "MauTkbBLL.TaoDanhSachTrangIn"
+      ],
+      "dal_calls": [],
+      "sps": []
+    }
+  }
+}

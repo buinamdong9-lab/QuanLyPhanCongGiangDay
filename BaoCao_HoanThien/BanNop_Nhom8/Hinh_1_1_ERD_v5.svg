@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100">
+<rect x="0" y="0" width="1800" height="1100" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<polyline points="259.0,144 576.0,144" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="259.0,144 576.0,144" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="734.0,144 1030.5,144" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="734.0,144 1030.5,144" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="1211.5,144 1452.5,144" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="1211.5,144 1452.5,144" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="189,550 655,550" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="189,550 655,550" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="1208.0,550 1485.0,550" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="1208.0,550 1485.0,550" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="1209.5,954 1477.5,954" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="1209.5,954 1477.5,954" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="189,550 189,954" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="189,550 189,954" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="1590,144 1590,550" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="1590,144 1590,550" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="655,144 655,340 47,340 47,550 189,550" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="655,144 655,340 47,340 47,550 189,550" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="619,144 619,276 480,276 480,953 655,953" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="619,144 619,276 480,276 480,953 655,953" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="697,144 697,307 1099,307 1099,550" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="697,144 697,307 1099,307 1099,550" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="655,550 655,390 1121,390 1121,144" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="655,550 655,390 1121,390 1121,144" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="809.0,550 1034.0,550" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="809.0,550 1034.0,550" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="655,954 655,760 1590,760 1590,550" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="655,954 655,760 1590,760 1590,550" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="189,964 10,964 10,699 1569,699 1569,550" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="189,964 10,964 10,699 1569,699 1569,550" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polyline points="1590,144 1790,144 1790,719 1696,719 1696,801 1790,801 1790,954 1590,954" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<polyline points="1590,144 1790,144 1790,719 1696,719 1696,801 1790,801 1790,954 1590,954" fill="none" stroke="#38566B" stroke-width="2.55"/>
+<polygon points="329.5,144 417.5,108 505.5,144 417.5,180" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="417.5" y="151.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Quản lý</text>
+<polygon points="787.25,144 882.25,108 977.25,144 882.25,180" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="882.25" y="151.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Công tác</text>
+<polygon points="1244.0,144 1332.0,108 1420.0,144 1332.0,180" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="1332.0" y="151.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Nhận dạy</text>
+<polygon points="337,550 390,514 443,550 390,586" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="390" y="557.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Gồm</text>
+<polygon points="1264.5,550 1346.5,514 1428.5,550 1346.5,586" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="1346.5" y="557.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Mở lớp</text>
+<polygon points="1245.5,954 1343.5,918 1441.5,954 1343.5,990" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="1343.5" y="961.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Diễn ra tại</text>
+<polygon points="95,752.0 189,716.0 283,752.0 189,788.0" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="189" y="759.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Thuộc kỳ</text>
+<polygon points="1488,347.0 1590,311.0 1692,347.0 1590,383.0" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="1590" y="354.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Phân công</text>
+<polygon points="194,340 299,304 404,340 299,376" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="299" y="347.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Nhận phiếu</text>
+<polygon points="375,760 480,724 585,760 480,796" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="480" y="767.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Quản lý lớp</text>
+<polygon points="787,307 882,271 977,307 882,343" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="882" y="314.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Phụ trách</text>
+<polygon points="759,390 876,354 993,390 876,426" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="876" y="397.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Được đề xuất</text>
+<polygon points="829.5,550 921.5,514 1013.5,550 921.5,586" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="921.5" y="557.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Giao môn</text>
+<polygon points="779,760 874,724 969,760 874,796" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="874" y="767.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Học ghép</text>
+<polygon points="1050,699 1158,663 1266,699 1158,735" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="1158" y="706.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Mở trong kỳ</text>
+<polygon points="1611,760 1696,724 1781,760 1696,796" fill="#FFF3D5" stroke="#38566B" stroke-width="2.3"/>
+<text x="1696" y="767.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">Xếp lịch</text>
+<polyline points="138.0,144 89,48" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="240.0,144 289,48" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="138.0,144 89,240" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="240.0,144 289,240" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="89" cy="48" rx="73" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="89" y="55.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaKhoa</text>
+<polyline points="48.76123046875,59 129.23876953125,59" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="289" cy="48" rx="73" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="289" y="55.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TenKhoa</text>
+<ellipse cx="89" cy="240" rx="76" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="89" y="247.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">DienThoai</text>
+<ellipse cx="289" cy="240" rx="72" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="289" y="247.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">Email</text>
+<rect x="119.0" y="120" width="140" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="189" y="151.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">KHOA</text>
+<polyline points="599.92,144 547,48" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="709.06,144 761,48" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="593.29,144 534,240" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="721.0,144 813,240" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="547" cy="48" rx="66" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="547" y="55.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaBM</text>
+<polyline points="513.774658203125,59 580.225341796875,59" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="761" cy="48" rx="68" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="761" y="55.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TenBM</text>
+<ellipse cx="534" cy="240" rx="74" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="534" y="247.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">DienThoai</text>
+<ellipse cx="813" cy="240" rx="58" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="813" y="247.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">Email</text>
+<rect x="576.0" y="120" width="158" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="655" y="151.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">BOMON</text>
+<polyline points="1043.5,144 930,34" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1090.91,144 1062,34" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1170.47,144 1218,34" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1206,122 1250,76 1362,34" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1043.5,144 938,227" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1087.34,144 1055,227" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1164.35,144 1206,227" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1198.5,144 1334,227" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="930" cy="34" rx="58" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="930" y="41.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaGV</text>
+<polyline points="898.060546875,45 961.939453125,45" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="1062" cy="34" rx="62" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1062" y="41.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">HoTen</text>
+<ellipse cx="1218" cy="34" rx="80" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1218" y="41.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">NgaySinh</text>
+<ellipse cx="1362" cy="34" rx="56" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1362" y="41.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">GioiTinh</text>
+<ellipse cx="938" cy="227" rx="59" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="938" y="234.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">HocVi</text>
+<ellipse cx="1055" cy="227" rx="53" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1055" y="234.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">Email</text>
+<ellipse cx="1206" cy="227" rx="46" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1206" y="234.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">SDT</text>
+<ellipse cx="1334" cy="227" rx="63" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1334" y="234.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TrangThai</text>
+<rect x="1030.5" y="120" width="181" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="1121" y="151.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">GIAOVIEN</text>
+<polyline points="1537.98,144 1488,35" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1556,144 1556,72 1629,31" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1630.8,144 1670,89" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1540.02,144 1492,245" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1646.1,144 1700,245" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="1488" cy="35" rx="56" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1488" y="42.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaPC</text>
+<polyline points="1458.604248046875,46 1517.395751953125,46" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="1629" cy="31" rx="64" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1629" y="38.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">VaiTro</text>
+<ellipse cx="1670" cy="89" rx="101" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1670" y="96.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">SoTietPhanCong</text>
+<ellipse cx="1492" cy="245" rx="93" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1492" y="252.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">NgayPhanCong</text>
+<ellipse cx="1700" cy="245" rx="74" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1700" y="252.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TrangThai</text>
+<rect x="1452.5" y="120" width="275" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="1590" y="151.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">PHANCONGGIANGDAY</text>
+<polyline points="157.38,550 127,450" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="227.25,550 264,450" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="136.47,550 86,643" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="240.0,550 289,643" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="279,550 372,497 404,450" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="127" cy="450" rx="64" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="127" y="457.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaPhieu</text>
+<polyline points="85.475341796875,461 168.524658203125,461" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="264" cy="450" rx="64" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="264" y="457.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TrangThai</text>
+<ellipse cx="86" cy="643" rx="66" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="86" y="650.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">HanNop</text>
+<ellipse cx="289" cy="643" rx="68" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="289" y="650.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">GhiChu</text>
+<ellipse cx="404" cy="450" rx="53" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="404" y="457.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">NgayTao</text>
+<rect x="68.0" y="526" width="242" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="189" y="557.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">PHIEUPHANCONG</text>
+<polyline points="604.0,550 555,455" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="716.71,550 776,455" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="599.92,550 547,636" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="682.03,550 708,636" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="767.2,550 875,636" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="555" cy="455" rx="63" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="555" y="462.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaCT</text>
+<polyline points="524.975341796875,466 585.024658203125,466" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="776" cy="455" rx="91" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="776" y="462.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">SoTietMon</text>
+<ellipse cx="547" cy="636" rx="56" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="547" y="643.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">VaiTro</text>
+<ellipse cx="708" cy="636" rx="96" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="708" y="643.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">SoTietPhanCong</text>
+<ellipse cx="875" cy="636" rx="57" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="875" y="643.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">GhiChu</text>
+<rect x="501.0" y="526" width="308" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="655" y="557.3032" font-size="21.48" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">CHITIET_PHIEUPHANCONG</text>
+<polyline points="1060.31,550 1002,451" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1171.49,550 1220,451" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1070.0,550 1021,629" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1148.54,550 1175,629" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1195.0,550 1328,629" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="1002" cy="451" rx="65" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1002" y="458.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaMH</text>
+<polyline points="968.14013671875,462 1035.85986328125,462" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="1220" cy="451" rx="68" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1220" y="458.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TenMH</text>
+<ellipse cx="1021" cy="629" rx="71" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1021" y="636.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">SoTinChi</text>
+<ellipse cx="1175" cy="629" rx="68" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1175" y="636.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">SoTietLT</text>
+<ellipse cx="1328" cy="629" rx="71" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1328" y="636.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">SoTietTH</text>
+<rect x="1034.0" y="526" width="174" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="1121" y="557.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">MONHOC</text>
+<polyline points="1535.94,550 1484,448" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1644.06,550 1696,448" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1532.88,550 1478,642" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1639.47,550 1687,642" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="1484" cy="448" rx="70" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1484" y="455.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaLHP</text>
+<polyline points="1446.945068359375,459 1521.054931640625,459" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="1696" cy="448" rx="70" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1696" y="455.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TenLop</text>
+<ellipse cx="1478" cy="642" rx="75" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1478" y="649.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">SiSoToiDa</text>
+<ellipse cx="1687" cy="642" rx="72" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1687" y="649.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TrangThai</text>
+<rect x="1485.0" y="526" width="210" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="1590" y="557.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">LOPHOCPHAN</text>
+<polyline points="132.9,954 79,843" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="233.88,954 277,843" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="248.5,954 413,1048" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="139.53,954 92,1048" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="226.74,954 263,1048" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="79" cy="843" rx="54" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="79" y="850.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaHK</text>
+<polyline points="47.060546875,854 110.939453125,854" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="277" cy="843" rx="64" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="277" y="850.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TenHK</text>
+<ellipse cx="413" cy="1048" rx="60" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="413" y="1055.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">NamHoc</text>
+<ellipse cx="92" cy="1048" rx="87" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="92" y="1055.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">NgayBatDau</text>
+<ellipse cx="263" cy="1048" rx="82" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="263" y="1055.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">NgayKetThuc</text>
+<rect x="116.5" y="930" width="145" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="189" y="961.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">HOCKY</text>
+<polyline points="604.0,954 555,858" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="706.0,954 755,858" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="604.0,954 555,1050" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="706.0,954 755,1050" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="555" cy="858" rx="73" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="555" y="865.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaLCN</text>
+<polyline points="516.67041015625,869 593.32958984375,869" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="755" cy="858" rx="74" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="755" y="865.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TenLCN</text>
+<ellipse cx="555" cy="1050" rx="77" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="555" y="1057.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">KhoaHoc</text>
+<ellipse cx="755" cy="1050" rx="57" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="755" y="1057.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">SiSo</text>
+<rect x="526.0" y="930" width="258" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="655" y="961.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">LOPCHUYENNGANH</text>
+<polyline points="1047.05,954 976,848" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1166.39,954 1210,848" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1046.03,954 974,1046" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1133,954 1125,1046" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1196.5,954 1280,1046" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="976" cy="848" rx="70" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="976" y="855.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaPhong</text>
+<polyline points="931.274658203125,859 1020.725341796875,859" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="1210" cy="848" rx="78" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1210" y="855.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TenPhong</text>
+<ellipse cx="974" cy="1046" rx="69" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="974" y="1053.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">SucChua</text>
+<ellipse cx="1125" cy="1046" rx="58" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1125" y="1053.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">Toa</text>
+<ellipse cx="1280" cy="1046" rx="80" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1280" y="1053.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">LoaiPhong</text>
+<rect x="1032.5" y="930" width="177" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="1121" y="961.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">PHONGHOC</text>
+<polyline points="1507.89,954 1429,855" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1578,954 1568,855" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1520.13,954 1453,1049" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1631.82,954 1672,1049" fill="none" stroke="#38566B" stroke-width="2"/>
+<polyline points="1653.24,954 1714,855" fill="none" stroke="#38566B" stroke-width="2"/>
+<ellipse cx="1429" cy="855" rx="60" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1429" y="862.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">MaLich</text>
+<polyline points="1392.596435546875,866 1465.403564453125,866" fill="none" stroke="#0C2235" stroke-width="1.8"/>
+<ellipse cx="1568" cy="855" rx="68" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1568" y="862.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">NgayHoc</text>
+<ellipse cx="1453" cy="1049" rx="82" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1453" y="1056.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TietBatDau</text>
+<ellipse cx="1672" cy="1049" rx="89" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1672" y="1056.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TietKetThuc</text>
+<ellipse cx="1714" cy="855" rx="68" ry="27" fill="#FFFFFF" stroke="#38566B" stroke-width="2"/>
+<text x="1714" y="862.82" font-size="23" font-family="Times New Roman" font-weight="400" text-anchor="middle" fill="#0C2235">TrangThai</text>
+<rect x="1477.5" y="930" width="225" height="48" fill="#E4F1F7" stroke="#38566B" stroke-width="2.5"/>
+<text x="1590" y="961.82" font-size="23" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">LICHGIANGDAY</text>
+<text x="289.0" y="126.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="546.0" y="126.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="764.0" y="126.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="990.5" y="126.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="1241.5" y="126.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="1422.5" y="126.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="332" y="585.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="448" y="529.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="1238.0" y="532.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="1455.0" y="532.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="1239.5" y="936.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="1447.5" y="936.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="220" y="607.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="220" y="909.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="1621" y="201.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="1621" y="505.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="620" y="318.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="87" y="505.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="547" y="309.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="503" y="923.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="753" y="290.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="1073" y="505.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="624" y="505.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,1)</text>
+<text x="1152" y="201.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="839.0" y="532.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="1004.0" y="532.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="686" y="909.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="1621" y="608.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="60" y="944.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="1538" y="602.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+<text x="1758" y="179.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(0,n)</text>
+<text x="1748" y="932.97" font-size="20.5" font-family="Times New Roman" font-weight="700" text-anchor="middle" fill="#0C2235">(1,1)</text>
+</svg>

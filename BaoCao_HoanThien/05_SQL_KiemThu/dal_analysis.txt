@@ -1,0 +1,306 @@
+=== BoMonDAL.cs ===
+  Prefixes: ['dbo.sp_BoMon_']
+  L10: dbo.sp_BoMon_
+  L10: dbo.sp_BoMon_
+  L19: dbo.sp_BoMon_LayTrang
+  L40: dbo.sp_BoMon_ChonKhoa
+  L55: dbo.sp_BoMon_Them
+  L55: dbo.sp_BoMon_Xoa
+  L55: dbo.sp_BoMon_Sua
+=== DuLieu.cs ===
+  L81: INLINE (SELECT 1;)
+  INLINE L81: await using var cmd = new SqlCommand("SELECT 1;", conn);
+=== GiaoVienDAL.cs ===
+  Prefixes: ['dbo.sp_GiaoVien_']
+  L10: dbo.sp_GiaoVien_
+  L10: dbo.sp_GiaoVien_
+  L20: dbo.sp_GiaoVien_LayTrang
+  L56: dbo.sp_GiaoVien_Them
+  L56: dbo.sp_GiaoVien_Xoa
+  L56: dbo.sp_GiaoVien_Sua
+=== GoiYDAL.cs ===
+  Direct SP: dbo.sp_GoiY_LichGiangDay
+  Direct SP: dbo.sp_GoiY_PhanCong
+  L12: dbo.sp_GoiY_PhanCong
+  L32: dbo.sp_GoiY_LichGiangDay
+=== HocKyDAL.cs ===
+  Prefixes: ['dbo.sp_HocKy_']
+  L10: dbo.sp_HocKy_
+  L10: dbo.sp_HocKy_
+  L18: dbo.sp_HocKy_LayTrang
+  L38: dbo.sp_HocKy_Them
+  L38: dbo.sp_HocKy_Xoa
+  L38: dbo.sp_HocKy_Sua
+=== KhoaDAL.cs ===
+  Prefixes: ['dbo.sp_Khoa_']
+  L10: dbo.sp_Khoa_
+  L10: dbo.sp_Khoa_
+  L19: dbo.sp_Khoa_LayTrang
+  L39: dbo.sp_Khoa_Them
+  L39: dbo.sp_Khoa_Xoa
+  L39: dbo.sp_Khoa_Sua
+=== LichDAL.cs ===
+  Direct SP: dbo.sp_Lich_ChonDuLieu
+  Direct SP: dbo.sp_Lich_Huy
+  Direct SP: dbo.sp_Lich_LayTheoMa
+  Direct SP: dbo.sp_Lich_LayTrang
+  Direct SP: dbo.sp_Lich_Sua
+  Direct SP: dbo.sp_ThemLichGiangDay
+  Direct SP: dbo.sp_ThoiKhoaBieu_ChonDuLieu
+  Direct SP: dbo.sp_ThoiKhoaBieu_LayTuan
+  L19: dbo.sp_Lich_ChonDuLieu
+  L19: dbo.sp_Lich_ChonDuLieu
+  L47: dbo.sp_Lich_LayTrang
+  L47: dbo.sp_Lich_LayTrang
+  L72: dbo.sp_Lich_LayTheoMa
+  L72: dbo.sp_Lich_LayTheoMa
+  L136: dbo.sp_ThemLichGiangDay
+  L136: dbo.sp_ThemLichGiangDay
+  L145: dbo.sp_Lich_Sua
+  L145: dbo.sp_Lich_Sua
+  L154: dbo.sp_Lich_Huy
+  L154: dbo.sp_Lich_Huy
+  L170: dbo.sp_ThoiKhoaBieu_ChonDuLieu
+  L170: dbo.sp_ThoiKhoaBieu_ChonDuLieu
+  L199: dbo.sp_ThoiKhoaBieu_LayTuan
+  L199: dbo.sp_ThoiKhoaBieu_LayTuan
+=== LoiSql.cs ===
+=== LopChuyenNganhDAL.cs ===
+  Prefixes: ['dbo.sp_LopChuyenNganh_']
+  L10: dbo.sp_LopChuyenNganh_
+  L10: dbo.sp_LopChuyenNganh_
+  L18: dbo.sp_LopChuyenNganh_LayTrang
+  L47: dbo.sp_LopChuyenNganh_Them
+  L47: dbo.sp_LopChuyenNganh_Xoa
+  L47: dbo.sp_LopChuyenNganh_Sua
+=== LopHocPhanDAL.cs ===
+  Prefixes: ['dbo.sp_LopHocPhan_']
+  L11: dbo.sp_LopHocPhan_
+  L11: dbo.sp_LopHocPhan_
+  L25: dbo.sp_LopHocPhan_LayTrang
+  L49: dbo.sp_LopHocPhan_LayTheoMa
+  L68: dbo.sp_LopHocPhan_ChonDuLieu
+  L106: dbo.sp_LopHocPhan_Them
+  L106: dbo.sp_LopHocPhan_Xoa
+  L106: dbo.sp_LopHocPhan_Sua
+=== MauTkbDAL.cs ===
+  Direct SP: dbo.sp_ThoiKhoaBieu_MauHocVien
+  L13: dbo.sp_ThoiKhoaBieu_MauHocVien
+=== MonHocDAL.cs ===
+  Prefixes: ['dbo.sp_MonHoc_']
+  L10: dbo.sp_MonHoc_
+  L10: dbo.sp_MonHoc_
+  L18: dbo.sp_MonHoc_LayTrang
+  L39: dbo.sp_MonHoc_ChonBoMon
+  L54: dbo.sp_MonHoc_Them
+  L54: dbo.sp_MonHoc_Xoa
+  L54: dbo.sp_MonHoc_Sua
+=== NguoiDungDAL.cs ===
+  Direct SP: dbo.sp_DangNhap_LayTaiKhoan
+  Direct SP: dbo.sp_NguoiDung_ChonGiaoVien
+  Direct SP: dbo.sp_NguoiDung_DatLaiMatKhau
+  Direct SP: dbo.sp_NguoiDung_DoiMatKhau
+  Direct SP: dbo.sp_NguoiDung_DoiTrangThai
+  Direct SP: dbo.sp_NguoiDung_LayHashCaNhan
+  Direct SP: dbo.sp_NguoiDung_LayTheoMa
+  Direct SP: dbo.sp_NguoiDung_LayTrang
+  Direct SP: dbo.sp_NguoiDung_Sua
+  Direct SP: dbo.sp_NguoiDung_Them
+  L28: dbo.sp_DangNhap_LayTaiKhoan
+  L48: dbo.sp_NguoiDung_ChonGiaoVien
+  L48: dbo.sp_NguoiDung_ChonGiaoVien
+  L64: dbo.sp_NguoiDung_LayTrang
+  L64: dbo.sp_NguoiDung_LayTrang
+  L86: dbo.sp_NguoiDung_LayTheoMa
+  L86: dbo.sp_NguoiDung_LayTheoMa
+  L101: dbo.sp_NguoiDung_Them
+  L101: dbo.sp_NguoiDung_Them
+  L115: dbo.sp_NguoiDung_Sua
+  L115: dbo.sp_NguoiDung_Sua
+  L128: dbo.sp_NguoiDung_DoiTrangThai
+  L128: dbo.sp_NguoiDung_DoiTrangThai
+  L139: dbo.sp_NguoiDung_DatLaiMatKhau
+  L139: dbo.sp_NguoiDung_DatLaiMatKhau
+  L149: dbo.sp_NguoiDung_LayHashCaNhan
+  L149: dbo.sp_NguoiDung_LayHashCaNhan
+  L163: dbo.sp_NguoiDung_DoiMatKhau
+  L163: dbo.sp_NguoiDung_DoiMatKhau
+=== NhatKyDAL.cs ===
+  Direct SP: dbo.sp_NhatKy_Ghi
+  Direct SP: dbo.sp_NhatKy_LayTrang
+  L13: dbo.sp_NhatKy_Ghi
+  L31: dbo.sp_NhatKy_LayTrang
+=== PhanCongDAL.cs ===
+  Direct SP: dbo.sp_CapNhatPhanCong
+  Direct SP: dbo.sp_PhanCongGiangDay
+  Direct SP: dbo.sp_PhanCong_ChonDuLieu
+  Direct SP: dbo.sp_PhanCong_Duyet
+  Direct SP: dbo.sp_PhanCong_Huy
+  Direct SP: dbo.sp_PhanCong_LayGiaoVien
+  Direct SP: dbo.sp_PhanCong_LayTheoLop
+  Direct SP: dbo.sp_PhanCong_LayTrang
+  Direct SP: dbo.sp_PhanCong_TuChoi
+  L35: dbo.sp_PhanCong_ChonDuLieu
+  L35: dbo.sp_PhanCong_ChonDuLieu
+  L57: dbo.sp_PhanCong_LayTrang
+  L57: dbo.sp_PhanCong_LayTrang
+  L82: dbo.sp_PhanCong_LayGiaoVien
+  L82: dbo.sp_PhanCong_LayGiaoVien
+  L107: dbo.sp_PhanCong_LayTheoLop
+  L107: dbo.sp_PhanCong_LayTheoLop
+  L158: dbo.sp_PhanCongGiangDay
+  L158: dbo.sp_PhanCongGiangDay
+  L171: dbo.sp_CapNhatPhanCong
+  L171: dbo.sp_CapNhatPhanCong
+  L183: dbo.sp_PhanCong_Huy
+  L183: dbo.sp_PhanCong_Huy
+  L191: dbo.sp_PhanCong_Duyet
+  L191: dbo.sp_PhanCong_Duyet
+  L199: dbo.sp_PhanCong_TuChoi
+  L199: dbo.sp_PhanCong_TuChoi
+=== PhieuPhanCongDAL.cs ===
+  Direct SP: dbo.sp_PhieuPhanCong_BoMonNopKhoa
+  Direct SP: dbo.sp_PhieuPhanCong_BoMonPhanCong
+  Direct SP: dbo.sp_PhieuPhanCong_ChonDuLieu
+  Direct SP: dbo.sp_PhieuPhanCong_KhoaXuLy
+  Direct SP: dbo.sp_PhieuPhanCong_LayChiTiet
+  Direct SP: dbo.sp_PhieuPhanCong_LayDanhSach
+  Direct SP: dbo.sp_PhieuPhanCong_SuaNoiDungKhoa
+  Direct SP: dbo.sp_PhieuPhanCong_TaoVaGuiBoMon
+  L13: dbo.sp_PhieuPhanCong_ChonDuLieu
+  L13: dbo.sp_PhieuPhanCong_ChonDuLieu
+  L48: dbo.sp_PhieuPhanCong_LayDanhSach
+  L48: dbo.sp_PhieuPhanCong_LayDanhSach
+  L86: dbo.sp_PhieuPhanCong_LayChiTiet
+  L86: dbo.sp_PhieuPhanCong_LayChiTiet
+  L124: dbo.sp_PhieuPhanCong_TaoVaGuiBoMon
+  L124: dbo.sp_PhieuPhanCong_TaoVaGuiBoMon
+  L144: dbo.sp_PhieuPhanCong_BoMonPhanCong
+  L144: dbo.sp_PhieuPhanCong_BoMonPhanCong
+  L167: dbo.sp_PhieuPhanCong_BoMonNopKhoa
+  L167: dbo.sp_PhieuPhanCong_BoMonNopKhoa
+  L182: dbo.sp_PhieuPhanCong_KhoaXuLy
+  L182: dbo.sp_PhieuPhanCong_KhoaXuLy
+  L201: dbo.sp_PhieuPhanCong_SuaNoiDungKhoa
+  L201: dbo.sp_PhieuPhanCong_SuaNoiDungKhoa
+=== PhongHocDAL.cs ===
+  Prefixes: ['dbo.sp_PhongHoc_']
+  L10: dbo.sp_PhongHoc_
+  L10: dbo.sp_PhongHoc_
+  L18: dbo.sp_PhongHoc_LayTrang
+  L39: dbo.sp_PhongHoc_ChonLoai
+  L62: dbo.sp_PhongHoc_Them
+  L62: dbo.sp_PhongHoc_Xoa
+  L62: dbo.sp_PhongHoc_Sua
+=== ThongKeDAL.cs ===
+  Direct SP: dbo.sp_BaoCao_TongHopHocKy
+  Direct SP: dbo.sp_Dashboard_TongQuan
+  Direct SP: dbo.sp_ThongKeGioDay
+  Direct SP: dbo.sp_ThongKe_ChonDuLieu
+  Direct SP: dbo.sp_ThongKe_DoiChieuDinhMucGV
+  Direct SP: dbo.sp_ThongKe_LayTrang
+  L24: dbo.sp_ThongKe_DoiChieuDinhMucGV
+  L24: dbo.sp_ThongKe_DoiChieuDinhMucGV
+  L35: dbo.sp_BaoCao_TongHopHocKy
+  L35: dbo.sp_BaoCao_TongHopHocKy
+  L59: dbo.sp_Dashboard_TongQuan
+  L59: dbo.sp_Dashboard_TongQuan
+  L94: dbo.sp_ThongKeGioDay
+  L94: dbo.sp_ThongKeGioDay
+  L118: dbo.sp_ThongKe_ChonDuLieu
+  L118: dbo.sp_ThongKe_ChonDuLieu
+  L141: dbo.sp_ThongKe_LayTrang
+  L141: dbo.sp_ThongKe_LayTrang
+
+Total unique SPs resolved in DAL: 91
+  sp_BaoCao_TongHopHocKy
+  sp_BoMon_
+  sp_BoMon_ChonKhoa
+  sp_BoMon_LayTrang
+  sp_BoMon_Sua
+  sp_BoMon_Them
+  sp_BoMon_Xoa
+  sp_CapNhatPhanCong
+  sp_DangNhap_LayTaiKhoan
+  sp_Dashboard_TongQuan
+  sp_GiaoVien_
+  sp_GiaoVien_LayTrang
+  sp_GiaoVien_Sua
+  sp_GiaoVien_Them
+  sp_GiaoVien_Xoa
+  sp_GoiY_LichGiangDay
+  sp_GoiY_PhanCong
+  sp_HocKy_
+  sp_HocKy_LayTrang
+  sp_HocKy_Sua
+  sp_HocKy_Them
+  sp_HocKy_Xoa
+  sp_Khoa_
+  sp_Khoa_LayTrang
+  sp_Khoa_Sua
+  sp_Khoa_Them
+  sp_Khoa_Xoa
+  sp_Lich_ChonDuLieu
+  sp_Lich_Huy
+  sp_Lich_LayTheoMa
+  sp_Lich_LayTrang
+  sp_Lich_Sua
+  sp_LopChuyenNganh_
+  sp_LopChuyenNganh_LayTrang
+  sp_LopChuyenNganh_Sua
+  sp_LopChuyenNganh_Them
+  sp_LopChuyenNganh_Xoa
+  sp_LopHocPhan_
+  sp_LopHocPhan_ChonDuLieu
+  sp_LopHocPhan_LayTheoMa
+  sp_LopHocPhan_LayTrang
+  sp_LopHocPhan_Sua
+  sp_LopHocPhan_Them
+  sp_LopHocPhan_Xoa
+  sp_MonHoc_
+  sp_MonHoc_ChonBoMon
+  sp_MonHoc_LayTrang
+  sp_MonHoc_Sua
+  sp_MonHoc_Them
+  sp_MonHoc_Xoa
+  sp_NguoiDung_ChonGiaoVien
+  sp_NguoiDung_DatLaiMatKhau
+  sp_NguoiDung_DoiMatKhau
+  sp_NguoiDung_DoiTrangThai
+  sp_NguoiDung_LayHashCaNhan
+  sp_NguoiDung_LayTheoMa
+  sp_NguoiDung_LayTrang
+  sp_NguoiDung_Sua
+  sp_NguoiDung_Them
+  sp_NhatKy_Ghi
+  sp_NhatKy_LayTrang
+  sp_PhanCongGiangDay
+  sp_PhanCong_ChonDuLieu
+  sp_PhanCong_Duyet
+  sp_PhanCong_Huy
+  sp_PhanCong_LayGiaoVien
+  sp_PhanCong_LayTheoLop
+  sp_PhanCong_LayTrang
+  sp_PhanCong_TuChoi
+  sp_PhieuPhanCong_BoMonNopKhoa
+  sp_PhieuPhanCong_BoMonPhanCong
+  sp_PhieuPhanCong_ChonDuLieu
+  sp_PhieuPhanCong_KhoaXuLy
+  sp_PhieuPhanCong_LayChiTiet
+  sp_PhieuPhanCong_LayDanhSach
+  sp_PhieuPhanCong_SuaNoiDungKhoa
+  sp_PhieuPhanCong_TaoVaGuiBoMon
+  sp_PhongHoc_
+  sp_PhongHoc_ChonLoai
+  sp_PhongHoc_LayTrang
+  sp_PhongHoc_Sua
+  sp_PhongHoc_Them
+  sp_PhongHoc_Xoa
+  sp_ThemLichGiangDay
+  sp_ThoiKhoaBieu_ChonDuLieu
+  sp_ThoiKhoaBieu_LayTuan
+  sp_ThoiKhoaBieu_MauHocVien
+  sp_ThongKeGioDay
+  sp_ThongKe_ChonDuLieu
+  sp_ThongKe_DoiChieuDinhMucGV
+  sp_ThongKe_LayTrang

@@ -1,0 +1,140 @@
+{
+  "forms_ucs": [
+    {
+      "file": "Form1.cs",
+      "class": "Form1",
+      "base": "Form"
+    },
+    {
+      "file": "FrmChiTietBuoiHoc.cs",
+      "class": "FrmChiTietBuoiHoc",
+      "base": "Form"
+    },
+    {
+      "file": "FrmDoiMatKhau.cs",
+      "class": "FrmDoiMatKhau",
+      "base": "Form"
+    },
+    {
+      "file": "FrmMain.cs",
+      "class": "FrmMain",
+      "base": "Form"
+    },
+    {
+      "file": "FrmPhanCongGiaoVien.cs",
+      "class": "FrmPhanCongGiaoVien",
+      "base": "Form"
+    },
+    {
+      "file": "FrmPhanTichAi.cs",
+      "class": "FrmPhanTichAi",
+      "base": "Form"
+    },
+    {
+      "file": "FrmTaoPhieuKhoa.cs",
+      "class": "FrmTaoPhieuKhoa",
+      "base": "Form"
+    },
+    {
+      "file": "FrmThemLichGiangDay.cs",
+      "class": "FrmThemLichGiangDay",
+      "base": "Form"
+    },
+    {
+      "file": "UcBoMon.cs",
+      "class": "UcBoMon",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcDashboard.cs",
+      "class": "UcDashboard",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcGiaoVien.cs",
+      "class": "UcGiaoVien",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcHocKy.cs",
+      "class": "UcHocKy",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcKhoa.cs",
+      "class": "UcKhoa",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcLichGiangDay.cs",
+      "class": "UcLichGiangDay",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcLopChuyenNganh.cs",
+      "class": "UcLopChuyenNganh",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcLopHocPhan.cs",
+      "class": "UcLopHocPhan",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcMonHoc.cs",
+      "class": "UcMonHoc",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcNguoiDung.cs",
+      "class": "UcNguoiDung",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcNhatKyHeThong.cs",
+      "class": "UcNhatKyHeThong",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcPhanCongGiangDay.cs",
+      "class": "UcPhanCongGiangDay",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcPhieuPhanCong.cs",
+      "class": "UcPhieuPhanCong",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcPhongHoc.cs",
+      "class": "UcPhongHoc",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcThoiKhoaBieu.cs",
+      "class": "UcThoiKhoaBieu",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcThongKe.cs",
+      "class": "UcThongKe",
+      "base": "UserControl"
+    },
+    {
+      "file": "UcTroLyAi.cs",
+      "class": "UcTroLyAi",
+      "base": "UserControl"
+    }
+  ],
+  "dal_calls": [
+    {
+      "file": "DuLieu.cs",
+      "line": 81,
+      "sql_obj": "INLINE_SQL",
+      "code": "await using var cmd = new SqlCommand(\"SELECT 1;\", conn);"
+    }
+  ],
+  "unique_dal_sql": [
+    "INLINE_SQL"
+  ]
+}
