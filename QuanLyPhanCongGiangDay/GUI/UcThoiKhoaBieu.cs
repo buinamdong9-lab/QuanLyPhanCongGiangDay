@@ -335,7 +335,8 @@ public partial class UcThoiKhoaBieu : UserControl
             }
         }
         catch (OperationCanceledException) when (_huy.IsCancellationRequested) { }
-        catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException or ArgumentException)
+        catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException or ArgumentException
+                                      or System.Drawing.Printing.InvalidPrinterException or System.ComponentModel.Win32Exception)
         {
             if (!IsDisposed) lblChiTiet.Text = ex.Message;
         }

@@ -22,6 +22,14 @@ public partial class FrmTaoPhieuKhoa : Form
         MilitaryTheme.GanTrangThaiNut(btnHuy, Color.White, MilitaryTheme.Primary);
         AntdMilitaryDesignSystem.NangCapManHinh(this);
         MilitaryTheme.ChuanHoaTatCaBang(this);
+        dgvMonHoc.ReadOnly = false;
+        colMonSoTietGiao.ReadOnly = false;
+        dgvMonHoc.EditMode = DataGridViewEditMode.EditOnEnter;
+        dgvMonHoc.CellClick += (_, e) =>
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex == colMonSoTietGiao.Index)
+                dgvMonHoc.BeginEdit(true);
+        };
 
         cboHocKy.DisplayMember = "HienThi";
         cboHocKy.ValueMember = "MaHK";
@@ -88,6 +96,7 @@ public partial class FrmTaoPhieuKhoa : Form
 
     private void Luu_Click(object? sender, EventArgs e)
     {
+        dgvMonHoc.EndEdit();
         if (string.IsNullOrEmpty(MaHK))
         {
             MessageBox.Show(this, "Vui lòng chọn Học kỳ.", "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);

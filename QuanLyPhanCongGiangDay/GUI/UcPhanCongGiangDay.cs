@@ -216,16 +216,17 @@ public partial class UcPhanCongGiangDay : UserControl
             prgTienDo.Value = 0;
             return;
         }
+        int tongDaPc = lop.TietGiangChinh + lop.TietTroGiang;
         if (lop.TrangThaiLop != "Đang mở")
         {
             lblTienDo.Text = $"Lớp {lop.MaLHP} ({lop.TenMH}) · [{lop.TrangThaiLop}]";
             lblTienDo.ForeColor = MilitaryTheme.Danger;
-            prgTienDo.Value = lop.SoTietYeuCau <= 0 ? 0 : (int)Math.Clamp(lop.TietGiangChinh * 100L / lop.SoTietYeuCau, 0, 100);
+            prgTienDo.Value = lop.SoTietYeuCau <= 0 ? 0 : (int)Math.Clamp(tongDaPc * 100L / lop.SoTietYeuCau, 0, 100);
             return;
         }
-        lblTienDo.Text = $"Lớp {lop.MaLHP} ({lop.TenMH}) · Giảng chính: {lop.TietGiangChinh}/{lop.SoTietYeuCau} · Trợ giảng: {lop.TietTroGiang} · Còn thiếu: {lop.SoTietConLai} ({lop.TrangThaiPhanCong})";
-        lblTienDo.ForeColor = lop.TietGiangChinh > lop.SoTietYeuCau ? MilitaryTheme.Danger : MilitaryTheme.Primary;
-        prgTienDo.Value = lop.SoTietYeuCau <= 0 ? 0 : (int)Math.Clamp(lop.TietGiangChinh * 100L / lop.SoTietYeuCau, 0, 100);
+        lblTienDo.Text = $"Lớp {lop.MaLHP} ({lop.TenMH}) · Đã PC: {tongDaPc}/{lop.SoTietYeuCau} (GC: {lop.TietGiangChinh}, TG: {lop.TietTroGiang}) · Còn thiếu: {lop.SoTietConLai} ({lop.TrangThaiPhanCong})";
+        lblTienDo.ForeColor = tongDaPc > lop.SoTietYeuCau ? MilitaryTheme.Danger : MilitaryTheme.Primary;
+        prgTienDo.Value = lop.SoTietYeuCau <= 0 ? 0 : (int)Math.Clamp(tongDaPc * 100L / lop.SoTietYeuCau, 0, 100);
     }
 
     private void CapNhatNut()

@@ -15,6 +15,10 @@ public partial class FrmPhanCongGiaoVien : Form
     private string _timGv = "";
     private string? _maGvDangChon;
     private bool _ban, _dangKhoiTao;
+    private int? _maPhieuDuyet;
+    private List<ChiTietPhieuPc> _chiTietPhieu = [];
+    private CheckBox chkChiTrongPhieu = null!;
+    private Button btnGanCaPhieu = null!;
 
     internal KetQuaPhanCong? KetQuaDaLuu { get; private set; }
     internal string ThongBaoKetQua { get; private set; } = "";
@@ -79,8 +83,92 @@ public partial class FrmPhanCongGiaoVien : Form
             nudSoTiet.Value = Math.Clamp(lop.SoTietConLai > 0 ? lop.SoTietConLai : 15, 1, 500);
         }
 
-        Shown += async (_, _) => await ThucHien(() => TaiGiaoVien(1, _maGvDangChon));
+        KhoiTaoDieuKhienPhieu();
+
+        Shown += async (_, _) => await ThucHien(async () =>
+        {
+            await TaiThongTinPhieuAsync();
+            await TaiGiaoVien(1, _maGvDangChon);
+        });
         CapNhatNut();
+    }
+
+    private void KhoiTaoDieuKhienPhieu()
+    {
+        chkChiTrongPhieu = new CheckBox
+        {
+            AutoSize = true,
+            Anchor = AnchorStyles.Left,
+            Text = "Chỉ GV trong Phiếu đã duyệt",
+            Margin = new Padding(8, 8, 6, 4),
+            Enabled = false,
+            Checked = false
+        };
+        chkChiTrongPhieu.CheckedChanged += async (_, _) =>
+        {
+            if (_dangKhoiTao || _ban) return;
+            await ThucHien(() => TaiGiaoVien(1));
+        };
+        pnlTimGv.Controls.Add(chkChiTrongPhieu);
+
+        btnGanCaPhieu = new Button
+        {
+            AutoSize = true,
+            Text = "Gán toàn bộ theo Phiếu",
+            Height = 40,
+            Margin = new Padding(0, 3, 8, 3),
+            Visible = false
+        };
+        MilitaryTheme.GanTrangThaiNut(btnGanCaPhieu, MilitaryTheme.Olive, Color.White);
+        btnGanCaPhieu.Click += GanCaPhieu_Click;
+        pnlNut.Controls.Add(btnGanCaPhieu);
+    }
+
+    private async Task TaiThongTinPhieuAsync()
+    {
+        _maPhieuDuyet = null;
+        _chiTietPhieu = [];
+        if (string.IsNullOrEmpty(_phien.MaND) || !PhieuPhanCongBLL.CoQuyen(_phien)) return;
+        try
+        {
+            var dsPhieu = await PhieuPhanCongBLL.LayDanhSachAsync(_phien, _lop.MaHK, null, _lop.MaBM, "Đã duyệt");
+            var phieu = dsPhieu.FirstOrDefault();
+            if (phieu != null)
+            {
+                var ctAll = await PhieuPhanCongBLL.LayChiTietAsync(_phien, phieu.MaPhieu);
+                _chiTietPhieu = ctAll
+                    .Where(x => string.Equals(x.MaMH, _lop.MaMH, StringComparison.OrdinalIgnoreCase)
+                                && !string.IsNullOrEmpty(x.MaGV) && x.SoTietPhanCong > 0)
+                    .ToList();
+                if (_chiTietPhieu.Count > 0)
+                    _maPhieuDuyet = phieu.MaPhieu;
+            }
+        }
+        catch
+        {
+            _chiTietPhieu = [];
+            _maPhieuDuyet = null;
+        }
+        if (IsDisposed) return;
+
+        _dangKhoiTao = true;
+        bool coPhieu = _chiTietPhieu.Count > 0;
+        chkChiTrongPhieu.Enabled = coPhieu;
+        chkChiTrongPhieu.Checked = coPhieu && _banGoc == null;
+        btnGanCaPhieu.Visible = coPhieu && _banGoc == null;
+        _dangKhoiTao = false;
+
+        if (coPhieu)
+        {
+            var tomTat = string.Join("  |  ", _chiTietPhieu.Select(x => $"{x.MaGV} {x.HoTenGV} ({x.VaiTro} · {x.SoTietPhanCong} tiết)"));
+            lblBao.ForeColor = MilitaryTheme.Primary;
+            lblBao.Text = $"Phiếu #{_maPhieuDuyet} (Đã duyệt): {tomTat}";
+        }
+        else if (_banGoc == null)
+        {
+            lblBao.ForeColor = MilitaryTheme.Danger;
+            lblBao.Text = "Chưa có Phiếu phân công Đã duyệt cho môn học này trong học kỳ.";
+        }
     }
 
     private GiaoVienPhanCong? GiaoVienChon => dgvGiaoVien.CurrentRow?.DataBoundItem as GiaoVienPhanCong;
@@ -89,10 +177,28 @@ public partial class FrmPhanCongGiaoVien : Form
     {
         if (string.IsNullOrEmpty(_phien.MaND)) return;
         string? mucTieu = giuMaGv ?? _maGvDangChon;
-        int co = int.Parse(cboCoGv.Text);
+        bool locTheoPhieu = chkChiTrongPhieu != null && chkChiTrongPhieu.Checked && _chiTietPhieu.Count > 0;
+        int co = locTheoPhieu ? 100 : int.Parse(cboCoGv.Text);
         var kq = await PhanCongBLL.LayGiaoVien(
-            _phien, _timGv, _locKhoa, _locBm, _locHk, _lop.MaBM, chkChiDangDay.Checked, trang, co);
+            _phien, _timGv, locTheoPhieu ? null : _locKhoa, locTheoPhieu ? _lop.MaBM : _locBm,
+            _locHk, _lop.MaBM, chkChiDangDay.Checked, locTheoPhieu ? 1 : trang, co);
         if (IsDisposed) return;
+
+        if (locTheoPhieu)
+        {
+            var maGvPhieu = _chiTietPhieu.Select(x => x.MaGV).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var dsLoc = kq.DanhSach.Where(g => maGvPhieu.Contains(g.MaGV)).ToList();
+            _trangGv = 1;
+            _cuoiGv = 1;
+            dgvGiaoVien.DataSource = dsLoc;
+            ChonTheoMa(mucTieu);
+            lblTrangGv.Text = $"Phiếu #{_maPhieuDuyet} · {dsLoc.Count} GV được duyệt";
+            if (dsLoc.Count == 0)
+                lblBao.Text = "Không tìm thấy giáo viên trong Phiếu khớp từ khóa tìm kiếm.";
+            else if (_banGoc == null)
+                CapNhatGvTuLuoi();
+            return;
+        }
 
         _trangGv = kq.Trang;
         _cuoiGv = kq.Tong == 0 ? 1 : (kq.Tong - 1) / co + 1;
@@ -123,17 +229,79 @@ public partial class FrmPhanCongGiaoVien : Form
         var gv = GiaoVienChon;
         if (gv == null) return;
         _maGvDangChon = gv.MaGV;
-        txtGiaoVien.Text = $"{gv.MaGV} · {gv.HoTen} · {gv.ChucVu} ({gv.TaiGiangDay} tiết)";
+        var ct = _chiTietPhieu.FirstOrDefault(x => string.Equals(x.MaGV, gv.MaGV, StringComparison.OrdinalIgnoreCase));
+        if (ct != null && _banGoc == null)
+        {
+            txtGiaoVien.Text = $"{gv.MaGV} · {gv.HoTen} · Phiếu #{_maPhieuDuyet}: {ct.VaiTro} ({ct.SoTietPhanCong} tiết)";
+            cboVaiTro.SelectedItem = ct.VaiTro;
+            nudSoTiet.Value = Math.Clamp(ct.SoTietPhanCong, 1, 500);
+        }
+        else
+        {
+            txtGiaoVien.Text = $"{gv.MaGV} · {gv.HoTen} · {gv.ChucVu} ({gv.TaiGiangDay} tiết)";
+        }
     }
 
     private void CapNhatNut()
     {
         bool coGv = !string.IsNullOrEmpty(_maGvDangChon);
         btnXacNhan.Enabled = !_ban && coGv;
+        if (btnGanCaPhieu != null)
+            btnGanCaPhieu.Enabled = !_ban && _banGoc == null && _chiTietPhieu.Count > 0;
         btnGoiY.Enabled = !_ban;
         btnTimGv.Enabled = !_ban;
         btnDauGv.Enabled = btnTruocGv.Enabled = !_ban && _trangGv > 1;
         btnSauGv.Enabled = btnCuoiGv.Enabled = !_ban && _trangGv < _cuoiGv;
+    }
+
+    private async void GanCaPhieu_Click(object? sender, EventArgs e)
+    {
+        if (_ban || _banGoc != null || _chiTietPhieu.Count == 0) return;
+        string danhSach = string.Join("\n", _chiTietPhieu.Select(x => $"• {x.MaGV} · {x.HoTenGV} — {x.VaiTro} · {x.SoTietPhanCong} tiết"));
+        if (MessageBox.Show(this,
+            $"Gán toàn bộ {_chiTietPhieu.Count} dòng từ Phiếu #{_maPhieuDuyet} cho lớp {_lop.MaLHP} ({_lop.TenMH})?\n\n{danhSach}",
+            "Xác nhận gán theo Phiếu", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            return;
+
+        await ThucHien(async () =>
+        {
+            int daGan = 0;
+            var thanhCong = new List<string>();
+            var boQua = new List<string>();
+            KetQuaPhanCong? kqCuoi = null;
+            DateTime ngay = dtpNgay.Value.Date;
+
+            foreach (var ct in _chiTietPhieu)
+            {
+                try
+                {
+                    kqCuoi = await PhanCongBLL.Giao(_phien, _lop.MaLHP, ct.MaGV, ct.VaiTro, ct.SoTietPhanCong, ngay);
+                    daGan++;
+                    thanhCong.Add($"• #{kqCuoi.MaPC} — {ct.MaGV} · {ct.HoTenGV} ({ct.VaiTro}, {ct.SoTietPhanCong} tiết)");
+                }
+                catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException)
+                {
+                    boQua.Add($"• {ct.MaGV} · {ct.HoTenGV} ({ct.VaiTro}): {ex.Message}");
+                }
+            }
+
+            if (daGan == 0)
+            {
+                lblBao.ForeColor = MilitaryTheme.Danger;
+                lblBao.Text = boQua.Count > 0 ? boQua[0] : "Không thể gán phân công nào từ Phiếu.";
+                return;
+            }
+
+            KetQuaDaLuu = kqCuoi;
+            ThongBaoKetQua = $"Đã gán {daGan}/{_chiTietPhieu.Count} phân công từ Phiếu #{_maPhieuDuyet} cho lớp {_lop.MaLHP}.";
+            ChiTietKetQua =
+                $"Đã gán thành công {daGan}/{_chiTietPhieu.Count} phân công từ Phiếu #{_maPhieuDuyet} cho lớp {_lop.MaLHP} ({_lop.TenMH}):\n\n" +
+                string.Join("\n", thanhCong) +
+                (boQua.Count > 0 ? $"\n\nCác dòng bỏ qua ({boQua.Count}):\n" + string.Join("\n", boQua) : "") +
+                (kqCuoi != null ? $"\n\nTiến độ lớp sau lưu: Giảng chính {kqCuoi.TietGiangChinh}/{_lop.SoTietYeuCau} tiết · Trợ giảng {kqCuoi.TietTroGiang} tiết · Còn thiếu {kqCuoi.SoTietConLai} tiết." : "");
+            DialogResult = DialogResult.OK;
+            Close();
+        });
     }
 
     private void FormatGiaoVien(object? sender, DataGridViewCellFormattingEventArgs e)
@@ -179,10 +347,11 @@ public partial class FrmPhanCongGiaoVien : Form
     {
         if (e.RowIndex < 0 || _ban || GiaoVienChon == null) return;
         CapNhatGvTuLuoi();
-        if (_banGoc == null && _lop.SoTietConLai > 0)
+        bool coTrongPhieu = _chiTietPhieu.Any(x => string.Equals(x.MaGV, GiaoVienChon.MaGV, StringComparison.OrdinalIgnoreCase));
+        if (_banGoc == null && !coTrongPhieu && _lop.SoTietConLai > 0)
             nudSoTiet.Value = Math.Clamp(_lop.SoTietConLai, 1, 500);
         lblBao.ForeColor = MilitaryTheme.Primary;
-        lblBao.Text = $"Đã chọn {GiaoVienChon.HoTen} ({GiaoVienChon.ChucVu}) — kiểm tra số tiết rồi bấm \"{btnXacNhan.Text}\".";
+        lblBao.Text = $"Đã chọn {GiaoVienChon.HoTen} ({cboVaiTro.Text} · {(int)nudSoTiet.Value} tiết) — bấm \"{btnXacNhan.Text}\".";
         nudSoTiet.Focus();
     }
 

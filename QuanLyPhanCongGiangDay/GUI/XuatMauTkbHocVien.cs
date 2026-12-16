@@ -11,7 +11,7 @@ internal static class XuatMauTkbHocVien
 
     public static int DemTrangIn(DuLieuMauTkbHocVien dl, CaMauTkb ca) => MauTkbBLL.TaoDanhSachTrangIn(dl, ca).Count;
 
-    public static PrintDocument TaoTaiLieuIn(DuLieuMauTkbHocVien dl, CaMauTkb ca, string nguoiLap)
+    public static PrintDocument TaoTaiLieuIn(DuLieuMauTkbHocVien dl, CaMauTkb ca, string nguoiLap, string? tenMayIn = null)
     {
         if (dl.DanhSachLop.Count == 0)
             throw new InvalidOperationException("Không có lớp chuyên ngành nào có dữ liệu trong học kỳ để kết xuất.");
@@ -23,14 +23,19 @@ internal static class XuatMauTkbHocVien
                 : "Không có trang thời khóa biểu nào khớp chế độ đã chọn.");
 
         var doc = new PrintDocument { DocumentName = $"TKB_HocVien_{dl.MaHK}" };
+        if (!string.IsNullOrWhiteSpace(tenMayIn))
+            doc.PrinterSettings.PrinterName = tenMayIn;
         doc.DefaultPageSettings.Landscape = false;
         doc.DefaultPageSettings.Margins = new Margins(26, 26, 20, 20);
-        foreach (PaperSize ps in doc.PrinterSettings.PaperSizes)
+        if (doc.PrinterSettings.IsValid)
         {
-            if (ps.Kind == PaperKind.A4)
+            foreach (PaperSize ps in doc.PrinterSettings.PaperSizes)
             {
-                doc.DefaultPageSettings.PaperSize = ps;
-                break;
+                if (ps.Kind == PaperKind.A4)
+                {
+                    doc.DefaultPageSettings.PaperSize = ps;
+                    break;
+                }
             }
         }
 
@@ -82,12 +87,18 @@ internal static class XuatMauTkbHocVien
         if (!string.IsNullOrEmpty(thuMuc)) Directory.CreateDirectory(thuMuc);
         if (File.Exists(duongDanPdf)) File.Delete(duongDanPdf);
 
-        using var doc = TaoTaiLieuIn(dl, ca, nguoiLap);
-        doc.PrinterSettings.PrinterName = MayInPdf;
+        using var doc = TaoTaiLieuIn(dl, ca, nguoiLap, MayInPdf);
         doc.PrinterSettings.PrintToFile = true;
         doc.PrinterSettings.PrintFileName = duongDanPdf;
         doc.PrintController = new StandardPrintController();
         doc.Print();
+
+        for (int i = 0; i < 25; i++)
+        {
+            if (File.Exists(duongDanPdf) && new FileInfo(duongDanPdf).Length > 0)
+                return;
+            Thread.Sleep(100);
+        }
 
         if (!File.Exists(duongDanPdf) || new FileInfo(duongDanPdf).Length == 0)
             throw new IOException("Không tạo được tệp PDF thời khóa biểu.");
@@ -268,6 +279,20 @@ internal static class XuatMauTkbHocVien
         }
     }
 
+    private static string RutGonMaLhpHienThi(string maLhp)
+    {
+        if (string.IsNullOrWhiteSpace(maLhp)) return "";
+        int idx = maLhp.IndexOf('_');
+        if (idx > 0)
+        {
+            string hauTo = maLhp[(idx + 1)..];
+            // Ẩn hậu tố học kỳ/khóa (VD: _271, _2728, _HK1, _K60) trên lưới tuần cho gọn, giữ nguyên hậu tố nhóm (_N02)
+            if (!hauTo.StartsWith("N", StringComparison.OrdinalIgnoreCase))
+                return maLhp[..idx];
+        }
+        return maLhp;
+    }
+
     private static string TaoNhanO(List<BuoiThoiKhoaBieu>? muc)
     {
         if (muc == null || muc.Count == 0) return "";
@@ -275,10 +300,12 @@ internal static class XuatMauTkbHocVien
         {
             var b = muc[0];
             string nhan = b.TrangThai == "Thi" ? "[THI] " : b.TrangThai == "Nghỉ" ? "[NGHỈ] " : "";
-            string ghiChu = string.Equals(b.TrangThai, "Bình thường", StringComparison.OrdinalIgnoreCase)
-                ? RutGon(b.TenMH, 22)
-                : $"{b.TrangThai} · {RutGon(b.TenMH, 16)}";
-            return $"{nhan}{b.MaLHP}\n{b.MaPhong} · {ghiChu}";
+            string tenMon = RutGon(b.TenMH, 22);
+            string maGoiNho = RutGonMaLhpHienThi(b.MaLHP);
+            string dong2 = string.Equals(b.TrangThai, "Bình thường", StringComparison.OrdinalIgnoreCase)
+                ? $"{b.MaPhong} · {maGoiNho}"
+                : $"{b.MaPhong} · {b.TrangThai}";
+            return $"{nhan}{tenMon}\n{dong2}";
         }
 
         const int toiDa = 3;
@@ -289,7 +316,7 @@ internal static class XuatMauTkbHocVien
             var b = muc[i];
             if (i > 0) sb.Append('\n');
             string nhan = b.TrangThai == "Thi" ? "[THI] " : "";
-            sb.Append($"{nhan}{b.MaLHP} ({b.MaPhong})");
+            sb.Append($"{nhan}{RutGon(b.TenMH, 18)} ({b.MaPhong})");
         }
         if (muc.Count > toiDa)
             sb.Append($"\n+{muc.Count - toiDa} lớp khác…");

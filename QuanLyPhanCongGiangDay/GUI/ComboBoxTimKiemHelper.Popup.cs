@@ -162,7 +162,9 @@ internal static partial class ComboBoxTimKiemHelper
             st.Popup = popup;
         }
 
-        int rongPopup = Math.Clamp(st.DoRongPopup, Math.Max(cbo.Width, 220), 560);
+        int toiThieu = Math.Max(cbo.Width, 220);
+        int toiDa = Math.Max(toiThieu, 560);
+        int rongPopup = Math.Clamp(st.DoRongPopup, toiThieu, toiDa);
         int soHien = Math.Min(MaxPopupItems, st.KetQuaLoc.Count);
 
         popup.Items.Clear();

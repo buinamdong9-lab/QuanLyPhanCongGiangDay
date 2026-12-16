@@ -20,7 +20,7 @@ internal static class MauTkbHocVienRenderer
         using var pDam = new Pen(Color.Black, 1.35F);
         using var pLuoi = new Pen(Color.FromArgb(85, 85, 85), 0.55F);
 
-        float y = VeDauTrang(g, v, dl, trang, fMeta, fTieuDe, pDen);
+        float y = VeDauTrang(g, v, dl, trang, fMeta, fTieuDe, fNho, pDen);
         float yFooter = v.Bottom - 16F;
         g.DrawLine(pLuoi, v.Left, yFooter, v.Right, yFooter);
         using var sfRight = new StringFormat { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Near };
@@ -46,24 +46,25 @@ internal static class MauTkbHocVienRenderer
     }
 
     private static float VeDauTrang(
-        Graphics g, Rectangle v, DuLieuMauTkbHocVien dl, TrangInMauTkb trang, Font fMeta, Font fTieuDe, Pen pDen)
+        Graphics g, Rectangle v, DuLieuMauTkbHocVien dl, TrangInMauTkb trang, Font fMeta, Font fTieuDe, Font fNho, Pen pDen)
     {
         TrangTkbLop lop = trang.Lop;
         using var sfCenter = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
         using var sfRight = new StringFormat { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Near };
+        using var sfRightCenter = new StringFormat { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Center };
         float y = v.Top;
         g.DrawString("BỘ QUỐC PHÒNG", fMeta, Brushes.Black, v.Left, y);
         g.DrawString("HỌC VIỆN KỸ THUẬT QUÂN SỰ", fMeta, Brushes.Black, new RectangleF(v.Left, y, v.Width, 16F), sfRight);
         y += 16F;
         g.DrawLine(pDen, v.Left, y, v.Right, y);
         y += 4F;
-        string tieuDe = trang.LaDungKip ? "THỜI KHÓA BIỂU (ĐÚNG KÍP)" : "THỜI KHÓA BIỂU (TRÁI KÍP)";
-        g.DrawString(tieuDe, fTieuDe, Brushes.Black, new RectangleF(v.Left, y, v.Width, 20F), sfCenter);
+        g.DrawString("THỜI KHÓA BIỂU", fTieuDe, Brushes.Black, new RectangleF(v.Left, y, v.Width, 20F), sfCenter);
+        string kyHieuKip = trang.LaDungKip ? "(ĐK)" : "(TK)";
+        g.DrawString(kyHieuKip, fNho, Brushes.DimGray, new RectangleF(v.Left, y, v.Width, 20F), sfRightCenter);
         y += 22F;
 
         string nhanCa = trang.LaBuoiSang ? "Buổi sáng (Tiết 1–6)" : "Buổi chiều (Tiết 7–12)";
-        string nhanKip = trang.LaDungKip ? "Đúng kíp" : "Trái kíp";
-        g.DrawString($"Học kỳ: {dl.TenHK} - {nhanCa} · {nhanKip}", fMeta, Brushes.Black, v.Left, y);
+        g.DrawString($"Học kỳ: {dl.TenHK} - {nhanCa}", fMeta, Brushes.Black, v.Left, y);
         g.DrawString($"Lớp: {lop.MaLCN} - {lop.TenLCN}", fMeta, Brushes.Black, new RectangleF(v.Left, y, v.Width, 15F), sfRight);
         y += 14F;
         g.DrawString($"Năm học: {dl.NamHoc}", fMeta, Brushes.Black, v.Left, y);
