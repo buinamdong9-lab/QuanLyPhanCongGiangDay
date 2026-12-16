@@ -19,6 +19,7 @@ public partial class FrmPhanCongGiaoVien : Form
     private List<ChiTietPhieuPc> _chiTietPhieu = [];
     private CheckBox chkChiTrongPhieu = null!;
     private Button btnGanCaPhieu = null!;
+    private readonly ToolTip _tip = new();
 
     internal KetQuaPhanCong? KetQuaDaLuu { get; private set; }
     internal string ThongBaoKetQua { get; private set; } = "";
@@ -95,12 +96,15 @@ public partial class FrmPhanCongGiaoVien : Form
 
     private void KhoiTaoDieuKhienPhieu()
     {
+        txtTimGv.Width = 205;
+        pnlTimGv.WrapContents = false;
+
         chkChiTrongPhieu = new CheckBox
         {
             AutoSize = true,
             Anchor = AnchorStyles.Left,
-            Text = "Chỉ GV trong Phiếu đã duyệt",
-            Margin = new Padding(8, 8, 6, 4),
+            Text = "Chỉ GV trong Phiếu",
+            Margin = new Padding(10, 8, 4, 4),
             Enabled = false,
             Checked = false
         };
@@ -111,11 +115,17 @@ public partial class FrmPhanCongGiaoVien : Form
         };
         pnlTimGv.Controls.Add(chkChiTrongPhieu);
 
+        lblBao.AutoSize = false;
+        lblBao.Dock = DockStyle.Fill;
+        lblBao.Height = 24;
+        lblBao.AutoEllipsis = true;
+        lblBao.TextAlign = ContentAlignment.MiddleLeft;
+
         btnGanCaPhieu = new Button
         {
             AutoSize = true,
+            MinimumSize = new Size(0, btnXacNhan.Height),
             Text = "Gán toàn bộ theo Phiếu",
-            Height = 40,
             Margin = new Padding(0, 3, 8, 3),
             Visible = false
         };
@@ -160,14 +170,17 @@ public partial class FrmPhanCongGiaoVien : Form
 
         if (coPhieu)
         {
-            var tomTat = string.Join("  |  ", _chiTietPhieu.Select(x => $"{x.MaGV} {x.HoTenGV} ({x.VaiTro} · {x.SoTietPhanCong} tiết)"));
+            var tomTatDayDu = string.Join("\n", _chiTietPhieu.Select(x => $"• {x.MaGV} · {x.HoTenGV} ({x.VaiTro} · {x.SoTietPhanCong} tiết)"));
+            var dsNgan = string.Join(", ", _chiTietPhieu.Select(x => $"{x.MaGV} ({x.VaiTro}: {x.SoTietPhanCong}t)"));
             lblBao.ForeColor = MilitaryTheme.Primary;
-            lblBao.Text = $"Phiếu #{_maPhieuDuyet} (Đã duyệt): {tomTat}";
+            lblBao.Text = $"Phiếu #{_maPhieuDuyet} (Đã duyệt): {dsNgan}";
+            _tip.SetToolTip(lblBao, $"Phiếu #{_maPhieuDuyet} (Đã duyệt):\n{tomTatDayDu}");
         }
         else if (_banGoc == null)
         {
             lblBao.ForeColor = MilitaryTheme.Danger;
             lblBao.Text = "Chưa có Phiếu phân công Đã duyệt cho môn học này trong học kỳ.";
+            _tip.SetToolTip(lblBao, "");
         }
     }
 
@@ -178,16 +191,22 @@ public partial class FrmPhanCongGiaoVien : Form
         if (string.IsNullOrEmpty(_phien.MaND)) return;
         string? mucTieu = giuMaGv ?? _maGvDangChon;
         bool locTheoPhieu = chkChiTrongPhieu != null && chkChiTrongPhieu.Checked && _chiTietPhieu.Count > 0;
-        int co = locTheoPhieu ? 100 : int.Parse(cboCoGv.Text);
-        var kq = await PhanCongBLL.LayGiaoVien(
-            _phien, _timGv, locTheoPhieu ? null : _locKhoa, locTheoPhieu ? _lop.MaBM : _locBm,
-            _locHk, _lop.MaBM, chkChiDangDay.Checked, locTheoPhieu ? 1 : trang, co);
-        if (IsDisposed) return;
-
         if (locTheoPhieu)
         {
             var maGvPhieu = _chiTietPhieu.Select(x => x.MaGV).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var dsLoc = kq.DanhSach.Where(g => maGvPhieu.Contains(g.MaGV)).ToList();
+            var dsLoc = new List<GiaoVienPhanCong>();
+            var kq1 = await PhanCongBLL.LayGiaoVien(
+                _phien, _timGv, null, null, _locHk, _lop.MaBM, chkChiDangDay.Checked, 1, 100);
+            if (IsDisposed) return;
+            dsLoc.AddRange(kq1.DanhSach.Where(g => maGvPhieu.Contains(g.MaGV)));
+            long tongTrang = kq1.Tong == 0 ? 1 : (kq1.Tong - 1) / 100 + 1;
+            for (long p = 2; p <= tongTrang && dsLoc.Count < maGvPhieu.Count; p++)
+            {
+                var kqP = await PhanCongBLL.LayGiaoVien(
+                    _phien, _timGv, null, null, _locHk, _lop.MaBM, chkChiDangDay.Checked, p, 100);
+                if (IsDisposed) return;
+                dsLoc.AddRange(kqP.DanhSach.Where(g => maGvPhieu.Contains(g.MaGV)));
+            }
             _trangGv = 1;
             _cuoiGv = 1;
             dgvGiaoVien.DataSource = dsLoc;
@@ -199,6 +218,11 @@ public partial class FrmPhanCongGiaoVien : Form
                 CapNhatGvTuLuoi();
             return;
         }
+
+        int co = int.Parse(cboCoGv.Text);
+        var kq = await PhanCongBLL.LayGiaoVien(
+            _phien, _timGv, _locKhoa, _locBm, _locHk, _lop.MaBM, chkChiDangDay.Checked, trang, co);
+        if (IsDisposed) return;
 
         _trangGv = kq.Trang;
         _cuoiGv = kq.Tong == 0 ? 1 : (kq.Tong - 1) / co + 1;

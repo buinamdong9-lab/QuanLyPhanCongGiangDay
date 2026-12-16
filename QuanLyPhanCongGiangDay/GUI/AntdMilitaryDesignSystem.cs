@@ -333,15 +333,19 @@ internal static class AntdMilitaryDesignSystem
         {
             case "btnDau":
             case "btnDauLop":
+            case "btnDauGv":
                 svg = SvgTrangDau; ten = "Trang đầu"; return true;
             case "btnTruoc":
             case "btnTruocLop":
+            case "btnTruocGv":
                 svg = SvgTrangTruoc; ten = "Trang trước"; return true;
             case "btnSau":
             case "btnSauLop":
+            case "btnSauGv":
                 svg = SvgTrangSau; ten = "Trang sau"; return true;
             case "btnCuoi":
             case "btnCuoiLop":
+            case "btnCuoiGv":
                 svg = SvgTrangCuoi; ten = "Trang cuối"; return true;
             default:
                 svg = ""; ten = ""; return false;
