@@ -1,4 +1,4 @@
-using QuanLyPhanCongGiangDay.BLL;
+﻿using QuanLyPhanCongGiangDay.BLL;
 using QuanLyPhanCongGiangDay.DTO;
 
 namespace QuanLyPhanCongGiangDay.GUI;
@@ -28,10 +28,21 @@ public partial class UcLichGiangDay : UserControl
     internal async Task MoAsync(Phien phien)
     {
         _phien = phien;
+        btnAuto.Visible=phien.VaiTro=="Admin";
         bool coThemHuy = LichBLL.CoQuyenThemHuy(phien);
         btnThem.Visible = btnHuy.Visible = coThemHuy;
         CapNhatNut();
         await ThucHien(TaiLai);
+    }
+
+    private async void LapTuDong(object? sender, EventArgs e)
+    {
+        if(_phien?.VaiTro!="Admin"||_ban)return;
+        await ThucHien(async ()=>{
+            var d=await DAL.ToiUuDAL.Doc(_phien);
+            using var f=new FrmToiUu(_phien,d);
+            if(f.ShowDialog(this)==DialogResult.OK)await TaiLai();
+        });
     }
 
     private LichGiangDay? BuoiChon => dgvDanhSach.CurrentRow?.DataBoundItem as LichGiangDay;

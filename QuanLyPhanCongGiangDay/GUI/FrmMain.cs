@@ -1,4 +1,4 @@
-using QuanLyPhanCongGiangDay.BLL;
+﻿using QuanLyPhanCongGiangDay.BLL;
 using QuanLyPhanCongGiangDay.DTO;
 
 namespace QuanLyPhanCongGiangDay.GUI;
@@ -27,7 +27,7 @@ public partial class FrmMain : Form
         bool laAdmin = NguoiDungBLL.CoQuyenQuanLy(phien);
         bool coThongKe = ThongKeBLL.CoQuyen(phien);
         lblDanhMuc.Visible = laAdmin || BoMonBLL.CoQuyen(phien) || MonHocBLL.CoQuyen(phien) || GiaoVienBLL.CoQuyen(phien);
-        lblDaoTao.Visible = laAdmin || coThongKe || PhanCongBLL.CoQuyen(phien);
+        lblDaoTao.Visible = laAdmin || coThongKe || PhieuBBll.ChoPhep(phien.VaiTro,"Doc");
         btnNhatKy.Visible = btnNguoiDung.Visible = laAdmin;
         lblHeThong.Visible = laAdmin;
 
@@ -36,7 +36,7 @@ public partial class FrmMain : Form
         btnPhanCong.Visible = phien.VaiTro is "Admin" or "Chủ nhiệm bộ môn";
         btnPhanCong.Text = "Phân công giảng dạy";
         btnPhieuPhanCong.Visible = phien.VaiTro is "Admin" or "Trưởng khoa";
-        btnPhieuPhanCong.Text = "Phiếu phân công";
+        btnPhieuPhanCong.Text = laAdmin ? "Sổ phiếu" : "Phiếu phân công";
         btnLopHocPhan.Visible = LopHocPhanBLL.CoQuyen(phien);
         btnLopChuyenNganh.Visible = LopChuyenNganhBLL.CoQuyen(phien);
         btnPhongHoc.Visible = PhongHocBLL.CoQuyen(phien);
@@ -51,7 +51,8 @@ public partial class FrmMain : Form
         lblKetNoi.Text = "SQL Server · Đã xác thực";
         lblPhienBan.Text = $"Phiên bản {typeof(FrmMain).Assembly.GetName().Version?.ToString(3)}";
         pnlContent.TrangThaiKetNoi += (_, trangThai) => lblKetNoi.Text = trangThai;
-        ucPhieuPhanCong.YeuCauMoLopHocPhan += (_, _) => LopHocPhan_Click(this, EventArgs.Empty);
+        ucPhieuPhanCong.SoPhieu = true;
+        Text = "MTA-TMS B  |  " + Text;
     }
 
     private async void FrmMain_Shown(object? sender, EventArgs e)

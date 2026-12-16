@@ -1,0 +1,7 @@
+SoLopMoi   
+-----------
+          0
+SoLopMoi   
+-----------
+          0
+PASS

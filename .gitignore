@@ -1,32 +1,21 @@
-# Visual Studio / IDE
+﻿**/bin/
+**/obj/
 .vs/
-.idea/
-.vscode/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-
-# Build outputs
-[Bb]in/
-[Oo]bj/
-
-# Test results & coverage
+ChayThu/
 TestResults/
-*.trx
-*.coverage
-*.coveragexml
-
-# Logs, temp & database binary/backup files
-*.log
-*.tmp
+docs/LichSu/
 *.bak
 *.mdf
 *.ldf
-*.ndf
-
-# OS generated files
-Thumbs.db
-Desktop.ini
-~$*.doc
-~$*.docx
+*.zip
+*.user
+*.suo
+*.log
+*.trx
+~$*
+__pycache__/
+*.pyc
+docs/PreviewPhieu/
+docs/UI*.png
+.env
+.env.*

@@ -1,0 +1,6 @@
+﻿Test run for .\QuanLyPhanCongGiangDay.Tests\bin\Release\net10.0-windows\QuanLyPhanCongGiangDay.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+WARNING: Overwriting results file: .\docs\Final.trx
+Results File: .\docs\Final.trx
+
+Passed!  - Failed:     0, Passed:   182, Skipped:     0, Total:   182, Duration: 1 m 1 s - QuanLyPhanCongGiangDay.Tests.dll (net10.0)

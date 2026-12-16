@@ -1,0 +1,2 @@
+Msg 51141, Level 16, State 1, Server dongbui\SQLEXPRESS, Line 6
+Còn lớp ghép khác khóa hoặc khoa quản lý.

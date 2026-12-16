@@ -1,0 +1,9 @@
+PASS Incomplete proposal stays visible
+PASS Main and assistant assignments
+PASS Approval does not deploy
+PASS Admin deployment matches approved rows
+PASS Scheduled shared teaching
+PASS Saved exactly one session per room and time
+PASS Additional teachers tracked separately
+PASS Assistant visible in weekly schedule
+18 assignments / 160 sessions / 0 warnings

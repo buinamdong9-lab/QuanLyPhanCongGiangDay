@@ -1,4 +1,4 @@
-namespace QuanLyPhanCongGiangDay.GUI;
+﻿namespace QuanLyPhanCongGiangDay.GUI;
 
 partial class UcPhongHoc
 {
@@ -274,6 +274,7 @@ partial class UcPhongHoc
         nudSucChua.Location = new Point(116, 41);
         nudSucChua.Maximum = new decimal(new int[] { int.MaxValue, 0, 0, 0 });
         nudSucChua.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+        nudSucChua.Font = new Font("Segoe UI", 12F);
         nudSucChua.Name = "nudSucChua";
         nudSucChua.Size = new Size(369, 32);
         nudSucChua.TabIndex = 5;

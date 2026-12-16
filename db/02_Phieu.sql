@@ -1,0 +1,47 @@
+﻿CREATE TABLE PHIEUPHANCONG(
+ MaPhieu int IDENTITY PRIMARY KEY, MaHK varchar(10) NOT NULL REFERENCES HOCKY, MaBM varchar(20) NOT NULL REFERENCES BOMON,
+ TrangThai nvarchar(30) NOT NULL DEFAULT N'Chờ phân công' CHECK(TrangThai IN (N'Chờ phân công',N'Đang phân công',N'Chờ duyệt',N'Cần chỉnh sửa',N'Đã duyệt',N'Đã triển khai')),
+ LoaiPhieu nvarchar(15) NOT NULL CHECK(LoaiPhieu IN(N'Chính',N'Bổ sung')), HanNop date, GhiChu nvarchar(300),
+ NguoiTao varchar(10) NOT NULL REFERENCES NGUOIDUNG, NgayTao datetime2 DEFAULT sysdatetime(),
+ NguoiNop varchar(10) REFERENCES NGUOIDUNG, NgayNop datetime2,
+ NguoiDuyet varchar(10) REFERENCES NGUOIDUNG, NgayDuyet datetime2,
+ NguoiTrienKhai varchar(10) REFERENCES NGUOIDUNG, NgayTrienKhai datetime2,
+ LyDoTraLai nvarchar(300), PhienBan rowversion);
+CREATE UNIQUE INDEX UQ_Chinh ON PHIEUPHANCONG(MaHK,MaBM) WHERE LoaiPhieu=N'Chính';
+CREATE TABLE CHITIET_PHIEUPHANCONG(
+ MaCT int IDENTITY PRIMARY KEY, MaPhieu int NOT NULL REFERENCES PHIEUPHANCONG,
+ MaLHP varchar(15) NOT NULL REFERENCES LOPHOCPHAN, MaGV varchar(10) REFERENCES GIAOVIEN,
+ VaiTro nvarchar(20) CHECK(VaiTro IN(N'Giảng chính',N'Trợ giảng')),SoTietPhanCong int CHECK(SoTietPhanCong>0),
+ SoTietKhiDuyet int,GhiChu nvarchar(200),
+ CHECK((MaGV IS NULL AND VaiTro IS NULL AND SoTietPhanCong IS NULL) OR (MaGV IS NOT NULL AND VaiTro IS NOT NULL AND SoTietPhanCong IS NOT NULL)));
+CREATE UNIQUE INDEX UQ_LopGV ON CHITIET_PHIEUPHANCONG(MaLHP,MaGV);
+CREATE TABLE YEUCAUDIEUCHINH(
+ MaYC int IDENTITY PRIMARY KEY,MaLHP varchar(15) NOT NULL REFERENCES LOPHOCPHAN,
+ NguoiDeNghi varchar(10) NOT NULL REFERENCES NGUOIDUNG,NgayDeNghi datetime2 DEFAULT sysdatetime(),
+ LyDo nvarchar(300) NOT NULL,TrangThai nvarchar(30) DEFAULT N'Chờ duyệt' NOT NULL CHECK(TrangThai IN(N'Chờ duyệt',N'Đã duyệt',N'Từ chối')),
+ NguoiDuyet varchar(10) REFERENCES NGUOIDUNG,NgayDuyet datetime2,LyDoTuChoi nvarchar(300),
+ PhienBanGoc int NOT NULL, PhienBan rowversion);
+CREATE UNIQUE INDEX UQ_YC ON YEUCAUDIEUCHINH(MaLHP) WHERE TrangThai=N'Chờ duyệt';
+CREATE TABLE CHITIET_DIEUCHINH(
+ MaCTDC int IDENTITY PRIMARY KEY, MaYC int NOT NULL REFERENCES YEUCAUDIEUCHINH,
+ MaPCCu int REFERENCES PHANCONGGIANGDAY,MaGV varchar(10) NOT NULL REFERENCES GIAOVIEN,
+ VaiTro nvarchar(20) NOT NULL CHECK(VaiTro IN(N'Giảng chính',N'Trợ giảng')),SoTietPhanCong int NOT NULL CHECK(SoTietPhanCong>0));
+ALTER TABLE PHANCONGGIANGDAY ADD MaCT int REFERENCES CHITIET_PHIEUPHANCONG,
+ MaCTDieuChinh int REFERENCES CHITIET_DIEUCHINH, KetThucHieuLuc datetime2,PhienBan rowversion;
+GO
+ALTER TABLE PHANCONGGIANGDAY ADD CONSTRAINT CK_Nguon CHECK ((MaCT IS NULL AND MaCTDieuChinh IS NOT NULL) OR (MaCT IS NOT NULL AND MaCTDieuChinh IS NULL));
+CREATE UNIQUE INDEX UQ_NguonPhieu ON PHANCONGGIANGDAY(MaCT) WHERE MaCT IS NOT NULL;
+CREATE UNIQUE INDEX UQ_NguonDC ON PHANCONGGIANGDAY(MaCTDieuChinh) WHERE MaCTDieuChinh IS NOT NULL;
+GO
+CREATE TRIGGER trg_B_KhoaLop ON LOPHOCPHAN AFTER UPDATE AS
+IF EXISTS(SELECT 1 FROM inserted i JOIN deleted d ON i.MaLHP=d.MaLHP JOIN CHITIET_PHIEUPHANCONG c ON c.MaLHP=i.MaLHP
+ WHERE i.MaHK<>d.MaHK OR i.MaMH<>d.MaMH)
+ THROW 51001,N'Lớp đã có trên phiếu, không thể đổi học kỳ hoặc môn.',1;
+GO
+CREATE TRIGGER trg_B_KhoaPhieu ON CHITIET_PHIEUPHANCONG AFTER INSERT,UPDATE,DELETE AS
+BEGIN
+ IF EXISTS(SELECT 1 FROM (SELECT MaPhieu FROM inserted UNION SELECT MaPhieu FROM deleted) d JOIN PHIEUPHANCONG p ON p.MaPhieu=d.MaPhieu WHERE p.TrangThai IN(N'Đã duyệt',N'Đã triển khai'))
+ THROW 51001,N'Phiếu đã duyệt được khóa.',1;
+ IF EXISTS(SELECT 1 FROM inserted i JOIN CHITIET_PHIEUPHANCONG c WITH(UPDLOCK,HOLDLOCK) ON i.MaLHP=c.MaLHP WHERE i.MaPhieu<>c.MaPhieu)
+ THROW 51001,N'Lớp đã có trên phiếu khác.',1;
+END

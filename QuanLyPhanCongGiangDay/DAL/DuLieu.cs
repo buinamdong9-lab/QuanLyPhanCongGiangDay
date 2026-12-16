@@ -1,4 +1,4 @@
-using System.Data;
+﻿using System.Data;
 using System.Text.Json;
 using Microsoft.Data.SqlClient;
 using QuanLyPhanCongGiangDay.DTO;
@@ -8,7 +8,7 @@ namespace QuanLyPhanCongGiangDay.DAL;
 internal static class DuLieu
 {
     private const string ChuoiMacDinh =
-        @"Server=.\SQLEXPRESS;Database=PhanCongGiangDay;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Pooling=True;Min Pool Size=2;Max Pool Size=64;Connect Timeout=5";
+        @"Server=.\SQLEXPRESS;Database=PhanCongGiangDay_Final;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Pooling=True;Min Pool Size=2;Max Pool Size=64;Connect Timeout=5";
 
     private static string? _duongDanCache;
     private static DateTime _thoiDiemGhiCache;
@@ -17,7 +17,16 @@ internal static class DuLieu
 
     internal static string LayChuoiKetNoi()
     {
-        string? env = Environment.GetEnvironmentVariable("MTA_TMS_CONNECTION_STRING");
+        string value = CauHinh();
+        var b = new SqlConnectionStringBuilder(value);
+        if (b.InitialCatalog is not ("PhanCongGiangDay_Final" or "PhanCongGiangDay_Final_Test") || b.AttachDBFilename.Length > 0)
+            throw new InvalidOperationException("Bản B chỉ sử dụng CSDL B hoặc B_Test.");
+        return value;
+    }
+
+    private static string CauHinh()
+    {
+        string? env = Environment.GetEnvironmentVariable("MTA_TMS_FINAL_CONNECTION_STRING");
         if (!string.IsNullOrWhiteSpace(env)) return env.Trim();
 
         string appSettingsPath = Path.Combine(AppContext.BaseDirectory, "appsettings.json");

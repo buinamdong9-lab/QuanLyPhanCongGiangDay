@@ -1,4 +1,4 @@
-namespace QuanLyPhanCongGiangDay.GUI;
+﻿namespace QuanLyPhanCongGiangDay.GUI;
 
 partial class UcGiaoVien
 {
@@ -260,6 +260,7 @@ partial class UcGiaoVien
         nudDinhMuc.Dock = DockStyle.Top;
         nudDinhMuc.Location = new Point(134, 155);
         nudDinhMuc.Maximum = new decimal(new int[] { int.MaxValue, 0, 0, 0 });
+        nudDinhMuc.Font = new Font("Segoe UI", 12F);
         nudDinhMuc.Name = "nudDinhMuc";
         nudDinhMuc.Size = new Size(410, 32);
         nudDinhMuc.TabIndex = 21;

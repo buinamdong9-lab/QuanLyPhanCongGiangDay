@@ -1,4 +1,4 @@
-using QuanLyPhanCongGiangDay.DAL;
+﻿using QuanLyPhanCongGiangDay.DAL;
 using QuanLyPhanCongGiangDay.DTO;
 
 namespace QuanLyPhanCongGiangDay.BLL;
@@ -7,7 +7,7 @@ internal static class GoiYDaoTaoBLL
 {
     private static void KiemTraQuyenPhanCong(Phien phien)
     {
-        if (!PhanCongBLL.CoQuyenDeXuat(phien)) throw new UnauthorizedAccessException("Bạn không có quyền nhận gợi ý phân công giáo viên.");
+        if (phien.VaiTro != "Admin") throw new UnauthorizedAccessException("Bạn không có quyền nhận gợi ý phân công giáo viên.");
     }
 
     private static void KiemTraQuyenLich(Phien phien)

@@ -1,4 +1,4 @@
-using System.Drawing.Drawing2D;
+﻿using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -360,6 +360,7 @@ internal static class AntdMilitaryDesignSystem
 
         nut.AutoSize = false;
         nut.Size = new Size(40, 34);
+        nut.Text = string.Empty; // Nút vẽ biểu tượng, tên truy cập ở AccessibleName.
         nut.Margin = new Padding(0, 2, 6, 2);
         nut.FlatStyle = FlatStyle.Flat;
         nut.FlatAppearance.BorderSize = 0;

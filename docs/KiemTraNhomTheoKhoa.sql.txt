@@ -1,0 +1,1 @@
+PASS: cohort, shared courses allowed, assignment, term, capacity, room, class, teacher

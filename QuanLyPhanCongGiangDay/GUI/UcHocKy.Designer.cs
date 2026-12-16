@@ -1,4 +1,4 @@
-namespace QuanLyPhanCongGiangDay.GUI;
+﻿namespace QuanLyPhanCongGiangDay.GUI;
 
 partial class UcHocKy
 {

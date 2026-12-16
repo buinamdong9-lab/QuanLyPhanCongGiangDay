@@ -1,0 +1,15 @@
+PASS edit remove restore audit
+PASS delete
+PASS recall
+PASS locked class
+PASS wrong role
+PASS other faculty
+PASS submitted
+PASS approved
+PASS deployed
+PASS delete draft
+PASS recall draft
+PASS empty
+PASS duplicate
+PASS foreign class
+PASS stale

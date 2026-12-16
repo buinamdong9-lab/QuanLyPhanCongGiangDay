@@ -1,4 +1,4 @@
-namespace QuanLyPhanCongGiangDay.GUI;
+﻿namespace QuanLyPhanCongGiangDay.GUI;
 
 partial class UcLichGiangDay
 {
@@ -17,6 +17,7 @@ partial class UcLichGiangDay
     private Button btnTim = null!;
     private Button btnMoi = null!;
     private FlowLayoutPanel pnlLenh = null!;
+    private Button btnAuto = null!;
     private Button btnThem = null!;
     private Button btnSua = null!;
     private Button btnHuy = null!;
@@ -75,6 +76,7 @@ partial class UcLichGiangDay
         btnTim = new Button();
         btnMoi = new Button();
         pnlLenh = new FlowLayoutPanel();
+        btnAuto = new Button();
         btnThem = new Button();
         btnSua = new Button();
         btnHuy = new Button();
@@ -308,6 +310,16 @@ partial class UcLichGiangDay
         // 
         pnlLenh.AutoSize = true;
         pnlLenh.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        btnAuto.Name = "btnAuto";
+        btnAuto.Text = "Tự động lập lịch";
+        btnAuto.AutoSize = true;
+        btnAuto.MinimumSize = new Size(152,38);
+        btnAuto.BackColor = Color.FromArgb(30,75,53);
+        btnAuto.ForeColor = Color.White;
+        btnAuto.FlatStyle = FlatStyle.Flat;
+        btnAuto.Visible = false;
+        btnAuto.Click+=LapTuDong;
+        pnlLenh.Controls.Add(btnAuto);
         pnlLenh.Controls.Add(btnThem);
         pnlLenh.Controls.Add(btnSua);
         pnlLenh.Controls.Add(btnHuy);

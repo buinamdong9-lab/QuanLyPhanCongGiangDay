@@ -1,0 +1,20 @@
+digraph B {
+graph [rankdir=TB, bgcolor="white",pad=0.38,nodesep=.35,ranksep=.38,fontname="Arial Bold",label="QUY TRÌNH PHÂN CÔNG VÀ LẬP LỊCH\n ",labelloc=t,fontsize=18,fontcolor="#173f32"];
+node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin=".2,.11",fillcolor="#f1f6f4",color="#4b7363",fontcolor="#19392f"];
+edge [fontname="Arial",fontsize=10,arrowsize=.6,color="#48645b"];
+f [label="KHOA\nGiao lớp học phần trên phiếu"];
+b [label="BỘ MÔN\nChọn giáo viên, vai trò và số tiết"];
+a [label="Tạo phương án tự động\nKiểm tra năng lực và định mức"];
+m [label="Nhập thủ công"];
+v [label="BỘ MÔN\nKiểm tra và nộp phiếu"];
+q [shape=diamond,label="Khoa duyệt?"];
+r [label="ADMIN\nKiểm tra và triển khai phiếu",fillcolor="#235541",fontcolor=white];
+pc [shape=cylinder,label="Phân công chính thức"];
+l [label="ADMIN\nLập lịch thủ công hoặc tự động"];
+t [label="Kiểm tra xung đột và xác nhận"];
+u [label="Thời khóa biểu và thống kê",fillcolor="#235541",fontcolor=white];
+s [label="BỘ MÔN\nĐề nghị điều chỉnh riêng"];
+z [shape=diamond,label="Khoa duyệt\nthay đổi?"];
+h [label="Giữ nguyên phân công"];
+f->b;b->a;b->m;m->v;a->v;v->q;q->r[label=" Duyệt"];q->b[label=" Trả lại"];r->pc;pc->l;l->t;t->u;pc->s;s->z;z->pc[label=" Cập nhật, giữ phiếu gốc"];z->h[label=" Từ chối"];
+}

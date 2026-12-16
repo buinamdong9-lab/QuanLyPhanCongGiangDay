@@ -1,4 +1,4 @@
-#pragma warning disable CS8600
+﻿#pragma warning disable CS8600
 namespace QuanLyPhanCongGiangDay.GUI;
 
 partial class FrmMain
@@ -45,8 +45,8 @@ partial class FrmMain
     private UcNguoiDung ucNguoiDung = null!;
     private UcThongKe ucThongKe = null!;
     private UcLichGiangDay ucLichGiangDay = null!;
-    private UcPhanCongGiangDay ucPhanCongGiangDay = null!;
-    private UcPhieuPhanCong ucPhieuPhanCong = null!;
+    private UcPhieuB ucPhanCongGiangDay = null!;
+    private UcPhieuB ucPhieuPhanCong = null!;
     private UcLopHocPhan ucLopHocPhan = null!;
     private UcLopChuyenNganh ucLopChuyenNganh = null!;
     private UcPhongHoc ucPhongHoc = null!;
@@ -105,8 +105,8 @@ partial class FrmMain
         ucTroLyAi = new UcTroLyAi();
         ucThongKe = new UcThongKe();
         ucLichGiangDay = new UcLichGiangDay();
-        ucPhanCongGiangDay = new UcPhanCongGiangDay();
-        ucPhieuPhanCong = new UcPhieuPhanCong();
+        ucPhanCongGiangDay = new UcPhieuB();
+        ucPhieuPhanCong = new UcPhieuB();
         ucLopHocPhan = new UcLopHocPhan();
         ucLopChuyenNganh = new UcLopChuyenNganh();
         ucPhongHoc = new UcPhongHoc();

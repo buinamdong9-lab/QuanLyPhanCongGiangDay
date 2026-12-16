@@ -1,0 +1,2 @@
+Cảnh báo điều kiện liên khoa. Xem kiểm tra độc lập KiemTraNhomTheoKhoa.sql.
+PASS: cohort, assignment, term, capacity, room, class, teacher

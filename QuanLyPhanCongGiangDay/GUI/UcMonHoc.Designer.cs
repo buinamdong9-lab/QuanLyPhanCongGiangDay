@@ -1,4 +1,4 @@
-namespace QuanLyPhanCongGiangDay.GUI;
+﻿namespace QuanLyPhanCongGiangDay.GUI;
 
 partial class UcMonHoc
 {
@@ -228,13 +228,13 @@ partial class UcMonHoc
         pnlNhap.RowStyles.Add(new RowStyle());
         pnlNhap.RowStyles.Add(new RowStyle());
         pnlNhap.RowStyles.Add(new RowStyle());
-        pnlNhap.Size = new Size(1065, 115);
+        pnlNhap.Size = new Size(1065, 118);
         pnlNhap.TabIndex = 2;
         // 
         // lblBoMon
         // 
         lblBoMon.AutoSize = true;
-        lblBoMon.Location = new Point(3, 76);
+        lblBoMon.Location = new Point(3, 78);
         lblBoMon.Name = "lblBoMon";
         lblBoMon.Size = new Size(163, 25);
         lblBoMon.TabIndex = 0;
@@ -246,7 +246,7 @@ partial class UcMonHoc
         cboBoMon.DisplayMember = "TenBM";
         cboBoMon.Dock = DockStyle.Top;
         cboBoMon.DropDownStyle = ComboBoxStyle.DropDownList;
-        cboBoMon.Location = new Point(172, 79);
+        cboBoMon.Location = new Point(172, 81);
         cboBoMon.Name = "cboBoMon";
         cboBoMon.Size = new Size(372, 33);
         cboBoMon.TabIndex = 1;
@@ -255,7 +255,7 @@ partial class UcMonHoc
         // lblTH
         // 
         lblTH.AutoSize = true;
-        lblTH.Location = new Point(550, 76);
+        lblTH.Location = new Point(550, 78);
         lblTH.Name = "lblTH";
         lblTH.Size = new Size(133, 25);
         lblTH.TabIndex = 2;
@@ -265,10 +265,11 @@ partial class UcMonHoc
         // 
         nudTH.AccessibleName = "Tiết thực hành";
         nudTH.Dock = DockStyle.Top;
-        nudTH.Location = new Point(689, 79);
+        nudTH.Font = new Font("Segoe UI", 12F);
+        nudTH.Location = new Point(689, 81);
         nudTH.Maximum = new decimal(new int[] { int.MaxValue, 0, 0, 0 });
         nudTH.Name = "nudTH";
-        nudTH.Size = new Size(373, 32);
+        nudTH.Size = new Size(373, 34);
         nudTH.TabIndex = 3;
         // 
         // lblMa
@@ -315,7 +316,7 @@ partial class UcMonHoc
         // 
         lblTinChi.Anchor = AnchorStyles.Left;
         lblTinChi.AutoSize = true;
-        lblTinChi.Location = new Point(3, 44);
+        lblTinChi.Location = new Point(3, 45);
         lblTinChi.Name = "lblTinChi";
         lblTinChi.Size = new Size(68, 25);
         lblTinChi.TabIndex = 8;
@@ -325,11 +326,12 @@ partial class UcMonHoc
         // 
         nudTinChi.AccessibleName = "Tín chỉ";
         nudTinChi.Dock = DockStyle.Top;
+        nudTinChi.Font = new Font("Segoe UI", 12F);
         nudTinChi.Location = new Point(172, 41);
         nudTinChi.Maximum = new decimal(new int[] { 255, 0, 0, 0 });
         nudTinChi.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
         nudTinChi.Name = "nudTinChi";
-        nudTinChi.Size = new Size(372, 32);
+        nudTinChi.Size = new Size(372, 34);
         nudTinChi.TabIndex = 9;
         nudTinChi.Value = new decimal(new int[] { 1, 0, 0, 0 });
         // 
@@ -337,7 +339,7 @@ partial class UcMonHoc
         // 
         lblLT.Anchor = AnchorStyles.Left;
         lblLT.AutoSize = true;
-        lblLT.Location = new Point(550, 44);
+        lblLT.Location = new Point(550, 45);
         lblLT.Name = "lblLT";
         lblLT.Size = new Size(120, 25);
         lblLT.TabIndex = 10;
@@ -347,10 +349,11 @@ partial class UcMonHoc
         // 
         nudLT.AccessibleName = "Tiết lý thuyết";
         nudLT.Dock = DockStyle.Top;
+        nudLT.Font = new Font("Segoe UI", 12F);
         nudLT.Location = new Point(689, 41);
         nudLT.Maximum = new decimal(new int[] { int.MaxValue, 0, 0, 0 });
         nudLT.Name = "nudLT";
-        nudLT.Size = new Size(373, 32);
+        nudLT.Size = new Size(373, 34);
         nudLT.TabIndex = 11;
         // 
         // pnlLenh
@@ -363,7 +366,7 @@ partial class UcMonHoc
         pnlLenh.Controls.Add(btnLuu);
         pnlLenh.Controls.Add(btnHuy);
         pnlLenh.Dock = DockStyle.Fill;
-        pnlLenh.Location = new Point(19, 238);
+        pnlLenh.Location = new Point(19, 241);
         pnlLenh.Name = "pnlLenh";
         pnlLenh.Size = new Size(1065, 46);
         pnlLenh.TabIndex = 3;
@@ -439,7 +442,6 @@ partial class UcMonHoc
         dgv.AllowUserToDeleteRows = false;
         dataGridViewCellStyle1.BackColor = Color.FromArgb(243, 245, 239);
         dgv.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-        dgv.AutoGenerateColumns = false;
         dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgv.BackgroundColor = Color.White;
         dgv.BorderStyle = BorderStyle.None;
@@ -455,7 +457,7 @@ partial class UcMonHoc
         dgv.Columns.AddRange(new DataGridViewColumn[] { colMaMH, colTenMH, colBoMon, colTinChi, colLT, colTH, colTong });
         dgv.Dock = DockStyle.Fill;
         dgv.EnableHeadersVisualStyles = false;
-        dgv.Location = new Point(19, 290);
+        dgv.Location = new Point(19, 293);
         dgv.MultiSelect = false;
         dgv.Name = "dgv";
         dgv.ReadOnly = true;
@@ -463,7 +465,7 @@ partial class UcMonHoc
         dgv.RowHeadersWidth = 51;
         dgv.RowTemplate.Height = 36;
         dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgv.Size = new Size(1065, 181);
+        dgv.Size = new Size(1065, 178);
         dgv.TabIndex = 4;
         dgv.SelectionChanged += ChonMonHoc;
         // 
@@ -471,43 +473,57 @@ partial class UcMonHoc
         // 
         colMaMH.DataPropertyName = "MaMH";
         colMaMH.HeaderText = "Mã môn";
+        colMaMH.MinimumWidth = 6;
         colMaMH.Name = "colMaMH";
+        colMaMH.ReadOnly = true;
         // 
         // colTenMH
         // 
         colTenMH.DataPropertyName = "TenMH";
         colTenMH.HeaderText = "Tên môn học";
+        colTenMH.MinimumWidth = 6;
         colTenMH.Name = "colTenMH";
+        colTenMH.ReadOnly = true;
         // 
         // colBoMon
         // 
         colBoMon.DataPropertyName = "TenBM";
         colBoMon.HeaderText = "Bộ môn";
+        colBoMon.MinimumWidth = 6;
         colBoMon.Name = "colBoMon";
+        colBoMon.ReadOnly = true;
         // 
         // colTinChi
         // 
         colTinChi.DataPropertyName = "SoTinChi";
         colTinChi.HeaderText = "Tín chỉ";
+        colTinChi.MinimumWidth = 6;
         colTinChi.Name = "colTinChi";
+        colTinChi.ReadOnly = true;
         // 
         // colLT
         // 
         colLT.DataPropertyName = "SoTietLT";
         colLT.HeaderText = "Tiết LT";
+        colLT.MinimumWidth = 6;
         colLT.Name = "colLT";
+        colLT.ReadOnly = true;
         // 
         // colTH
         // 
         colTH.DataPropertyName = "SoTietTH";
         colTH.HeaderText = "Tiết TH";
+        colTH.MinimumWidth = 6;
         colTH.Name = "colTH";
+        colTH.ReadOnly = true;
         // 
         // colTong
         // 
         colTong.DataPropertyName = "TongSoTiet";
         colTong.HeaderText = "Tổng tiết";
+        colTong.MinimumWidth = 6;
         colTong.Name = "colTong";
+        colTong.ReadOnly = true;
         // 
         // pnlTrang
         // 

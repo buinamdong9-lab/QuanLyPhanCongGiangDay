@@ -1,0 +1,8 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  QuanLyPhanCongGiangDay -> .\QuanLyPhanCongGiangDay\bin\Release\net10.0-windows\QuanLyPhanCongGiangDay.dll
+  QuanLyPhanCongGiangDay.Tests -> .\QuanLyPhanCongGiangDay.Tests\bin\Release\net10.0-windows\QuanLyPhanCongGiangDay.Tests.dll
+Test run for .\QuanLyPhanCongGiangDay.Tests\bin\Release\net10.0-windows\QuanLyPhanCongGiangDay.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 1 s - QuanLyPhanCongGiangDay.Tests.dll (net10.0)

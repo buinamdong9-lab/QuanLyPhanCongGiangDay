@@ -1,4 +1,4 @@
-namespace QuanLyPhanCongGiangDay.GUI;
+﻿namespace QuanLyPhanCongGiangDay.GUI;
 
 partial class UcLopChuyenNganh
 {
@@ -216,7 +216,7 @@ partial class UcLopChuyenNganh
         pnlNhap.RowStyles.Add(new RowStyle());
         pnlNhap.RowStyles.Add(new RowStyle());
         pnlNhap.RowStyles.Add(new RowStyle());
-        pnlNhap.Size = new Size(970, 110);
+        pnlNhap.Size = new Size(970, 112);
         pnlNhap.TabIndex = 2;
         // 
         // lblMa
@@ -263,7 +263,7 @@ partial class UcLopChuyenNganh
         // 
         lblKhoaHoc.Anchor = AnchorStyles.Left;
         lblKhoaHoc.AutoSize = true;
-        lblKhoaHoc.Location = new Point(3, 44);
+        lblKhoaHoc.Location = new Point(3, 45);
         lblKhoaHoc.Name = "lblKhoaHoc";
         lblKhoaHoc.Size = new Size(91, 25);
         lblKhoaHoc.TabIndex = 4;
@@ -284,7 +284,7 @@ partial class UcLopChuyenNganh
         // 
         lblSiSo.Anchor = AnchorStyles.Left;
         lblSiSo.AutoSize = true;
-        lblSiSo.Location = new Point(487, 44);
+        lblSiSo.Location = new Point(487, 45);
         lblSiSo.Name = "lblSiSo";
         lblSiSo.Size = new Size(51, 25);
         lblSiSo.TabIndex = 6;
@@ -294,11 +294,12 @@ partial class UcLopChuyenNganh
         // 
         nudSiSo.AccessibleName = "Sĩ số";
         nudSiSo.Dock = DockStyle.Top;
+        nudSiSo.Font = new Font("Segoe UI", 12F);
         nudSiSo.Location = new Point(597, 41);
         nudSiSo.Maximum = new decimal(new int[] { int.MaxValue, 0, 0, 0 });
         nudSiSo.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
         nudSiSo.Name = "nudSiSo";
-        nudSiSo.Size = new Size(370, 32);
+        nudSiSo.Size = new Size(370, 34);
         nudSiSo.TabIndex = 7;
         nudSiSo.Value = new decimal(new int[] { 30, 0, 0, 0 });
         // 
@@ -306,7 +307,7 @@ partial class UcLopChuyenNganh
         // 
         lblBoMon.Anchor = AnchorStyles.Left;
         lblBoMon.AutoSize = true;
-        lblBoMon.Location = new Point(3, 80);
+        lblBoMon.Location = new Point(3, 82);
         lblBoMon.Name = "lblBoMon";
         lblBoMon.Size = new Size(77, 25);
         lblBoMon.TabIndex = 8;
@@ -318,7 +319,7 @@ partial class UcLopChuyenNganh
         cboBoMon.DisplayMember = "TenBM";
         cboBoMon.Dock = DockStyle.Top;
         cboBoMon.DropDownStyle = ComboBoxStyle.DropDownList;
-        cboBoMon.Location = new Point(111, 79);
+        cboBoMon.Location = new Point(111, 81);
         cboBoMon.Name = "cboBoMon";
         cboBoMon.Size = new Size(370, 33);
         cboBoMon.TabIndex = 9;
@@ -334,7 +335,7 @@ partial class UcLopChuyenNganh
         pnlLenh.Controls.Add(btnLuu);
         pnlLenh.Controls.Add(btnHuy);
         pnlLenh.Dock = DockStyle.Fill;
-        pnlLenh.Location = new Point(19, 233);
+        pnlLenh.Location = new Point(19, 235);
         pnlLenh.Name = "pnlLenh";
         pnlLenh.Size = new Size(970, 46);
         pnlLenh.TabIndex = 3;
@@ -410,7 +411,6 @@ partial class UcLopChuyenNganh
         dgv.AllowUserToDeleteRows = false;
         dataGridViewCellStyle1.BackColor = Color.FromArgb(243, 245, 239);
         dgv.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-        dgv.AutoGenerateColumns = false;
         dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgv.BackgroundColor = Color.White;
         dgv.BorderStyle = BorderStyle.None;
@@ -426,7 +426,7 @@ partial class UcLopChuyenNganh
         dgv.Columns.AddRange(new DataGridViewColumn[] { colMaLCN, colTenLCN, colKhoaHoc, colSiSo, colBoMon });
         dgv.Dock = DockStyle.Fill;
         dgv.EnableHeadersVisualStyles = false;
-        dgv.Location = new Point(19, 285);
+        dgv.Location = new Point(19, 287);
         dgv.MultiSelect = false;
         dgv.Name = "dgv";
         dgv.ReadOnly = true;
@@ -434,7 +434,7 @@ partial class UcLopChuyenNganh
         dgv.RowHeadersWidth = 51;
         dgv.RowTemplate.Height = 36;
         dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgv.Size = new Size(970, 206);
+        dgv.Size = new Size(970, 204);
         dgv.TabIndex = 4;
         dgv.SelectionChanged += ChonLop;
         // 
@@ -442,31 +442,41 @@ partial class UcLopChuyenNganh
         // 
         colMaLCN.DataPropertyName = "MaLCN";
         colMaLCN.HeaderText = "Mã lớp";
+        colMaLCN.MinimumWidth = 6;
         colMaLCN.Name = "colMaLCN";
+        colMaLCN.ReadOnly = true;
         // 
         // colTenLCN
         // 
         colTenLCN.DataPropertyName = "TenLCN";
         colTenLCN.HeaderText = "Tên lớp";
+        colTenLCN.MinimumWidth = 6;
         colTenLCN.Name = "colTenLCN";
+        colTenLCN.ReadOnly = true;
         // 
         // colKhoaHoc
         // 
         colKhoaHoc.DataPropertyName = "KhoaHoc";
         colKhoaHoc.HeaderText = "Khóa học";
+        colKhoaHoc.MinimumWidth = 6;
         colKhoaHoc.Name = "colKhoaHoc";
+        colKhoaHoc.ReadOnly = true;
         // 
         // colSiSo
         // 
         colSiSo.DataPropertyName = "SiSo";
         colSiSo.HeaderText = "Sĩ số";
+        colSiSo.MinimumWidth = 6;
         colSiSo.Name = "colSiSo";
+        colSiSo.ReadOnly = true;
         // 
         // colBoMon
         // 
         colBoMon.DataPropertyName = "TenBM";
         colBoMon.HeaderText = "Bộ môn";
+        colBoMon.MinimumWidth = 6;
         colBoMon.Name = "colBoMon";
+        colBoMon.ReadOnly = true;
         // 
         // pnlTrang
         // 

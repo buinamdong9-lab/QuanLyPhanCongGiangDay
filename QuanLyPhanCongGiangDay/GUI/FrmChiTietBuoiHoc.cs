@@ -1,4 +1,4 @@
-using QuanLyPhanCongGiangDay.DTO;
+﻿using QuanLyPhanCongGiangDay.DTO;
 
 namespace QuanLyPhanCongGiangDay.GUI;
 
@@ -16,6 +16,8 @@ public partial class FrmChiTietBuoiHoc : Form
         string TrangThai);
 
     private readonly List<DongBuoiHoc> _tatCa;
+
+    public FrmChiTietBuoiHoc() : this(DateTime.Today,1,[]) { }
 
     internal FrmChiTietBuoiHoc(DateTime ngay, int tiet, List<BuoiThoiKhoaBieu> danhSach)
     {
